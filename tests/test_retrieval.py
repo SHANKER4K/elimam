@@ -221,6 +221,13 @@ def test_compact_hit_drops_the_full_text():
     assert "text" not in row and "headers_tree" not in row
 
 
+def test_compact_builds_the_missing_hadith_ids():
+    payload = {"book": "bukhari", "hadith_number": 1.0, "text": "نص"}
+
+    assert tools._compact("hadith", {"payload": payload})["ids"] == "bukhari:1.0"
+    assert tools._compact("quran", {"payload": payload})["ids"] is None
+
+
 def test_compact_keeps_collection_specific_labels():
     hadith = tools._compact(
         "hadith",

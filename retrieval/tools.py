@@ -10,7 +10,7 @@ from typing import Any
 from rapidfuzz import fuzz, process
 
 from .books import BOOKS_LIST, CATEGORIES_NAMES, SUNNAH_BOOKS
-from .retrieve import CollectionName, retrieval
+from .retrieve import CollectionName, hadith_id, retrieval
 from .schemas import (
     BooksSearchRequest,
     HadithId,
@@ -61,9 +61,14 @@ def _compact(collection: CollectionName, point: dict) -> dict:
     payload = point.get("payload") or {}
     text = payload.get("text") or ""
 
+    ids = payload.get("ids")
+    # Hadith points carry no `ids`, and without one the model cannot cite a hit.
+    if collection == "hadith" and not ids and payload.get("hadith_number") is not None:
+        ids = hadith_id(payload.get("book"), payload["hadith_number"])
+
     row = {
         "collection": collection,
-        "ids": payload.get("ids"),
+        "ids": ids,
         "score": round(point.get("reranker_score", point.get("score")) or 0.0, 4),
         "preview": text[:PREVIEW_CHARS] + ("…" if len(text) > PREVIEW_CHARS else ""),
     }
