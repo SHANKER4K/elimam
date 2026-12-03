@@ -56,10 +56,13 @@ from pydantic_ai.providers.openrouter import OpenRouterProvider
 from pydantic_ai.models.mistral import MistralModel
 from pydantic_ai.providers.mistral import MistralProvider
 
+from pydantic_ai_harness import WarnNearLimits
 from pydantic_ai_harness.compaction import (
     ClearToolResults,
-    SummarizingCompaction,
+    ContextUsageMeasuredEvent,
     ReportContextUsage,
+    SummarizingCompaction,
+    TieredCompaction,
 )
 from pydantic_graph import End
 
@@ -129,25 +132,37 @@ system_prompt = ""
 with open("./skills/turath-index-skill.md") as file:
     system_prompt = file.read()
 
-# ponytail: trigger on a fraction of the model's real context window, not an
-# absolute 70k that a 64k model never reaches. Unknown/custom models fall back to
-# 32k (compacting early costs a summary; overflowing loses the request).
-# keep_turns=0: never blank the question being answered, or the model re-fetches
-# what it already read (saved chats repeated identical calls up to 3 times).
-compact_tools = ClearToolResults(
-    max_fraction=0.35, fallback_context_window=32_000, keep_turns=0
-)
-compact_summary = SummarizingCompaction(
-    max_fraction=0.5, keep_messages=20, fallback_context_window=32_000
-)
-context_report = ReportContextUsage(
-    on_usage=lambda usage: logger.info(
-        "context_usage", extra={"fraction": round(usage.fraction * 100)}
-    )
+# ponytail: budgets are fractions of the model's real context window. This is the
+# window assumed for a model pydantic-ai does not know (ours has 1M).
+# shortcut: a smaller unknown model overflows before compaction starts; store the
+# window per model in the provider catalog once one is used.
+FALLBACK_WINDOW = 1_000_000
+# Past 70%: clear the tool results of earlier questions first (keep_turns=0 never
+# touches the current one), and pay for a summary only if that is not enough.
+compaction = TieredCompaction(
+    tiers=[
+        ClearToolResults(keep_turns=0),
+        # None: the summarizer reads every tool result whole, not its first 500 chars.
+        SummarizingCompaction(keep_messages=20, tool_return_max_chars=None),
+    ],
+    target_fraction=0.7,
+    fallback_context_window=FALLBACK_WINDOW,
 )
 
 hooks = Hooks()
-capabilities = [hooks, compact_tools, compact_summary, context_report]
+capabilities = [
+    hooks,
+    compaction,
+    # Tells the model to wrap up as one question nears 12 requests; never stops it.
+    WarnNearLimits(max_iterations=12),
+    ReportContextUsage(fallback_context_window=FALLBACK_WINDOW),
+]
+
+
+@hooks.on.event(ContextUsageMeasuredEvent)
+async def log_context_usage(ctx, event):
+    logger.info("context_usage", extra={"fraction": round(event.fraction * 100)})
+    return event
 
 
 tools = FunctionToolset(
