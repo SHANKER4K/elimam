@@ -4,7 +4,8 @@ The model marks where a chunk goes and writes the one or two words it wants
 shown. It never transcribes scripture: the inner text is an **anchor**, and this
 module replaces it with the canonical span from the retrieved chunk — matched
 with rapidfuzz, so a partial or diacritic-free anchor still lands on the right
-words, with the source's own diacritics.
+words, with the source's own diacritics. A hadith is the exception: its card
+always holds the whole record.
 
 Resolution only accepts ids that exist in the collection, so a fabricated id
 cannot produce a card; the tag is dropped and the anchor stays as prose.
@@ -128,6 +129,9 @@ class CitationRenderer:
 
         chunk = payload.get("text") or ""
         text, match = match_span(chunk, anchor)
+        # One record is one narration: a span drops the chain and most of the matn.
+        if collection == "hadith":
+            text = chunk
 
         labels = {k: payload[k] for k in LABEL_FIELDS if payload.get(k) is not None}
         rendered = _render_tag(name, {"id": ids, "match": match, **labels}, text)
