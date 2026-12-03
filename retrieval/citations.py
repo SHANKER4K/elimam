@@ -4,8 +4,8 @@ The model marks where a chunk goes and writes the one or two words it wants
 shown. It never transcribes scripture: the inner text is an **anchor**, and this
 module replaces it with the canonical span from the retrieved chunk — matched
 with rapidfuzz, so a partial or diacritic-free anchor still lands on the right
-words, with the source's own diacritics. A hadith is the exception: its card
-always holds the whole record.
+words, with the source's own diacritics. A hadith or athar card holds the whole
+record, and a tafsir card the whole line (one narration with its chain).
 
 Resolution only accepts ids that exist in the collection, so a fabricated id
 cannot produce a card; the tag is dropped and the anchor stays as prose.
@@ -87,8 +87,11 @@ def _normalize(text: str) -> tuple[str, list[int]]:
     return "".join(chars), index
 
 
-def match_span(chunk: str, anchor: str) -> tuple[str, str]:
-    """Locate `anchor` inside `chunk`; returns (canonical text, match kind)."""
+def match_span(chunk: str, anchor: str, whole_line: bool = False) -> tuple[str, str]:
+    """Locate `anchor` inside `chunk`; returns (canonical text, match kind).
+
+    `whole_line` widens the span to the lines it touches.
+    """
     anchor = anchor.strip()
     if not anchor:
         return chunk, "fallback"
@@ -104,6 +107,9 @@ def match_span(chunk: str, anchor: str) -> tuple[str, str]:
 
     start = index[alignment.dest_start]
     end = index[alignment.dest_end - 1] + 1
+    if whole_line:
+        start = chunk.rfind("\n", 0, start) + 1
+        end = chunk.find("\n", end) if "\n" in chunk[end:] else len(chunk)
 
     return chunk[start:end].strip(), ("exact" if alignment.score == 100.0 else "fuzzy")
 
@@ -128,9 +134,9 @@ class CitationRenderer:
             return None
 
         chunk = payload.get("text") or ""
-        text, match = match_span(chunk, anchor)
-        # One record is one narration: a span drops the chain and most of the matn.
-        if collection == "hadith":
+        text, match = match_span(chunk, anchor, whole_line=collection == "tafsir")
+        # One record is one narration: a span drops the chain and most of the text.
+        if collection in ("hadith", "sunnah"):
             text = chunk
 
         labels = {k: payload[k] for k in LABEL_FIELDS if payload.get(k) is not None}

@@ -23,6 +23,17 @@ PAYLOADS = {
         "book": "bukhari",
         "grade": "صحيح",
     },
+    ("tafsir", "tabary:5:44"): {
+        "ids": "tabary:5:44",
+        "text": "القول في تأويل الآية.\nحدثنا ابن بشار، عن حذيفة قال: نعم الإخوة لكم بنو إسرائيل.\nوقال آخرون: غير ذلك.",
+        "surah": "المائدة",
+        "ayah_number": 44,
+    },
+    ("sunnah", "0:7:1"): {
+        "ids": "0:7:1",
+        "text": "١ - سمعت أبي يقول: من قال القرآن مخلوق فهو عندنا كافر",
+        "book_name": "السنة",
+    },
     ("books", "0:12:3"): {
         "ids": "0:12:3",
         "text": "باب في الزهد في الدنيا",
@@ -179,3 +190,15 @@ def test_real_lookup_miss_keeps_the_words():
         text, cards = stored(HADITH).render(f'<hadith id="{ids}">كلام</hadith>')
 
         assert (text, cards) == ("كلام", [])
+
+
+def test_tafsir_card_holds_the_whole_narration_line():
+    _, cards = renderer().render('<tafsir id="tabary:5:44">نعم الإخوة</tafsir>')
+
+    assert cards[0]["text"] == "حدثنا ابن بشار، عن حذيفة قال: نعم الإخوة لكم بنو إسرائيل."
+
+
+def test_athar_card_holds_the_whole_record():
+    _, cards = renderer().render('<athar id="0:7:1">مخلوق</athar>')
+
+    assert cards[0]["text"] == PAYLOADS[("sunnah", "0:7:1")]["text"]
