@@ -132,7 +132,11 @@ with open("./skills/turath-index-skill.md") as file:
 # ponytail: trigger on a fraction of the model's real context window, not an
 # absolute 70k that a 64k model never reaches. Unknown/custom models fall back to
 # 32k (compacting early costs a summary; overflowing loses the request).
-compact_tools = ClearToolResults(max_fraction=0.35, fallback_context_window=32_000)
+# keep_turns=0: never blank the question being answered, or the model re-fetches
+# what it already read (saved chats repeated identical calls up to 3 times).
+compact_tools = ClearToolResults(
+    max_fraction=0.35, fallback_context_window=32_000, keep_turns=0
+)
 compact_summary = SummarizingCompaction(
     max_fraction=0.5, keep_messages=20, fallback_context_window=32_000
 )
