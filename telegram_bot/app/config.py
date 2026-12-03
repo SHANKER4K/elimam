@@ -23,7 +23,6 @@ class Settings:
     session_model_update_path: str = "/sessions/{session_id}/model"
     session_reset_path: str = "/sessions/reset/{user_id}"
     key_exists_path: str = "/keys/{user_id}/{provider}/exists"
-    key_add_path: str = "/keys/add"
     providers_path: str = "/providers"
     request_timeout: float = 60.0
 
@@ -55,7 +54,6 @@ class Settings:
             key_exists_path=os.getenv(
                 "BACKEND_KEY_EXISTS_PATH", "/keys/{user_id}/{provider}/exists"
             ),
-            key_add_path=os.getenv("BACKEND_KEY_ADD_PATH", "/keys/add"),
             providers_path=os.getenv("BACKEND_PROVIDERS_PATH", "/providers"),
             request_timeout=float(os.getenv("BACKEND_TIMEOUT", "60")),
         )

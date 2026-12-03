@@ -5,9 +5,7 @@ import re
 from collections.abc import AsyncIterator
 from typing import Any
 
-from aiogram.types.message import Message
 import httpx
-from telegramify_markdown import markdownify
 
 # The backend streams citation tags (`<quran id="2:255">…</quran>`) for the web UI
 # to render as cards. Telegram has no such renderer, so keep the words and drop
@@ -20,7 +18,10 @@ def _plain(text: str) -> str:
 
 
 class BackendError(RuntimeError):
-    pass
+    def __init__(self, message: str, detail: str | None = None) -> None:
+        super().__init__(message)
+        # Safe to show the user: the backend's own words, not a raw response body.
+        self.detail = detail
 
 
 class BackendNotFound(BackendError):
@@ -72,11 +73,19 @@ class BackendClient:
                 return None
             return response.json()
         except httpx.HTTPStatusError as exc:
-            body = exc.response.text[:500]
-            msg = f"Backend returned {exc.response.status_code}: {body}"
-            if exc.response.status_code == 404:
-                raise BackendNotFound(msg) from exc
-            raise BackendError(msg) from exc
+            status = exc.response.status_code
+            msg = f"Backend returned {status}: {exc.response.text[:500]}"
+            detail = None
+            if 400 <= status < 500:
+                try:
+                    payload = exc.response.json()
+                except ValueError:
+                    payload = None
+                if isinstance(payload, dict) and isinstance(payload.get("detail"), str):
+                    detail = payload["detail"]
+            if status == 404:
+                raise BackendNotFound(msg, detail) from exc
+            raise BackendError(msg, detail) from exc
         except (httpx.HTTPError, ValueError) as exc:
             raise BackendError("Could not communicate with the backend") from exc
 
@@ -99,7 +108,7 @@ class BackendClient:
             return None
 
     async def create_user(
-        self, *, path: str, username: str, display_name: str, telegram_id: str
+        self, *, path: str, username: str | None, display_name: str, telegram_id: str
     ) -> dict[str, Any]:
         return await self._request_json(
             "POST",
@@ -287,35 +296,16 @@ class BackendClient:
             headers=self._identity_headers(telegram_id),
         )
 
-    # DEPRECATED: to be removed in Phase D after `store_key` callers are replaced.
-    async def store_key(
-        self,
-        *,
-        path: str,
-        user_id: str,
-        provider: str,
-        api_key: str,
-        telegram_id: str,
-    ) -> None:
-        await self._request_json(
-            "POST",
-            path,
-            json_body={
-                "user_id": user_id, "provider": provider, "api_key": api_key
-            },
-            headers=self._identity_headers(telegram_id),
-        )
-
     async def stream_chat(
         self,
         *,
         path: str,
-        sender: Message,
         message: str,
         telegram_id: str,
         username: str | None,
         display_name: str | None,
-    ) -> AsyncIterator[str]:
+    ) -> AsyncIterator[tuple[str, str]]:
+        """Yields ("text", chunk) for the answer and ("tool", label) for each research step."""
         prompt = (
             "You are in Telegram, so ignore the printing formats of Quran and hadith. "
             "Use block quotes for Quran and hadith instead.\n\n"
@@ -352,35 +342,28 @@ class BackendClient:
                     except json.JSONDecodeError:
                         continue
 
-                    if event in {"tool"}:
+                    if event == "tool":
                         title = payload.get("title") or payload.get("text") or ""
                         subtitle = payload.get("subtitle") or ""
-                        text = f"🔎  **{title}**"
-                        if subtitle:
-                            text = f"{text}: **{subtitle}**"
-                        mdv2 = markdownify(text.strip())
-
-                        await sender.answer(
-                            mdv2,
-                            parse_mode="MarkdownV2",
-                        )
+                        yield "tool", f"🔎 {title}: {subtitle}" if subtitle else f"🔎 {title}"
 
                     if event == "error":
-                        raise BackendError(payload.get("message", "backend error"))
+                        # The backend already reduced this to what the user may see.
+                        raise BackendError("Backend stream error", payload.get("message"))
                     if event == "message_start":
                         text = payload.get("text")
                         if text:
-                            yield _plain(text)
+                            yield "text", _plain(text)
                     if event == "text_delta":
                         text = payload.get("text")
                         if text:
-                            yield _plain(text)
+                            yield "text", _plain(text)
                     elif event in {"done", "message_end"}:
                         if event == "done":
                             break
                     elif event is None:
                         text = payload.get("text")
                         if text:
-                            yield _plain(text)
+                            yield "text", _plain(text)
         except httpx.HTTPError as exc:
             raise BackendError("Could not connect to the backend") from exc

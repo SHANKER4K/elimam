@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -7,10 +9,46 @@ from aiogram.types import CallbackQuery, Message, InlineKeyboardButton, InlineKe
 
 from app.backend import BackendClient, BackendError
 from app.config import Settings
-from app.handlers.start import models_keyboard, providers_keyboard, variants_keyboard
 from app.states import ModelChange
 
 router = Router()
+logger = logging.getLogger(__name__)
+
+RETRY = "حاول مرة أخرى."
+
+
+def providers_keyboard(providers: dict) -> InlineKeyboardMarkup:
+    buttons = [
+        [InlineKeyboardButton(text=name, callback_data=f"provider:{name}")]
+        for name in providers
+    ]
+    buttons.append([InlineKeyboardButton(text="➕ إضافة مزود مخصص", callback_data="provider:custom")])
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+def models_keyboard(providers: dict, provider: str) -> InlineKeyboardMarkup:
+    models = providers.get(provider, {}).get("models", {})
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text=model, callback_data=f"model:{model}")] for model in models
+        ]
+    )
+
+
+def variants_keyboard(providers: dict, provider: str, model: str) -> InlineKeyboardMarkup:
+    variants = providers.get(provider, {}).get("models", {}).get(model, {}).get("variants") or (
+        "low",
+        "high",
+        "max",
+    )
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(text=variant.title(), callback_data=f"variant:{variant}")
+                for variant in variants
+            ]
+        ]
+    )
 
 
 async def _load_providers_or_notify(
@@ -56,7 +94,7 @@ async def cmd_model(
     await state.clear()
     await state.update_data(user_id=existing["id"], providers=providers)
     await state.set_state(ModelChange.provider)
-    await message.answer("اختر مزود خدمة جديدًا:", reply_markup=providers_keyboard(providers))
+    await message.answer("اختر مزود الخدمة:", reply_markup=providers_keyboard(providers))
 
 
 @router.callback_query(ModelChange.provider, F.data.startswith("provider:"))
@@ -156,12 +194,13 @@ async def model_receive_api_key(
     try:
         provider_id = await backend.catalog_provider_id(telegram_id, provider)
         if provider_id is None:
-            raise BackendError(f"مزود خدمة غير معروف: {provider}")
+            raise BackendError("unknown provider", f"مزود خدمة غير معروف: {provider}")
         connection = await backend.connect_provider(
             telegram_id, provider_id, api_key=api_key
         )
     except BackendError as exc:
-        await message.answer(f"تعذر حفظ مفتاح API: {exc}")
+        logger.warning("connect provider failed: %s", exc)
+        await message.answer(f"تعذر حفظ مفتاح API: {exc.detail or RETRY}")
         return
 
     # Pinned on the session so a custom connection (no catalog slug) resolves.
@@ -254,14 +293,39 @@ async def model_custom_style(
     api_style = callback.data.split(":", 1)[1]
     await state.update_data(custom_style=api_style)
     await state.set_state(ModelChange.custom_api_key)
-    await callback.message.edit_text("أدخل مفتاح API (اختياري):")
+    await callback.message.edit_text(
+        "أدخل مفتاح API، أو تخطَّ إن كان المزود لا يحتاج مفتاحًا:",
+        reply_markup=InlineKeyboardMarkup(
+            inline_keyboard=[[InlineKeyboardButton(text="تخطي", callback_data="skip_key")]]
+        ),
+    )
     await callback.answer()
 
 @router.message(ModelChange.custom_api_key, F.text)
 async def model_custom_api_key(
     message: Message, state: FSMContext, backend: BackendClient
 ) -> None:
-    api_key = message.text.strip()
+    try:
+        await message.delete()
+    except Exception:
+        pass
+    await _add_custom_provider(
+        message, str(message.from_user.id), state, backend, message.text.strip()
+    )
+
+
+@router.callback_query(ModelChange.custom_api_key, F.data == "skip_key")
+async def model_custom_skip_key(
+    callback: CallbackQuery, state: FSMContext, backend: BackendClient
+) -> None:
+    await callback.answer()
+    await callback.message.edit_reply_markup(reply_markup=None)
+    await _add_custom_provider(callback.message, str(callback.from_user.id), state, backend, "")
+
+
+async def _add_custom_provider(
+    message: Message, telegram_id: str, state: FSMContext, backend: BackendClient, api_key: str
+) -> None:
     data = await state.get_data()
     name = data.get("custom_name")
     url = data.get("custom_url")
@@ -273,20 +337,16 @@ async def model_custom_api_key(
         return
 
     try:
-        await message.delete()
-    except Exception:
-        pass
-
-    try:
         connection = await backend.add_custom_provider(
-            telegram_id=str(message.from_user.id),
+            telegram_id=telegram_id,
             name=name,
             base_url=url,
             api_style=api_style,
             api_key=api_key or None,
         )
     except BackendError as exc:
-        await message.answer(f"تعذر إضافة مزود مخصص: {str(exc)}")
+        logger.warning("add custom provider failed: %s", exc)
+        await message.answer(f"تعذر إضافة مزود مخصص: {exc.detail or RETRY}")
         return
 
     # The wizard validates models and variants against the state's catalog, so a
@@ -345,7 +405,7 @@ async def model_update_api_key(
     try:
         connection = await backend.connection_for_provider(telegram_id, provider)
         if not connection:
-            raise BackendError("لم يتم العثور على اتصال لهذا المزود.")
+            raise BackendError("no connection", "لم يتم العثور على اتصال لهذا المزود.")
 
         await backend.update_provider(
             telegram_id=telegram_id,
@@ -353,7 +413,8 @@ async def model_update_api_key(
             body={"api_key": api_key},
         )
     except BackendError as exc:
-        await message.answer(f"تعذر تحديث مفتاح API: {str(exc)}")
+        logger.warning("update key failed: %s", exc)
+        await message.answer(f"تعذر تحديث مفتاح API: {exc.detail or RETRY}")
         return
 
     await state.clear()
@@ -445,7 +506,8 @@ async def model_choose_variant(
     )
     await callback.answer()
 
-@router.callback_query(F.data.startswith("manage_provider:"))
+# Only "manage_provider:<id>": the sync and delete buttons share the prefix.
+@router.callback_query(F.data.regexp(r"^manage_provider:[^:]+$"))
 async def manage_provider_menu(
     callback: CallbackQuery, backend: BackendClient
 ) -> None:
@@ -474,7 +536,9 @@ async def manage_provider_sync(
         await backend.sync_provider(str(callback.from_user.id), cid)
         await callback.answer("تمت مزامنة النماذج بنجاح ✅", show_alert=True)
     except BackendError as exc:
-        await callback.answer(f"فشلت المزامنة: {str(exc)}", show_alert=True)
+        logger.warning("sync provider failed: %s", exc)
+        # An alert holds at most 200 characters.
+        await callback.answer(f"فشلت المزامنة: {exc.detail or RETRY}"[:200], show_alert=True)
 
 @router.callback_query(F.data.startswith("manage_provider:delete:"))
 async def manage_provider_delete(
@@ -486,7 +550,8 @@ async def manage_provider_delete(
         await callback.message.edit_text("تم حذف الاتصال بنجاح. يمكنك إضافة مزود جديد باستخدام /model.")
         await callback.answer()
     except BackendError as exc:
-        await callback.answer(f"فشل الحذف: {str(exc)}", show_alert=True)
+        logger.warning("delete provider failed: %s", exc)
+        await callback.answer(f"فشل الحذف: {exc.detail or RETRY}"[:200], show_alert=True)
 
 @router.callback_query(F.data == "back_to_providers")
 async def manage_provider_back(

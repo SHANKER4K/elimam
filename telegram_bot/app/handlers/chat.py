@@ -1,14 +1,17 @@
 import asyncio
+import contextlib
 import logging
+import time
+
 from aiogram import Bot, F, Router
-from aiogram.enums import parse_mode
+from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.utils.chat_action import ChatActionSender
+from telegramify_markdown import convert, split_markdownv2
+
 from app.backend import BackendClient, BackendError
 from app.config import Settings
-from telegramify_markdown import markdownify, split_markdownv2
-
 
 router = Router()
 # Included before every other router, so a wizard step can't read "/stop" as an API key.
@@ -20,46 +23,8 @@ _running: dict[int, asyncio.Task] = {}
 
 logger = logging.getLogger(__name__)
 
-TELEGRAM_MAX_LENGTH = 4096
-
-
-def split_text(text: str, max_length: int = TELEGRAM_MAX_LENGTH) -> list[str]:
-    if len(text) <= max_length:
-        return [text]
-
-    chunks = []
-    current = ""
-
-    for paragraph in text.split("\n\n"):
-        candidate = f"{current}\n\n{paragraph}" if current else paragraph
-
-        if len(candidate) <= max_length:
-            current = candidate
-        else:
-            if current:
-                chunks.append(current)
-
-            # Paragraph itself is too large
-            while len(paragraph) > max_length:
-                # Prefer splitting on a newline or space
-                split_at = paragraph.rfind("\n", 0, max_length)
-
-                if split_at == -1:
-                    split_at = paragraph.rfind(" ", 0, max_length)
-
-                if split_at == -1:
-                    split_at = max_length
-
-                chunks.append(paragraph[:split_at])
-                paragraph = paragraph[split_at:].lstrip()
-
-            current = paragraph
-
-    if current:
-        chunks.append(current)
-
-    return chunks
-
+# Telegram limits edits of one message; a skipped step only delays the status.
+STATUS_EVERY = 2.0
 
 @stop_router.message(Command("stop"))
 async def cmd_stop(message: Message) -> None:
@@ -110,18 +75,36 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
         bot=bot,
         chat_id=message.chat.id,
     ):
+        # One message shows the current research step; it is deleted once done.
+        status: Message | None = None
+        steps = 0
+        shown_at = 0.0
         try:
             text_parts: list[str] = []
 
-            async for chunk in backend.stream_chat(
+            async for kind, chunk in backend.stream_chat(
                 path=settings.chat_path,
-                sender=message,
                 message=message.text,
                 telegram_id=str(user.id),
                 username=user.username,
                 display_name=user.first_name,
             ):
-                text_parts.append(chunk)
+                if kind == "text":
+                    text_parts.append(chunk)
+                    continue
+                steps += 1
+                if status is not None and time.monotonic() - shown_at < STATUS_EVERY:
+                    continue
+                label = f"{chunk} ({steps})"
+                try:
+                    if status is None:
+                        status = await message.answer(label, parse_mode=None)
+                    else:
+                        await status.edit_text(label, parse_mode=None)
+                    shown_at = time.monotonic()
+                except TelegramAPIError:
+                    # A lost status line must never cost the answer.
+                    logger.warning("status update failed", exc_info=True)
 
             text = "".join(text_parts)
 
@@ -129,16 +112,18 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
                 await message.answer("لم أستطع توليد رد.")
                 return
 
-            mdv2 = markdownify(text)
-
-            for chunk in split_text(mdv2):
+            # Split the rendered text, not the Markdown source: cutting MarkdownV2
+            # can leave half an escape or an unclosed mark, which Telegram rejects.
+            for chunk in split_markdownv2(*convert(text)):
                 await message.answer(
                     chunk,
                     parse_mode="MarkdownV2",
                 )
 
         except BackendError as exc:
-            if " 409:" in str(exc):
+            if exc.detail:
+                await message.answer(exc.detail, parse_mode=None)
+            elif " 409:" in str(exc):
                 await message.answer(
                     "لا توجد جلسة نشطة. استخدم /start أو /model لاختيار نموذج أولاً."
                 )
@@ -149,3 +134,8 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
         except Exception:
             logger.exception("Error while processing text message")
             await message.answer("حدث خطأ أثناء تجهيز الرد، حاول مرة أخرى.")
+
+        finally:
+            if status is not None:
+                with contextlib.suppress(TelegramAPIError):
+                    await status.delete()

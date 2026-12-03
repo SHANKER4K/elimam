@@ -29,7 +29,7 @@ def test_stop_closes_the_stream_and_frees_the_user():
     async def endless(**_kwargs):
         try:
             while True:
-                yield "word "
+                yield "text", "word "
                 await asyncio.sleep(0.01)
         finally:
             closed.append(True)
@@ -72,5 +72,25 @@ def test_cancelling_the_handler_itself_is_not_swallowed():
         with pytest.raises(asyncio.CancelledError):
             await running
         assert not chat._running
+
+    asyncio.run(main())
+
+
+def test_a_long_answer_is_sent_in_valid_pieces():
+    async def answer(**_kwargs):
+        yield "text", "a." * 3000  # cutting the escaped text left a lone backslash here
+        yield "text", "\n\n**" + "word " * 1500 + "**"
+
+    async def main():
+        message = _message("q")
+        await chat.handle_text(
+            message, AsyncMock(), SimpleNamespace(stream_chat=answer), SimpleNamespace(chat_path="/chat")
+        )
+        pieces = [call.args[0] for call in message.answer.await_args_list]
+        assert len(pieces) > 2
+        for piece in pieces:
+            assert len(piece) <= 4096
+            assert (len(piece) - len(piece.rstrip("\\"))) % 2 == 0, piece[-20:]
+            assert piece.replace("\\*", "").count("*") % 2 == 0
 
     asyncio.run(main())

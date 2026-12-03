@@ -26,5 +26,8 @@ COPY --from=builder /install /usr/local
 
 COPY . .
 
+# The bot writes no files, so it needs no root.
+USER appuser
+
 CMD ["python3", "-m", "app.main"]
 

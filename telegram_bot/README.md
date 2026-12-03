@@ -1,36 +1,25 @@
 # Elimam Telegram Bot
 
-Thin Telegram interface for the Elimam FastAPI backend.
+Thin Telegram interface for the Elimam FastAPI backend. It never touches the
+database: every operation is an HTTP call to the backend, authenticated with
+`X-Bot-Secret` (shared with the backend) and `X-Telegram-Id` (the caller).
 
-## Flow
+## Commands
 
-- `/start` checks whether the Telegram user already exists.
-- New users choose a provider, enter an API key, choose a model, then choose `low`, `high`, or `max`.
-- The bot creates the user and the first session through the backend.
-- Normal messages are sent to `POST /chat/chat` as `{ "message": "..." }`.
-- The backend is responsible for resolving the authenticated Telegram user, active session, model configuration, and API key.
-- `/reset` deactivates the current session and creates a new active session using the same model configuration.
+- `/start`: welcome; a user without a session is sent to `/model`.
+- `/model`: choose a provider (or add a custom one), enter its API key, then a
+  model and a thinking level. Saved on the active session.
+- `/reset`: close the active session and start a new one with the same model.
+- `/stop`: stop the answer being generated.
+- `/providers`: sync or delete the provider connections on your account.
+- `/help`: the command list.
 
-## Provider configuration
+Any other text is a question, sent to `POST /chat` as `{"message": "..."}` and
+answered from its SSE stream. Research steps show in one status message.
 
-Edit `app/config.py`:
+## Configuration
 
-```python
-PROVIDERS = {
-    "openai": {
-        "models": ["gpt-5", "gpt-5-mini"],
-    },
-}
-```
-
-## Important backend contract
-
-The bot expects these backend operations:
-
-- `GET /users/telegram/{telegram_id}` -> existing user or 404
-- `POST /users/add` -> creates user and accepts `api_key`
-- `GET /sessions/user_session/{user_id}` -> returns the current/active session
-- `POST /sessions/add` -> creates a session and returns its id
-- `PUT /sessions/{session_id}` -> can set `is_active=false`
-- `POST /chat/chat` -> accepts only `{ "message": "..." }` and returns SSE
-
+Providers and models come from the backend (`GET /providers`, `/me/providers`),
+not from this folder. Environment: `TELEGRAM_BOT_TOKEN`, `BOT_SHARED_SECRET`,
+`BACKEND_URL`; the backend paths in `app/config.py` can be overridden with
+`BACKEND_*_PATH` variables.
