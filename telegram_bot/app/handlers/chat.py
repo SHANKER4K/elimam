@@ -1,13 +1,12 @@
 import asyncio
 import logging
 from aiogram import Bot, F, Router
-from aiogram.enums import parse_mode
 from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.utils.chat_action import ChatActionSender
 from app.backend import BackendClient, BackendError
 from app.config import Settings
-from telegramify_markdown import markdownify, split_markdownv2
+from telegramify_markdown import convert, split_markdownv2
 
 
 router = Router()
@@ -19,47 +18,6 @@ stop_router = Router()
 _running: dict[int, asyncio.Task] = {}
 
 logger = logging.getLogger(__name__)
-
-TELEGRAM_MAX_LENGTH = 4096
-
-
-def split_text(text: str, max_length: int = TELEGRAM_MAX_LENGTH) -> list[str]:
-    if len(text) <= max_length:
-        return [text]
-
-    chunks = []
-    current = ""
-
-    for paragraph in text.split("\n\n"):
-        candidate = f"{current}\n\n{paragraph}" if current else paragraph
-
-        if len(candidate) <= max_length:
-            current = candidate
-        else:
-            if current:
-                chunks.append(current)
-
-            # Paragraph itself is too large
-            while len(paragraph) > max_length:
-                # Prefer splitting on a newline or space
-                split_at = paragraph.rfind("\n", 0, max_length)
-
-                if split_at == -1:
-                    split_at = paragraph.rfind(" ", 0, max_length)
-
-                if split_at == -1:
-                    split_at = max_length
-
-                chunks.append(paragraph[:split_at])
-                paragraph = paragraph[split_at:].lstrip()
-
-            current = paragraph
-
-    if current:
-        chunks.append(current)
-
-    return chunks
-
 
 @stop_router.message(Command("stop"))
 async def cmd_stop(message: Message) -> None:
@@ -129,9 +87,9 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
                 await message.answer("لم أستطع توليد رد.")
                 return
 
-            mdv2 = markdownify(text)
-
-            for chunk in split_text(mdv2):
+            # Split the rendered text, not the Markdown source: cutting MarkdownV2
+            # can leave half an escape or an unclosed mark, which Telegram rejects.
+            for chunk in split_markdownv2(*convert(text)):
                 await message.answer(
                     chunk,
                     parse_mode="MarkdownV2",
