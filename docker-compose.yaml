@@ -122,7 +122,6 @@ services:
       - BACKEND_SESSION_MODEL_UPDATE_PATH=/sessions/{session_id}/model
       - BACKEND_SESSION_RESET_PATH=/sessions/reset/{user_id}
       - BACKEND_KEY_EXISTS_PATH=/keys/{user_id}/{provider}/exists
-      - BACKEND_KEY_ADD_PATH=/keys/add
   nginx:
     image: nginx:1.27-alpine
     container_name: elimam_nginx

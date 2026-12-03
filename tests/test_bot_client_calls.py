@@ -95,12 +95,13 @@ def test_the_signatures_are_actually_being_read():
     assert "api_key" not in signatures["connect_provider"]["required"]
     # ...but a keyword-only parameter with no default is, even though it cannot
     # be passed positionally.
-    assert signatures["store_key"]["required"] == [
+    assert signatures["create_session"]["required"] == [
         "path",
         "user_id",
-        "provider",
-        "api_key",
         "telegram_id",
+        "model_provider",
+        "model_name",
+        "model_variant",
     ]
     assert len(signatures) > 10
 

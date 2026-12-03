@@ -296,25 +296,6 @@ class BackendClient:
             headers=self._identity_headers(telegram_id),
         )
 
-    # DEPRECATED: to be removed in Phase D after `store_key` callers are replaced.
-    async def store_key(
-        self,
-        *,
-        path: str,
-        user_id: str,
-        provider: str,
-        api_key: str,
-        telegram_id: str,
-    ) -> None:
-        await self._request_json(
-            "POST",
-            path,
-            json_body={
-                "user_id": user_id, "provider": provider, "api_key": api_key
-            },
-            headers=self._identity_headers(telegram_id),
-        )
-
     async def stream_chat(
         self,
         *,
