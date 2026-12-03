@@ -84,7 +84,8 @@ async def chat_agui(request: Request):
         raise HTTPException(status_code=404, detail="Session not found")
 
     try:
-        model_config = resolve_model_config(
+        model_config = await asyncio.to_thread(
+            resolve_model_config,
             session["user_provider_id"] if session else _prop(props, "user_provider_id"),
             model_provider,
             model_name,

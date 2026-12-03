@@ -204,7 +204,7 @@ def resolve_model_config(
 
 
 @router.get("")
-async def list_providers(
+def list_providers(
     x_bot_secret: str | None = Header(default=None, alias="X-Bot-Secret"),
 ) -> dict[str, Any]:
     """Return the full validated provider configuration.

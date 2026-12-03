@@ -19,7 +19,7 @@ class Message(BaseModel):
 
 
 @router.get("/{session_id}")
-async def get_session_messages(session_id: str, request: Request):
+def get_session_messages(session_id: str, request: Request):
     # COALESCE(NULL, s.user_id) keeps the pre-migration unfiltered read
     # working under AUTH_MODE=permissive; enforce never gets here without it.
     user_id = optional_user_id(request)

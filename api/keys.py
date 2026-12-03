@@ -67,7 +67,7 @@ def _row_to_key_meta(row) -> dict | None:
 
 
 @router.get("/{user_id}/{provider}/exists")
-async def has_key(user_id: str, provider: str, request: Request):
+def has_key(user_id: str, provider: str, request: Request):
     """DEPRECATED (bot shim): used by /model to decide whether to ask for a
     new API key. Reads the user's connection instead of `api_keys`."""
     require_owner(request, user_id)
@@ -84,7 +84,7 @@ async def has_key(user_id: str, provider: str, request: Request):
 
 
 @router.get("/{user_id}")
-async def list_keys(user_id: str, request: Request):
+def list_keys(user_id: str, request: Request):
     """DEPRECATED (bot shim): metadata only. Never returns the actual key."""
     require_owner(request, user_id)
     with get_conn() as conn:
