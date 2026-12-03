@@ -55,6 +55,11 @@ JEV_QUESTION = {
 logger = logging.getLogger(__name__)
 
 
+def hadith_id(book: str, number: float) -> str:
+    """Citation id of a hadith, "book:number" with the number as the stored float."""
+    return f"{book}:{float(number)}"
+
+
 class Retrieval:
     def __init__(
         self,
@@ -477,7 +482,18 @@ class Retrieval:
         return await self.rerank(query_text, points, top_k)
 
     def by_id(self, collection: str, key: str):
-        """Fetch the single payload whose `ids` field equals `key`."""
+        """Fetch the single payload whose `ids` field equals `key`.
+
+        Hadith keys are "book:number" and go to `by_hadith`.
+        """
+        if collection == "hadith":
+            book, _, number = key.rpartition(":")
+            try:
+                number = float(number)
+            except ValueError:
+                return self.not_found(collection, key)
+            return self.by_hadith(book, number)
+
         points, _ = self.client.scroll(
             collection_name=collection,
             scroll_filter=models.Filter(
@@ -526,8 +542,7 @@ class Retrieval:
         """Fetch a hadith by book + number.
 
         The hadith collection has no `ids` payload field (the seed never wrote
-        one), so `by_id` cannot find it - the identity lives in book +
-        hadith_number. Range [n, n] is the numeric match: MatchValue rejects
+        one), so the identity lives in book + hadith_number. Range [n, n] is the numeric match: MatchValue rejects
         floats, and has been the source of silent empty lookups.
         """
         points, _ = self.client.scroll(
@@ -546,11 +561,9 @@ class Retrieval:
             with_vectors=False,
         )
         if not points:
-            return self.not_found("hadith", f"{book}:{float(hadith_number)}")
+            return self.not_found("hadith", hadith_id(book, hadith_number))
         payload = dict(points[0].payload)
-        # Same id convention the citation registry will use (issue #7):
-        # hadith -> "book:number", number kept as the stored float.
-        payload.setdefault("ids", f"{book}:{float(hadith_number)}")
+        payload.setdefault("ids", hadith_id(book, hadith_number))
         return payload
 
     # -----------------------------

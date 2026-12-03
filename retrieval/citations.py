@@ -122,13 +122,14 @@ class CitationRenderer:
             return None
 
         payload = self.lookup(collection, ids)
-        if not isinstance(payload, dict) or not payload:
+        # A miss is a non-empty dict too (`Retrieval.not_found`).
+        if not isinstance(payload, dict) or not payload or "error" in payload:
             return None
 
         chunk = payload.get("text") or ""
         text, match = match_span(chunk, anchor)
 
-        labels = {key: payload[key] for key in LABEL_FIELDS if key in payload}
+        labels = {k: payload[k] for k in LABEL_FIELDS if payload.get(k) is not None}
         rendered = _render_tag(name, {"id": ids, "match": match, **labels}, text)
 
         card = {
