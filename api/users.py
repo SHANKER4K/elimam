@@ -37,7 +37,7 @@ def _row_to_user(row) -> dict | None:
 
 
 @router.get("/{user_id}")
-async def get_user(user_id: str, request: Request):
+def get_user(user_id: str, request: Request):
     require_owner(request, user_id)
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -53,7 +53,7 @@ async def get_user(user_id: str, request: Request):
 
 
 @router.get("/telegram/{telegram_id}")
-async def get_user_by_telegram_id(telegram_id: str, request: Request):
+def get_user_by_telegram_id(telegram_id: str, request: Request):
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -69,7 +69,7 @@ async def get_user_by_telegram_id(telegram_id: str, request: Request):
 
 
 @router.put("/telegram/link")
-async def link_telegram(req: User, request: Request):
+def link_telegram(req: User, request: Request):
     require_bot(request)
     with get_conn() as conn:
         try:

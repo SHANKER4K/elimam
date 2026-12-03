@@ -87,7 +87,7 @@ def get_session_route(session_id: str, request: Request):
 
 
 @router.get("/active/user/{user_id}")
-async def get_active_session(user_id: str, request: Request):
+def get_active_session(user_id: str, request: Request):
     """The one source of truth for "what session is this user currently in"."""
     require_owner(request, user_id)
     try:
@@ -263,7 +263,7 @@ def reset_session(user_id: str) -> dict:
 
 
 @router.post("/reset/{user_id}")
-async def reset_session_route(user_id: str, request: Request):
+def reset_session_route(user_id: str, request: Request):
     require_owner(request, user_id)
     new_session = reset_session(user_id)
     return {"status": True, "message": "Session reset", "session": new_session}

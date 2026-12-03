@@ -3,6 +3,7 @@ FastAPI server for the Islamic scholar agent.
 Run: uvicorn server:app --reload
 """
 
+import asyncio
 import contextvars
 import json
 import logging
@@ -143,12 +144,13 @@ async def identity_middleware(request: Request, call_next):
     from api.users import get_or_create_user_by_telegram_id
 
     def _lookup(telegram_id: str) -> str:
-        # ponytail: blocking single-index SELECT, bot path only; wrap in
-        # asyncio.to_thread if it ever shows up in request latency.
         return get_or_create_user_by_telegram_id(telegram_id=telegram_id)["id"]
 
     try:
-        identity = resolve_identity(
+        # In a thread: the bot path queries the database, which can wait for a
+        # free pooled connection and must not stall the event loop meanwhile.
+        identity = await asyncio.to_thread(
+            resolve_identity,
             request.headers,
             now=time.time(),
             user_secret=os.environ.get("USER_SHARED_SECRET", ""),
