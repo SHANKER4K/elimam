@@ -254,14 +254,39 @@ async def model_custom_style(
     api_style = callback.data.split(":", 1)[1]
     await state.update_data(custom_style=api_style)
     await state.set_state(ModelChange.custom_api_key)
-    await callback.message.edit_text("أدخل مفتاح API (اختياري):")
+    await callback.message.edit_text(
+        "أدخل مفتاح API، أو تخطَّ إن كان المزود لا يحتاج مفتاحًا:",
+        reply_markup=InlineKeyboardMarkup(
+            inline_keyboard=[[InlineKeyboardButton(text="تخطي", callback_data="skip_key")]]
+        ),
+    )
     await callback.answer()
 
 @router.message(ModelChange.custom_api_key, F.text)
 async def model_custom_api_key(
     message: Message, state: FSMContext, backend: BackendClient
 ) -> None:
-    api_key = message.text.strip()
+    try:
+        await message.delete()
+    except Exception:
+        pass
+    await _add_custom_provider(
+        message, str(message.from_user.id), state, backend, message.text.strip()
+    )
+
+
+@router.callback_query(ModelChange.custom_api_key, F.data == "skip_key")
+async def model_custom_skip_key(
+    callback: CallbackQuery, state: FSMContext, backend: BackendClient
+) -> None:
+    await callback.answer()
+    await callback.message.edit_reply_markup(reply_markup=None)
+    await _add_custom_provider(callback.message, str(callback.from_user.id), state, backend, "")
+
+
+async def _add_custom_provider(
+    message: Message, telegram_id: str, state: FSMContext, backend: BackendClient, api_key: str
+) -> None:
     data = await state.get_data()
     name = data.get("custom_name")
     url = data.get("custom_url")
@@ -273,13 +298,8 @@ async def model_custom_api_key(
         return
 
     try:
-        await message.delete()
-    except Exception:
-        pass
-
-    try:
         connection = await backend.add_custom_provider(
-            telegram_id=str(message.from_user.id),
+            telegram_id=telegram_id,
             name=name,
             base_url=url,
             api_style=api_style,
