@@ -101,7 +101,8 @@ def add_user(req: User, request: Request):
                     INSERT INTO users (username, display_name, telegram_id, email)
                     VALUES (%s, %s, %s, %s)
                     ON CONFLICT (telegram_id) DO UPDATE
-                        SET username = COALESCE(EXCLUDED.username, users.username)
+                        SET username = COALESCE(EXCLUDED.username, users.username),
+                            display_name = COALESCE(EXCLUDED.display_name, users.display_name)
                     RETURNING id, username, display_name, telegram_id, email
                     """,
                     (req.username, req.display_name, req.telegram_id, req.email),

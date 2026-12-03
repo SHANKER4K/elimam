@@ -108,7 +108,7 @@ class BackendClient:
             return None
 
     async def create_user(
-        self, *, path: str, username: str, display_name: str, telegram_id: str
+        self, *, path: str, username: str | None, display_name: str, telegram_id: str
     ) -> dict[str, Any]:
         return await self._request_json(
             "POST",

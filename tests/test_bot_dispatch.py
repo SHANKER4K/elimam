@@ -24,7 +24,7 @@ from app.states import ModelChange  # noqa: E402
 
 # Routers are module-level objects and attach to one dispatcher only.
 DP = build_dispatcher()
-USER = User(id=7, is_bot=False, first_name="U")
+USER = User(id=7, is_bot=False, first_name="U", last_name="L", username="u")
 CHAT = Chat(id=1, type="private")
 
 
@@ -61,6 +61,17 @@ class FakeBackend:
     def __init__(self):
         self.calls: list[tuple] = []
         self.events: list = []
+        self.session = None
+
+    async def create_user(self, *, path, username, display_name, telegram_id):
+        self.calls.append(("create_user", username, display_name))
+        return {"id": "u1"}
+
+    async def get_active_session(self, *, path_template, user_id, telegram_id):
+        return self.session
+
+    async def fetch_providers(self, path):
+        return {"acme": {"models": {"acme-1": {"variants": ["low"]}}}}
 
     async def stream_chat(self, **kwargs):
         for event in self.events:
@@ -241,5 +252,25 @@ def test_the_backends_error_reason_is_shown():
         h.backend.events = [("text", "partial"), BackendError("stream", "هناك رد قيد التوليد")]
         await h.text("question")
         assert h.telegram.sent == ["هناك رد قيد التوليد"]
+
+    run(scenario)
+
+
+def test_start_saves_the_name_and_leads_a_new_user_into_model_setup():
+    async def scenario(h):
+        await h.text("/start")
+        assert h.backend.calls == [("create_user", "u", "U L")]
+        assert await h.state.get_state() == ModelChange.provider.state
+        assert h.telegram.sent[-1] == "اختر مزود الخدمة:"
+
+    run(scenario)
+
+
+def test_start_welcomes_back_a_user_with_a_session():
+    async def scenario(h):
+        h.backend.session = {"id": "s1"}
+        await h.text("/start")
+        assert await h.state.get_state() is None
+        assert h.telegram.sent[-1].startswith("مرحبا بك مجددا")
 
     run(scenario)

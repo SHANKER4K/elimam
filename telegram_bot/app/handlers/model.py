@@ -9,13 +9,46 @@ from aiogram.types import CallbackQuery, Message, InlineKeyboardButton, InlineKe
 
 from app.backend import BackendClient, BackendError
 from app.config import Settings
-from app.handlers.start import models_keyboard, providers_keyboard, variants_keyboard
 from app.states import ModelChange
 
 router = Router()
 logger = logging.getLogger(__name__)
 
 RETRY = "حاول مرة أخرى."
+
+
+def providers_keyboard(providers: dict) -> InlineKeyboardMarkup:
+    buttons = [
+        [InlineKeyboardButton(text=name, callback_data=f"provider:{name}")]
+        for name in providers
+    ]
+    buttons.append([InlineKeyboardButton(text="➕ إضافة مزود مخصص", callback_data="provider:custom")])
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+def models_keyboard(providers: dict, provider: str) -> InlineKeyboardMarkup:
+    models = providers.get(provider, {}).get("models", {})
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text=model, callback_data=f"model:{model}")] for model in models
+        ]
+    )
+
+
+def variants_keyboard(providers: dict, provider: str, model: str) -> InlineKeyboardMarkup:
+    variants = providers.get(provider, {}).get("models", {}).get(model, {}).get("variants") or (
+        "low",
+        "high",
+        "max",
+    )
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(text=variant.title(), callback_data=f"variant:{variant}")
+                for variant in variants
+            ]
+        ]
+    )
 
 
 async def _load_providers_or_notify(
@@ -61,7 +94,7 @@ async def cmd_model(
     await state.clear()
     await state.update_data(user_id=existing["id"], providers=providers)
     await state.set_state(ModelChange.provider)
-    await message.answer("اختر مزود خدمة جديدًا:", reply_markup=providers_keyboard(providers))
+    await message.answer("اختر مزود الخدمة:", reply_markup=providers_keyboard(providers))
 
 
 @router.callback_query(ModelChange.provider, F.data.startswith("provider:"))
