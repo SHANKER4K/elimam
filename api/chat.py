@@ -7,6 +7,7 @@ import time
 from typing import Any, get_args
 import uuid
 
+import anyio
 from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 import logfire
@@ -749,13 +750,16 @@ async def _run_turn(
 
         except BaseException:
             try:
-                await asyncio.to_thread(
-                    persist_turn,
-                    session_id,
-                    agent_run.all_messages(),
-                    agent_run.new_messages(),
-                    digest,
-                )
+                # A hung-up client (the bot's /stop) cancels this scope; unshielded,
+                # the save is cancelled before its thread starts and the turn is lost.
+                with anyio.CancelScope(shield=True):
+                    await asyncio.to_thread(
+                        persist_turn,
+                        session_id,
+                        agent_run.all_messages(),
+                        agent_run.new_messages(),
+                        digest,
+                    )
             except Exception:
                 # Never let a failed save hide why the run failed.
                 logger.exception("session_save_failed", extra={"session_id": session_id})
@@ -766,13 +770,14 @@ async def _run_turn(
             output = outcome["output"]
             if isinstance(output, str) and "<" in output:
                 outcome["output"] = await asyncio.to_thread(render_citations, output)
-            await asyncio.to_thread(
-                persist_turn,
-                session_id,
-                agent_run.all_messages(),
-                agent_run.new_messages(),
-                digest,
-            )
+            with anyio.CancelScope(shield=True):
+                await asyncio.to_thread(
+                    persist_turn,
+                    session_id,
+                    agent_run.all_messages(),
+                    agent_run.new_messages(),
+                    digest,
+                )
 
 
 # Start times keyed by tool_call_id, so tool_result can report a duration.

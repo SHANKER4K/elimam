@@ -19,6 +19,7 @@ async def test_format(message: Message) -> None:
 - /start: بدأ و تصطيب محادثة جديدة
 - /model: اختيار و تغيير اعدادات النموذج
 - /reset: بدأ محادثة جديدة
+- /stop: إيقاف الرد الحالي
 - /help: مساعدة هذا المشروع للنمو
 
     """

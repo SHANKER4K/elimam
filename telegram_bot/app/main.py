@@ -34,6 +34,7 @@ async def main() -> None:
         timeout=settings.request_timeout,
     )
 
+    dp.include_router(chat.stop_router)
     dp.include_router(start.router)
     dp.include_router(model.router)
     dp.include_router(reset.router)
