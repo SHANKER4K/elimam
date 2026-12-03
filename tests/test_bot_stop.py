@@ -29,7 +29,7 @@ def test_stop_closes_the_stream_and_frees_the_user():
     async def endless(**_kwargs):
         try:
             while True:
-                yield "word "
+                yield "text", "word "
                 await asyncio.sleep(0.01)
         finally:
             closed.append(True)
@@ -56,7 +56,7 @@ def test_stop_closes_the_stream_and_frees_the_user():
 def test_cancelling_the_handler_itself_is_not_swallowed():
     async def endless(**_kwargs):
         await asyncio.sleep(3600)
-        yield ""
+        yield "text", ""
 
     async def main():
         running = asyncio.create_task(

@@ -5,9 +5,7 @@ import re
 from collections.abc import AsyncIterator
 from typing import Any
 
-from aiogram.types.message import Message
 import httpx
-from telegramify_markdown import markdownify
 
 # The backend streams citation tags (`<quran id="2:255">…</quran>`) for the web UI
 # to render as cards. Telegram has no such renderer, so keep the words and drop
@@ -19,8 +17,25 @@ def _plain(text: str) -> str:
     return _TAG_RE.sub("", text)
 
 
+def _client_detail(response: httpx.Response) -> str | None:
+    try:
+        detail = response.json().get("detail")
+    except (ValueError, AttributeError):
+        return None
+    return detail if isinstance(detail, str) else None
+
+
 class BackendError(RuntimeError):
-    pass
+    """`detail` is safe to show the user: the backend's own message for a
+    client error. The exception text itself is for the logs."""
+
+    def __init__(self, message: str = "", detail: str | None = None) -> None:
+        super().__init__(message)
+        self.detail = detail
+
+
+class BackendStreamError(BackendError):
+    """An `error` event in the answer stream; its message is meant for the user."""
 
 
 class BackendNotFound(BackendError):
@@ -72,11 +87,13 @@ class BackendClient:
                 return None
             return response.json()
         except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code
             body = exc.response.text[:500]
-            msg = f"Backend returned {exc.response.status_code}: {body}"
-            if exc.response.status_code == 404:
-                raise BackendNotFound(msg) from exc
-            raise BackendError(msg) from exc
+            msg = f"Backend returned {status}: {body}"
+            detail = _client_detail(exc.response) if 400 <= status < 500 else None
+            if status == 404:
+                raise BackendNotFound(msg, detail) from exc
+            raise BackendError(msg, detail) from exc
         except (httpx.HTTPError, ValueError) as exc:
             raise BackendError("Could not communicate with the backend") from exc
 
@@ -287,35 +304,16 @@ class BackendClient:
             headers=self._identity_headers(telegram_id),
         )
 
-    # DEPRECATED: to be removed in Phase D after `store_key` callers are replaced.
-    async def store_key(
-        self,
-        *,
-        path: str,
-        user_id: str,
-        provider: str,
-        api_key: str,
-        telegram_id: str,
-    ) -> None:
-        await self._request_json(
-            "POST",
-            path,
-            json_body={
-                "user_id": user_id, "provider": provider, "api_key": api_key
-            },
-            headers=self._identity_headers(telegram_id),
-        )
-
     async def stream_chat(
         self,
         *,
         path: str,
-        sender: Message,
         message: str,
         telegram_id: str,
         username: str | None,
         display_name: str | None,
-    ) -> AsyncIterator[str]:
+    ) -> AsyncIterator[tuple[str, str]]:
+        """Yields ("text", chunk) for the answer and ("tool", label) per tool call."""
         prompt = (
             "You are in Telegram, so ignore the printing formats of Quran and hadith. "
             "Use block quotes for Quran and hadith instead.\n\n"
@@ -334,8 +332,10 @@ class BackendClient:
                     # ponytail: must read inside the stream context;
                     # .text on an unread streaming response raises ResponseNotRead
                     body = (await response.aread()).decode(errors="replace")[:500]
+                    status = response.status_code
                     raise BackendError(
-                        f"Backend returned {response.status_code}: {body}"
+                        f"Backend returned {status}: {body}",
+                        _client_detail(response) if status < 500 else None,
                     )
 
                 event: str | None = None
@@ -352,35 +352,18 @@ class BackendClient:
                     except json.JSONDecodeError:
                         continue
 
-                    if event in {"tool"}:
+                    if event == "tool":
                         title = payload.get("title") or payload.get("text") or ""
                         subtitle = payload.get("subtitle") or ""
-                        text = f"🔎  **{title}**"
-                        if subtitle:
-                            text = f"{text}: **{subtitle}**"
-                        mdv2 = markdownify(text.strip())
-
-                        await sender.answer(
-                            mdv2,
-                            parse_mode="MarkdownV2",
-                        )
-
-                    if event == "error":
-                        raise BackendError(payload.get("message", "backend error"))
-                    if event == "message_start":
+                        yield "tool", f"{title}: {subtitle}" if subtitle else title
+                    elif event == "error":
+                        message_text = payload.get("message") or "backend error"
+                        raise BackendStreamError(message_text, message_text)
+                    elif event in {"message_start", "text_delta"} or event is None:
                         text = payload.get("text")
                         if text:
-                            yield _plain(text)
-                    if event == "text_delta":
-                        text = payload.get("text")
-                        if text:
-                            yield _plain(text)
-                    elif event in {"done", "message_end"}:
-                        if event == "done":
-                            break
-                    elif event is None:
-                        text = payload.get("text")
-                        if text:
-                            yield _plain(text)
+                            yield "text", _plain(text)
+                    elif event == "done":
+                        break
         except httpx.HTTPError as exc:
             raise BackendError("Could not connect to the backend") from exc

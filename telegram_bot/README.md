@@ -1,36 +1,34 @@
 # Elimam Telegram Bot
 
-Thin Telegram interface for the Elimam FastAPI backend.
+Thin Telegram interface for the Elimam FastAPI backend. The bot never touches the
+database: every operation goes through the backend.
 
 ## Flow
 
-- `/start` checks whether the Telegram user already exists.
-- New users choose a provider, enter an API key, choose a model, then choose `low`, `high`, or `max`.
-- The bot creates the user and the first session through the backend.
-- Normal messages are sent to `POST /chat/chat` as `{ "message": "..." }`.
-- The backend is responsible for resolving the authenticated Telegram user, active session, model configuration, and API key.
-- `/reset` deactivates the current session and creates a new active session using the same model configuration.
+- `/start` starts setup when the user has no active session: choose a provider, enter
+  an API key, choose a model, then a variant (`low`, `high`, `max`). Otherwise it says
+  welcome back.
+- `/model` changes the provider, model or key, or adds a custom OpenAI/Anthropic-compatible
+  endpoint.
+- `/providers` lists the user's connections, with sync and delete buttons.
+- `/reset` starts a new conversation with the same model. `/stop` stops the answer being
+  generated. `/help` lists the commands.
+- Any other text is sent to `POST /chat` as `{ "message": "..." }`. While the model
+  searches, one status message shows progress; it is deleted when the answer arrives.
 
 ## Provider configuration
 
-Edit `app/config.py`:
+Providers and their models come from the backend catalog (`GET /providers`, stored in the
+database). There is nothing to configure in the bot.
 
-```python
-PROVIDERS = {
-    "openai": {
-        "models": ["gpt-5", "gpt-5-mini"],
-    },
-}
-```
+## Backend contract
 
-## Important backend contract
+Bot requests carry `X-Bot-Secret` and, for a user, `X-Telegram-Id`. Paths can be
+overridden with the `BACKEND_*_PATH` variables in `app/config.py`.
 
-The bot expects these backend operations:
-
-- `GET /users/telegram/{telegram_id}` -> existing user or 404
-- `POST /users/add` -> creates user and accepts `api_key`
-- `GET /sessions/user_session/{user_id}` -> returns the current/active session
-- `POST /sessions/add` -> creates a session and returns its id
-- `PUT /sessions/{session_id}` -> can set `is_active=false`
-- `POST /chat/chat` -> accepts only `{ "message": "..." }` and returns SSE
-
+- `GET /users/telegram/{telegram_id}`, `POST /users/add`
+- `GET /sessions/active/user/{user_id}`, `POST /sessions/add`,
+  `PUT /sessions/{session_id}/model`, `POST /sessions/reset/{user_id}`
+- `GET /providers`, `GET /keys/{user_id}/{provider}/exists`
+- `/me/providers` (connect, custom, update, sync, delete)
+- `POST /chat` -> SSE (`text_delta`, `tool`, `error`, `done`, ...)

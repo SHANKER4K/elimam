@@ -2,7 +2,7 @@ import logging
 
 from aiogram import Router
 from aiogram.filters.command import Command
-from aiogram.types import Message, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 from app.backend import BackendClient, BackendError
 from telegramify_markdown import markdownify
 
@@ -11,31 +11,37 @@ router = Router()
 logger = logging.getLogger(__name__)
 
 
-@router.message(Command("help"))
-async def test_format(message: Message) -> None:
-    text = """
-> Commands:
+HELP_TEXT = """> الأوامر
 
-- /start: بدأ و تصطيب محادثة جديدة
-- /model: اختيار و تغيير اعدادات النموذج
-- /reset: بدأ محادثة جديدة
+- /start: بدء المحادثة وإعداد الحساب
+- /model: اختيار النموذج وتغيير إعداداته
+- /providers: إدارة مزودي الخدمة المتصلين بحسابك
+- /reset: بدء محادثة جديدة
 - /stop: إيقاف الرد الحالي
-- /help: مساعدة هذا المشروع للنمو
+- /help: هذه القائمة
 
-    """
+> Help me continue on this project
 
-    mdv2 = markdownify(text)
+**Paypal:** `medjahdiismail1998@gmail.com`
 
-    logger.info("MarkdownV2: %r", mdv2)
+**Binance:** `582355344`
+• BSC: `0x95f983d483c9aec9ffc198491fff598317abe8e8`
+• TRX: `TEfeRsKniPqWqjNgi3mZEzkjysmoHoBthm`
+• ETH: `0x95f983d483c9aec9ffc198491fff598317abe8e8`
+• TON: `UQDezY2u0Ujg3nbckKy_1JX71c2CB4zP_7oiMlyQcwzPv2m-`
 
-    await message.answer(
-        mdv2,
-        parse_mode="MarkdownV2",
-    )
-    await message.answer(
-        "القائمة الكاملة للمزودين: /providers",
-        parse_mode="MarkdownV2",
-    )
+
+**RedotPay:** `199250977`
+• BSC: `0x76e4668FaBaf27Ad69bEa1De71e73C09391Ace2E`
+• TRX: `TSWmeYgCwEYHgbHtZmvome6Q9HvdcPTWSS`
+• ETH: `0x76e4668FaBaf27Ad69bEa1De71e73C09391Ace2E`
+"""
+
+
+@router.message(Command("help"))
+async def cmd_help(message: Message) -> None:
+    await message.answer(markdownify(HELP_TEXT), parse_mode="MarkdownV2")
+
 
 @router.message(Command("providers"))
 async def cmd_providers(
@@ -60,8 +66,3 @@ async def cmd_providers(
         ]
     )
     await message.answer("إليك قائمة بمزودي الخدمة المتصلين بحسابك:", reply_markup=keyboard)
-
-    await message.answer(
-        "القائمة الكاملة للمزودين: /providers",
-        parse_mode="MarkdownV2",
-    )

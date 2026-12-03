@@ -1,13 +1,15 @@
 import asyncio
 import logging
+import time
+
 from aiogram import Bot, F, Router
-from aiogram.enums import parse_mode
 from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.utils.chat_action import ChatActionSender
-from app.backend import BackendClient, BackendError
+from telegramify_markdown import convert, split_markdownv2
+
+from app.backend import BackendClient, BackendError, BackendStreamError
 from app.config import Settings
-from telegramify_markdown import markdownify, split_markdownv2
 
 
 router = Router()
@@ -20,45 +22,46 @@ _running: dict[int, asyncio.Task] = {}
 
 logger = logging.getLogger(__name__)
 
-TELEGRAM_MAX_LENGTH = 4096
+# Telegram rate-limits edits; the status message changes at most this often.
+STATUS_EVERY = 2.0
 
 
-def split_text(text: str, max_length: int = TELEGRAM_MAX_LENGTH) -> list[str]:
-    if len(text) <= max_length:
-        return [text]
+class _Status:
+    """One progress message per answer, edited in place and deleted at the end.
 
-    chunks = []
-    current = ""
+    A failed update is only logged: progress is cosmetic, the answer is not.
+    """
 
-    for paragraph in text.split("\n\n"):
-        candidate = f"{current}\n\n{paragraph}" if current else paragraph
+    def __init__(self, message: Message) -> None:
+        self.message = message
+        self.sent: Message | None = None
+        self.labels: list[str] = []
+        self.edited_at = 0.0
 
-        if len(candidate) <= max_length:
-            current = candidate
-        else:
-            if current:
-                chunks.append(current)
+    async def show(self, label: str) -> None:
+        self.labels.append(label)
+        text = "🔎 جارٍ البحث في المصادر…\n\n" + "\n".join(
+            f"• {item}" for item in self.labels[-5:]
+        )
+        try:
+            if self.sent is None:
+                self.sent = await self.message.answer(text, parse_mode=None)
+            elif time.monotonic() - self.edited_at >= STATUS_EVERY:
+                await self.sent.edit_text(text, parse_mode=None)
+            else:
+                return
+            self.edited_at = time.monotonic()
+        except Exception:
+            logger.warning("status_update_failed", exc_info=True)
 
-            # Paragraph itself is too large
-            while len(paragraph) > max_length:
-                # Prefer splitting on a newline or space
-                split_at = paragraph.rfind("\n", 0, max_length)
-
-                if split_at == -1:
-                    split_at = paragraph.rfind(" ", 0, max_length)
-
-                if split_at == -1:
-                    split_at = max_length
-
-                chunks.append(paragraph[:split_at])
-                paragraph = paragraph[split_at:].lstrip()
-
-            current = paragraph
-
-    if current:
-        chunks.append(current)
-
-    return chunks
+    async def close(self) -> None:
+        sent, self.sent = self.sent, None
+        if sent is None:
+            return
+        try:
+            await sent.delete()
+        except Exception:
+            logger.warning("status_delete_failed", exc_info=True)
 
 
 @stop_router.message(Command("stop"))
@@ -105,6 +108,7 @@ async def handle_text(
 
 async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: Settings) -> None:
     user = message.from_user
+    status = _Status(message)
 
     async with ChatActionSender.typing(
         bot=bot,
@@ -113,35 +117,43 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
         try:
             text_parts: list[str] = []
 
-            async for chunk in backend.stream_chat(
+            async for kind, chunk in backend.stream_chat(
                 path=settings.chat_path,
-                sender=message,
                 message=message.text,
                 telegram_id=str(user.id),
                 username=user.username,
                 display_name=user.first_name,
             ):
-                text_parts.append(chunk)
+                if kind == "tool":
+                    await status.show(chunk)
+                else:
+                    text_parts.append(chunk)
 
+            await status.close()
             text = "".join(text_parts)
 
             if not text:
                 await message.answer("لم أستطع توليد رد.")
                 return
 
-            mdv2 = markdownify(text)
-
-            for chunk in split_text(mdv2):
+            # Split before rendering: cutting rendered MarkdownV2 can leave a
+            # lone escape and Telegram rejects the piece.
+            for chunk in split_markdownv2(*convert(text)):
                 await message.answer(
                     chunk,
                     parse_mode="MarkdownV2",
                 )
+
+        except BackendStreamError as exc:
+            await message.answer(f"تعذر إكمال الرد: {exc.detail}", parse_mode=None)
 
         except BackendError as exc:
             if " 409:" in str(exc):
                 await message.answer(
                     "لا توجد جلسة نشطة. استخدم /start أو /model لاختيار نموذج أولاً."
                 )
+            elif exc.detail:
+                await message.answer(f"تعذر إكمال الرد: {exc.detail}", parse_mode=None)
             else:
                 await message.answer("حدث خطأ في الاتصال بالخادم، حاول مرة أخرى.")
                 logger.error(exc)
@@ -149,3 +161,6 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
         except Exception:
             logger.exception("Error while processing text message")
             await message.answer("حدث خطأ أثناء تجهيز الرد، حاول مرة أخرى.")
+
+        finally:
+            await status.close()

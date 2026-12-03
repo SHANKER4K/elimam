@@ -63,6 +63,9 @@ async def cmd_start(
         await message.answer("Server connection failed. Try again.")
         return
 
+    # The identity middleware creates the user on any bot request, so "exists"
+    # does not mean "set up": only an active session does.
+    session = None
     if existing:
         try:
             session = await backend.get_active_session(
@@ -71,14 +74,10 @@ async def cmd_start(
                 telegram_id=telegram_id,
             )
         except BackendError:
-            session = None
-
-        if session is None:
-            await message.answer(
-                "مرحبا بك مجددا انت لم تختر النموذج الذي تريد العمل به. اكتب /model لكي تختار نموذج للعمل."
-            )
+            await message.answer("Server connection failed. Try again.")
             return
 
+    if session is not None:
         await message.answer(
             f"مرحبا بك مجددا، {user.first_name}! المحادثة موجودة بالفعل. اكتب ما تريد السؤال او البحث عنه \n\n"
             "يمكنك بدأ محادثة جديدة باستخدام /reset او /model لتغيير النموذج"
@@ -127,7 +126,7 @@ async def choose_provider(callback: CallbackQuery, state: FSMContext) -> None:
     await callback.answer()
 
 
-@router.message(Setup.api_key, F.text)
+@router.message(Setup.api_key, F.text & ~F.text.startswith("/"))
 async def receive_api_key(message: Message, state: FSMContext) -> None:
     api_key = message.text.strip()
     if not api_key:
@@ -221,7 +220,7 @@ async def choose_variant(
 
         provider_id = await backend.catalog_provider_id(telegram_id, provider)
         if provider_id is None:
-            raise BackendError(f"مزود خدمة غير معروف: {provider}")
+            raise BackendError("unknown provider", f"مزود خدمة غير معروف: {provider}")
         # Connect rather than the deprecated /keys/add shim: it stores the key
         # and seeds the provider's models in the same call, and hands back the
         # connection id the session must carry.

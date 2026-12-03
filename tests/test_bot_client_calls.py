@@ -2,8 +2,8 @@
 
 Two real failures motivate this. `manage_provider_sync` called
 `backend.sync_provider(cid)` where the signature is `sync_provider(telegram_id,
-connection_id)`, so the handler raised TypeError. And `store_key` is
-keyword-only, so a positional call would have failed the same way.
+connection_id)`, so the handler raised TypeError. And `stream_chat` is
+keyword-only, so a positional call would fail the same way.
 
 Parsed with `ast`, not imported: importing the bot needs aiogram and a token.
 """
@@ -95,11 +95,11 @@ def test_the_signatures_are_actually_being_read():
     assert "api_key" not in signatures["connect_provider"]["required"]
     # ...but a keyword-only parameter with no default is, even though it cannot
     # be passed positionally.
-    assert signatures["store_key"]["required"] == [
+    assert signatures["stream_chat"]["required"] == [
         "path",
-        "user_id",
-        "provider",
-        "api_key",
+        "message",
         "telegram_id",
+        "username",
+        "display_name",
     ]
     assert len(signatures) > 10
