@@ -79,8 +79,9 @@ def test_hadith_and_books_fill_their_own_labels():
     _, hadith = renderer().render('<hadith id="bukhari:1.0">الأعمال بالنيات</hadith>')
     assert hadith[0]["book"] == "bukhari"
     assert hadith[0]["grade"] == "صحيح"
-    # the anchor is a fragment of the matn, so the span is that fragment
-    assert hadith[0]["text"] == "الأَعْمَالُ بِالنِّيَّات"
+    # the anchor is a fragment, but a hadith is always shown whole
+    assert hadith[0]["text"] == PAYLOADS[("hadith", "bukhari:1.0")]["text"]
+    assert hadith[0]["match"] == "exact"
 
     _, book = renderer().render('<book id="0:12:3">الزهد</book>')
     assert book[0]["collection"] == "books"
