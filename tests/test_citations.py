@@ -202,3 +202,13 @@ def test_athar_card_holds_the_whole_record():
     _, cards = renderer().render('<athar id="0:7:1">مخلوق</athar>')
 
     assert cards[0]["text"] == PAYLOADS[("sunnah", "0:7:1")]["text"]
+
+
+def test_a_search_outage_keeps_the_words():
+    """#58: a lookup error must not lose the answer (or roll back its save)."""
+
+    def down(collection, ids):
+        raise ConnectionError("qdrant unreachable")
+
+    text, cards = CitationRenderer(lookup=down).render('قال <hadith id="bukhari:1.0">إنما الأعمال</hadith>.')
+    assert text == "قال إنما الأعمال." and cards == []

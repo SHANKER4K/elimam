@@ -5,10 +5,9 @@ import logging
 import os
 import time
 from typing import Any, get_args
-import uuid
 
 import anyio
-from fastapi import APIRouter, Header, HTTPException, Request
+from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
 import logfire
 from pydantic import BaseModel
@@ -67,7 +66,6 @@ from pydantic_ai_harness.compaction import (
 )
 from pydantic_graph import End
 
-from api.sessions import SessionCreate, create_web_session, get_session
 from db.connection import get_conn
 
 from retrieval import (
@@ -87,7 +85,7 @@ from retrieval import (
 from api.tool_presenter import describe_call, describe_result
 from retrieval.citations import CitationStream, render_citations
 from api.users import get_or_create_user_by_telegram_id
-from identity import Unauthorized, current_user_id, resolve_identity
+from identity import Unauthorized, resolve_identity
 from api.providers import resolve_model_config
 from provider_url import opencode_session_headers
 
@@ -106,18 +104,6 @@ router = APIRouter(prefix="/chat", tags=["Chat"])
 BOT_SHARED_SECRET = os.environ.get("BOT_SHARED_SECRET", "")
 
 retrieval.setup_indexes()
-
-
-class WebChatRequest(BaseModel):
-    message: str
-    model_name: str
-    model_provider: str
-    model_variant: str
-    session_id: str
-    # The caller's connection to `model_provider`. Builtin providers can also be
-    # resolved by slug, but a custom connection has no slug, so a brand-new
-    # web session must name it explicitly.
-    user_provider_id: str | None = None
 
 
 class ChatRequest(BaseModel):
@@ -387,6 +373,8 @@ def persist_turn(session_id: str, all_msgs, new_msgs, expected_digest: str | Non
     for the whole (minutes-long) model run.
     """
     payload = ModelMessagesTypeAdapter.dump_json(all_msgs).decode()
+    # Rendering citations calls Qdrant: done before the transaction opens.
+    rows = _chat_rows(new_msgs)
     with get_conn() as conn:
         try:
             with conn.cursor() as cur:
@@ -397,7 +385,7 @@ def persist_turn(session_id: str, all_msgs, new_msgs, expected_digest: str | Non
                 )
                 if cur.rowcount == 0:
                     raise SessionConflict(session_id)
-                _insert_chat_rows(cur, session_id, new_msgs)
+                _insert_chat_rows(cur, session_id, rows)
             conn.commit()
         except BaseException:
             conn.rollback()
@@ -435,10 +423,14 @@ def _project_message(m) -> tuple[str, str] | None:
     return role, text
 
 
-def _insert_chat_rows(cur, session_id: str, msgs) -> None:
+def _chat_rows(msgs) -> list[tuple[str, str]]:
+    return [row for row in map(_project_message, msgs) if row]
+
+
+def _insert_chat_rows(cur, session_id: str, rows: list[tuple[str, str]]) -> None:
     # Each INSERT's subquery sees the rows inserted before it in this
     # transaction, so +1 is the next free sequence every time.
-    for role, content in filter(None, map(_project_message, msgs)):
+    for role, content in rows:
         cur.execute(
             """
             INSERT INTO messages (session_id, role, content, sequence)
@@ -453,9 +445,10 @@ def _insert_chat_rows(cur, session_id: str, msgs) -> None:
 
 
 def append_session_messages(session_id: str, msgs) -> None:
+    rows = _chat_rows(msgs)
     with get_conn() as conn:
         with conn.cursor() as cur:
-            _insert_chat_rows(cur, session_id, msgs)
+            _insert_chat_rows(cur, session_id, rows)
         conn.commit()
 
 
@@ -621,6 +614,7 @@ async def _run_turn(
 
     history, digest = await asyncio.to_thread(load_session_state, session_id)
     citations = CitationStream()
+    tool_starts: dict[str, float] = {}  # tool_call_id -> start, for duration_ms
 
     async with agent.iter(prompt, message_history=history) as agent_run:
         # Whatever the run produced is persisted, even if it stopped early: the
@@ -632,7 +626,7 @@ async def _run_turn(
                     case ModelRequestNode(request=req):
                         for part in req.parts:
                             if isinstance(part, ToolReturnPart):
-                                started = _TOOL_STARTS.pop(part.tool_call_id, None)
+                                started = tool_starts.pop(part.tool_call_id, None)
                                 duration_ms = (
                                     round((time.monotonic() - started) * 1000)
                                     if started is not None
@@ -723,6 +717,7 @@ async def _run_turn(
                     case CallToolsNode(model_response=resp):
                         for part in resp.parts:
                             if isinstance(part, ToolCallPart):
+                                tool_starts[part.tool_call_id] = time.monotonic()
                                 args = part.args_as_dict()
                                 yield sse(
                                     "tool",
@@ -780,16 +775,8 @@ async def _run_turn(
                 )
 
 
-# Start times keyed by tool_call_id, so tool_result can report a duration.
-# ponytail: a tool that raises and exhausts retries never produces a
-# ToolReturnPart, so its entry is never popped — bounded by the tool calls in one
-# request; switch to an after_tool_execute hook if that ever grows.
-_TOOL_STARTS: dict[str, float] = {}
-
-
 @hooks.on.before_tool_execute
 async def log_tool_call(ctx, *, call, tool_def, args):
-    _TOOL_STARTS[call.tool_call_id] = time.monotonic()
     logger.info(
         "tool_call",
         extra={"tool": call.tool_name, "tool_call_id": call.tool_call_id},
@@ -849,84 +836,6 @@ def chat_stream(
         stream(
             req.message,
             session_id=session["id"],
-            provider_slug=model_provider,
-            provider_url=model_config["url"],
-            api_key=model_config["api_key"],
-            model_name=model_config["model"],
-            variant=model_config["variant"],
-            api_style=model_config["api_style"],
-            extra_headers=model_config["extra_headers"],
-        ),
-        media_type="text/event-stream",
-    )
-
-
-@router.post("/web")
-async def chat_web_stream(req: WebChatRequest, request: Request):
-
-    user_id = current_user_id(request)
-    model_provider = req.model_provider
-    model_name = req.model_name
-    model_variant = req.model_variant
-
-    try:
-        uuid.UUID(req.session_id)
-    except ValueError:
-        raise HTTPException(status_code=400, detail="session_id must be a UUID")
-
-    try:
-        session = await asyncio.to_thread(get_session, req.session_id)
-    except HTTPException as exc:
-        # Only "not found" means "start a new session". A DB outage must not
-        # fall through to create_web_session and collide on the primary key.
-        if exc.status_code != 404:
-            raise
-        session = None
-
-    if session is not None and str(session["user_id"]) != user_id:
-        # Do not leak whether the session exists for someone else.
-        raise HTTPException(status_code=404, detail="Session not found")
-
-    if not model_provider or not model_name or not model_variant:
-        raise HTTPException(
-            status_code=409,
-            detail="Active session is missing model configuration",
-        )
-
-    # The connection is resolved before the insert so a brand-new session is
-    # pinned to the connection that answered this request.
-    try:
-        model_config = resolve_model_config(
-            session["user_provider_id"] if session else req.user_provider_id,
-            model_provider,
-            model_name,
-            model_variant,
-            user_id,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    if model_config["api_key"] is None and model_config["requires_key"]:
-        raise HTTPException(400, "API key not set for this provider")
-
-    if session is None:
-        await asyncio.to_thread(
-            create_web_session,
-            req.session_id,
-            SessionCreate(
-                user_id=user_id,
-                source="web",
-                model_provider=model_provider,
-                model_name=model_name,
-                model_variant=model_variant,
-                user_provider_id=model_config["user_provider_id"],
-            ),
-        )
-
-    return StreamingResponse(
-        stream(
-            req.message,
-            session_id=req.session_id,
             provider_slug=model_provider,
             provider_url=model_config["url"],
             api_key=model_config["api_key"],

@@ -1,9 +1,11 @@
+import logging
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 
 from retrieval import SearchRequest, retrieval
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/search", tags=["Search"])
 
 # ponytail: a fixed cap, not a rate limiter. Each request runs a cross-encoder
@@ -37,9 +39,9 @@ async def _run(
     except Exception as exc:
         # ponytail: the class raises; Qdrant/TEI failures are upstream, so answer
         # 502 instead of the old 200-with-an-error-object-inside-the-list.
-        raise HTTPException(
-            status_code=502, detail=f"{type(exc).__name__}: {exc}"
-        ) from exc
+        # The exception text can name internal hosts: log it, answer generically.
+        logger.exception("search_failed", extra={"collection": request.collection})
+        raise HTTPException(status_code=502, detail="Search is unavailable") from exc
 
 
 @router.post("/dense_search")

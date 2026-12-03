@@ -1,4 +1,5 @@
 import os
+import threading
 from contextlib import contextmanager
 from psycopg2 import pool as pg_pool
 from dotenv import load_dotenv
@@ -28,6 +29,12 @@ connection_pool = pg_pool.ThreadedConnectionPool(
 )
 
 
+# ThreadedConnectionPool raises PoolError at once when every connection is out;
+# the semaphore makes callers wait for one instead.
+_free = threading.BoundedSemaphore(_max_conn)
+_WAIT_SECONDS = float(os.environ.get("DATABASE_POOL_TIMEOUT", "30"))
+
+
 @contextmanager
 def get_conn():
     """Borrow a connection from the pool and always return it, even on error.
@@ -38,7 +45,13 @@ def get_conn():
                 cur.execute(...)
             conn.commit()
     """
-    conn = connection_pool.getconn()
+    if not _free.acquire(timeout=_WAIT_SECONDS):
+        raise pg_pool.PoolError("no free database connection")
+    try:
+        conn = connection_pool.getconn()
+    except BaseException:
+        _free.release()
+        raise
     try:
         yield conn
     except Exception:
@@ -46,6 +59,7 @@ def get_conn():
         raise
     finally:
         connection_pool.putconn(conn)
+        _free.release()
 
 
 def close_pool() -> None:

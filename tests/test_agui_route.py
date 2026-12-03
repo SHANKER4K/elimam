@@ -242,7 +242,7 @@ def test_the_turn_guard_is_released_after_a_run_and_after_a_failing_run(route, m
     failed = post(client)
     assert failed.status_code == 200 and "RUN_ERROR" in failed.text
     assert THREAD not in agui._active_turns
-    assert len(calls["persisted"]) == 1, "the failed turn was not saved"
+    assert len(calls["persisted"]) == 2, "the failed turn (its prompt) is saved too (#54)"
 
 
 def test_a_setup_failure_releases_the_turn_guard(route, monkeypatch):
@@ -272,3 +272,42 @@ def test_a_conflicting_save_is_reported_to_the_client_not_raised(route, monkeypa
 
     assert response.status_code == 200
     assert "session_conflict" in response.text and "RUN_FINISHED" in response.text
+
+
+def test_a_run_that_fails_mid_answer_saves_the_prompt_and_the_partial_text(route, monkeypatch):
+    """#54: a provider error after some text must not wipe the turn."""
+    agui, client, calls = route
+    no_session(agui, monkeypatch)
+
+    async def breaks(messages, info):
+        yield "بداية الجواب"
+        raise RuntimeError("provider 502")
+
+    monkeypatch.setattr(agui, "_build_agent", lambda **_: Agent(FunctionModel(stream_function=breaks)))
+    response = post(client)
+
+    assert "RUN_ERROR" in response.text
+    (all_msgs, new_rows, digest), = calls["persisted"]
+    assert digest == "digest-1"
+    assert len(all_msgs) == len(PRIOR) + 2
+    prompt, partial = new_rows
+    assert prompt.parts[0].content == "ما حكم الصيام؟"
+    assert partial.parts[0].content == "بداية الجواب"
+
+
+def test_a_completed_run_is_saved_once(route, monkeypatch):
+    agui, client, calls = route
+    no_session(agui, monkeypatch)
+    post(client)
+    assert len(calls["persisted"]) == 1
+
+
+def test_a_db_outage_is_not_treated_as_a_new_session(route, monkeypatch):
+    agui, client, calls = route
+
+    def outage(sid):
+        raise HTTPException(status_code=500, detail="Database error")
+
+    monkeypatch.setattr(agui, "get_session", outage)
+    assert post(client).status_code == 500
+    assert calls["created"] == []

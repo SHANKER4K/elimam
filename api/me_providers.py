@@ -326,23 +326,6 @@ def _update_connection(user_id: str, connection_id: str, fields: dict[str, Any])
     return bool(changed)
 
 
-def _discard_connection(user_id: str, connection_id: str) -> None:
-    """Undo a create whose discovery step failed.
-
-    A 400 never carries the connection id, so a row saved before the failure
-    can never be cleaned up by the client: it just sits in the settings page as
-    a provider that does not work. Models cascade away with it.
-
-    ponytail: reuse ``_delete_connection`` (ownership predicate included)
-    rather than a second DELETE statement; a failure here is logged and leaves
-    the row, which is no worse than the old behaviour.
-    """
-    try:
-        _delete_connection(user_id, connection_id)
-    except Exception:
-        logger.exception("failed to discard connection after a failed create")
-
-
 def _delete_connection(user_id: str, connection_id: str) -> bool:
     """Delete the user's own connection; provider_models cascade."""
     with _conn() as conn:
@@ -686,10 +669,30 @@ def _discover(connection: dict[str, Any], api_key: str | None) -> tuple[list[str
     return model_ids, True
 
 
+def _probe(
+    base_url: str, default_base_url: str | None, api_style: str, extra_headers: dict
+) -> dict[str, Any]:
+    """The fields ``_discover`` reads, for a connection not saved yet."""
+    return {
+        "id": None,
+        "base_url": base_url,
+        "default_base_url": default_base_url,
+        "api_style": api_style,
+        "extra_headers": extra_headers,
+    }
+
+
 def _sync_discovered_models(
     user_id: str, connection: dict[str, Any], api_key: str | None
 ) -> tuple[list[str], bool]:
     model_ids, supported = _discover(connection, api_key)
+    _store_discovered(user_id, connection, model_ids, supported)
+    return model_ids, supported
+
+
+def _store_discovered(
+    user_id: str, connection: dict[str, Any], model_ids: list[str], supported: bool
+) -> None:
     if model_ids:
         _sync_models(
             user_id,
@@ -700,7 +703,6 @@ def _sync_discovered_models(
         )
     if supported:
         _mark_validated(user_id, connection["id"])
-    return model_ids, supported
 
 
 # ── Request bodies ───────────────────────────────────────────────────────────
@@ -759,10 +761,10 @@ def connect_provider(
     """Connect a builtin provider, seeding the catalog's models and then
     discovering the endpoint's own list.
 
-    The connection is saved before discovery runs, but a discovery failure
-    deletes it again before the error is raised, so a wrong key never leaves a
-    phantom provider behind. Models discovery finds that are not in the
-    catalog are stored disabled (see ``_sync_models``).
+    Discovery runs before anything is written, so a wrong key neither leaves a
+    phantom provider behind nor overwrites a working reconnected one. Models
+    discovery finds that are not in the catalog are stored disabled (see
+    ``_sync_models``).
     """
     provider = _catalog_by_id().get(body.provider_id)
     if provider is None:
@@ -774,6 +776,11 @@ def connect_provider(
 
     base_url = body.base_url or provider["default_base_url"]
     _validate_url(base_url, provider["default_base_url"])
+    extra_headers = _clean_headers(body.extra_headers)
+    discovered = _discover(
+        _probe(base_url, provider["default_base_url"], provider["api_style"], extra_headers),
+        api_key,
+    )
     connection_id = _upsert_connection(
         user_id,
         provider["id"],
@@ -782,7 +789,7 @@ def connect_provider(
         base_url=base_url,
         api_style=provider["api_style"],
         encrypted_key=_encrypt(api_key),
-        extra_headers=_clean_headers(body.extra_headers),
+        extra_headers=extra_headers,
     )
 
     catalog_models = list(provider["models"] or {})
@@ -795,11 +802,7 @@ def connect_provider(
         )
 
     connection = _require_connection(user_id, connection_id)
-    try:
-        _sync_discovered_models(user_id, connection, api_key)
-    except HTTPException:
-        _discard_connection(user_id, connection_id)
-        raise
+    _store_discovered(user_id, connection, *discovered)
     return _out(connection, _provider_models(user_id, connection_id))
 
 
@@ -814,6 +817,10 @@ def add_custom_provider(
 
     _validate_url(body.base_url, None)
     api_key = body.api_key or None
+    extra_headers = _clean_headers(body.extra_headers)
+    discovered = _discover(
+        _probe(body.base_url, None, body.api_style, extra_headers), api_key
+    )
     connection_id = _upsert_connection(
         user_id,
         None,
@@ -822,15 +829,11 @@ def add_custom_provider(
         base_url=body.base_url,
         api_style=body.api_style,
         encrypted_key=_encrypt(api_key),
-        extra_headers=_clean_headers(body.extra_headers),
+        extra_headers=extra_headers,
     )
 
     connection = _require_connection(user_id, connection_id)
-    try:
-        _sync_discovered_models(user_id, connection, api_key)
-    except HTTPException:
-        _discard_connection(user_id, connection_id)
-        raise
+    _store_discovered(user_id, connection, *discovered)
     return _out(connection, _provider_models(user_id, connection_id))
 
 
@@ -922,7 +925,7 @@ def add_model(
     return _find_model(models, body.model_id)
 
 
-@router.patch("/{connection_id}/models/{model_id}")
+@router.patch("/{connection_id}/models/{model_id:path}")
 def update_model(
     connection_id: UUID,
     model_id: str,
@@ -949,7 +952,7 @@ def update_model(
     return _find_model(models, model_id)
 
 
-@router.delete("/{connection_id}/models/{model_id}")
+@router.delete("/{connection_id}/models/{model_id:path}")
 def delete_model(
     connection_id: UUID,
     model_id: str,

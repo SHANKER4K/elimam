@@ -59,30 +59,6 @@ def test_identity_401s_are_logged_and_carry_a_request_id(client, monkeypatch):
     assert response.headers.get("X-Request-ID") == "req-123"
 
 
-def test_web_chat_does_not_treat_a_db_outage_as_a_new_session(client, monkeypatch):
-    import api.chat as chat
-
-    def outage(session_id):
-        raise HTTPException(status_code=500, detail="Database error")
-
-    created = []
-    monkeypatch.setattr(chat, "get_session", outage)
-    monkeypatch.setattr(chat, "create_web_session", lambda *a, **k: created.append(a))
-    response = client.post(
-        "/chat/web",
-        json={
-            "message": "q",
-            "model_name": "m",
-            "model_provider": "openai",
-            "model_variant": "low",
-            "session_id": str(uuid.uuid4()),
-        },
-        headers=_bot(f"tg-{uuid.uuid4().hex[:8]}"),
-    )
-    assert response.status_code == 500
-    assert created == []
-
-
 def test_lookup_misses_return_a_typed_not_found_for_the_llm():
     class _Empty:
         def scroll(self, **kwargs):

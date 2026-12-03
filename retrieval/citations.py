@@ -20,6 +20,7 @@ The same pass exists twice on purpose:
 from __future__ import annotations
 
 import html
+import logging
 import re
 from typing import Any, Callable
 
@@ -27,6 +28,8 @@ from pyarabic.araby import ALEFAT_PATTERN, DIACRITICS
 from rapidfuzz import fuzz
 
 from .retrieve import retrieval
+
+logger = logging.getLogger(__name__)
 
 # Tag name -> collection. `<book>` and `<athar>` are the human names of the
 # books/sunnah collections; both spellings are accepted.
@@ -128,7 +131,12 @@ class CitationRenderer:
         if not ids:
             return None
 
-        payload = self.lookup(collection, ids)
+        try:
+            payload = self.lookup(collection, ids)
+        except Exception:
+            # A search outage must not cost the answer: the words stay, uncarded.
+            logger.warning("citation_lookup_failed", exc_info=True, extra={"ids": ids})
+            return None
         # A miss is a non-empty dict too (`Retrieval.not_found`).
         if not isinstance(payload, dict) or not payload or "error" in payload:
             return None

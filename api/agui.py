@@ -1,9 +1,9 @@
 """AG-UI route: POST /chat/agui (issue #20).
 
-The same scholar agent as /chat/web, spoken over the AG-UI protocol through
+The same scholar agent as /chat, spoken over the AG-UI protocol through
 pydantic-ai's AGUIAdapter instead of the hand-written SSE in api/chat.py.
 
-- Identity, model resolution and session ownership are exactly /chat/web's.
+- Identity comes from the web app's session; the model comes from `forwardedProps`.
 - `threadId` is the session UUID; model/provider/variant/connection ride in
   `forwardedProps`. History stays server-side (`manage_message_history="server"`):
   the client sends only its new message.
@@ -20,10 +20,12 @@ import logging
 import uuid
 from typing import Any
 
+import anyio
 from ag_ui.core import CustomEvent
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import ValidationError
-from pydantic_ai.messages import ModelRequest
+from pydantic_ai.capabilities.hooks import Hooks
+from pydantic_ai.messages import ModelRequest, ModelResponse
 
 from api.agui_events import ElimamAGUIAdapter
 from api.chat import (
@@ -109,7 +111,7 @@ async def chat_agui(request: Request):
             ),
         )
 
-    # One turn per session at a time, as on /chat/web. Check and add happen with
+    # One turn per session at a time, as on /chat. Check and add happen with
     # no await between them, so a second request sees the first. Answered with
     # a plain 409 because the response has not started yet.
     if session_id in _active_turns:
@@ -151,12 +153,18 @@ async def chat_agui(request: Request):
     # in case a client resends the whole thread).
     user_turn = [m for m in adapter.messages if isinstance(m, ModelRequest)][-1:]
 
-    # ponytail: persisted on a completed run only. A run the user aborts
-    # (closing the connection) or that fails is not written, so that turn is
-    # simply absent from the history instead of half-recorded; the old /chat/web
-    # saved partial turns in a `finally`. Upgrade path: save RunCancelled
-    # .all_messages() from on_cancel once compaction can be told apart from new.
+    # The run's live message list, so a failed or stopped run can still be saved:
+    # it already holds a half-streamed answer (marked `interrupted`).
+    live: dict[str, Any] = {}
+    capture = Hooks()
+
+    @capture.on.before_model_request
+    async def remember_run(ctx, request_context):
+        live["ctx"] = ctx
+        return request_context
+
     async def on_complete(result):
+        live["saved"] = True
         try:
             # Atomic, and only if the stored history is still the one this turn
             # started from (compare-and-swap on `digest`, see persist_turn).
@@ -176,17 +184,41 @@ async def chat_agui(request: Request):
         except Exception:
             logger.exception("agui_save_failed", extra={"session_id": session_id})
 
+    def save_partial() -> None:
+        ctx = live.get("ctx")
+        if ctx is None:  # failed before the first model request
+            all_msgs, produced = [*history, *user_turn], []
+        else:
+            all_msgs = list(ctx.messages)
+            # Only answers become log rows; the prompt is already in user_turn.
+            produced = [
+                m for m in all_msgs
+                if isinstance(m, ModelResponse) and m.run_id == ctx.run_id
+            ]
+        persist_turn(session_id, all_msgs, [*user_turn, *produced], digest)
+
     async def guarded():
         # ponytail: released when the stream is iterated to its end or closed. A
         # response whose client vanishes before the first byte never starts
-        # this generator, so its `finally` cannot run; /chat/web's stream() has
-        # the same edge. Upgrade path: a TTL on the entry.
+        # this generator, so its `finally` cannot run. Upgrade path: a TTL on the entry.
         try:
             async for event in adapter.run_stream(
-                message_history=history, on_complete=on_complete
+                message_history=history, on_complete=on_complete, capabilities=[capture]
             ):
                 yield event
         finally:
+            # Not completed: a provider error (the adapter sent RUN_ERROR), a
+            # stop, or a closed connection. Save what there is, exactly once.
+            if not live.get("saved"):
+                try:
+                    # A closed connection cancels this scope; unshielded, the save
+                    # would be cancelled before its thread starts.
+                    with anyio.CancelScope(shield=True):
+                        await asyncio.to_thread(save_partial)
+                except Exception:
+                    logger.exception(
+                        "agui_partial_save_failed", extra={"session_id": session_id}
+                    )
             _active_turns.discard(session_id)
 
     return adapter.streaming_response(guarded())

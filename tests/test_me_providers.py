@@ -633,5 +633,29 @@ def test_a_create_that_fails_discovery_leaves_nothing_behind(env):
         },
     )
     assert response.status_code == 400
-    assert [c for c in env["calls"] if c[0] == "delete_connection"], "row was not discarded"
+    assert not [c for c in env["calls"] if c[0] == "upsert_connection"]
     assert env["connections"] == {}
+
+
+def test_a_failed_reconnect_keeps_the_working_connection(env):
+    """#57: a typo in a new key must not overwrite or delete the saved one."""
+    cid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"c-{PROVIDER['id']}"))
+    _seed(env, cid, "user-1")
+    env["discovery"] = (401, None)
+    response = _client("user-1").post(
+        "/me/providers", json={"provider_id": PROVIDER["id"], "api_key": "sk-typo"}
+    )
+    assert response.status_code == 400
+    assert env["connections"][cid]["has_key"] is True
+    assert env["models"][cid]
+    assert not [c for c in env["calls"] if c[0] in ("upsert_connection", "delete_connection")]
+
+
+def test_a_model_id_with_a_slash_can_be_updated_and_removed(env):
+    """#61: vendor-prefixed ids such as meta-llama/llama-3."""
+    _seed(env, CID, "user-1")
+    env["models"][CID].append(_model_row("meta-llama/llama-3"))
+    client = _client("user-1")
+    path = f"/me/providers/{CID}/models/meta-llama%2Fllama-3"
+    assert client.patch(path, json={"enabled": False}).status_code == 200
+    assert client.delete(path).json() == {"modelId": "meta-llama/llama-3", "enabled": False}
