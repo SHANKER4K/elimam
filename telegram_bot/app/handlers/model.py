@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -11,6 +13,9 @@ from app.handlers.start import models_keyboard, providers_keyboard, variants_key
 from app.states import ModelChange
 
 router = Router()
+logger = logging.getLogger(__name__)
+
+RETRY = "حاول مرة أخرى."
 
 
 async def _load_providers_or_notify(
@@ -156,12 +161,13 @@ async def model_receive_api_key(
     try:
         provider_id = await backend.catalog_provider_id(telegram_id, provider)
         if provider_id is None:
-            raise BackendError(f"مزود خدمة غير معروف: {provider}")
+            raise BackendError("unknown provider", f"مزود خدمة غير معروف: {provider}")
         connection = await backend.connect_provider(
             telegram_id, provider_id, api_key=api_key
         )
     except BackendError as exc:
-        await message.answer(f"تعذر حفظ مفتاح API: {exc}")
+        logger.warning("connect provider failed: %s", exc)
+        await message.answer(f"تعذر حفظ مفتاح API: {exc.detail or RETRY}")
         return
 
     # Pinned on the session so a custom connection (no catalog slug) resolves.
@@ -306,7 +312,8 @@ async def _add_custom_provider(
             api_key=api_key or None,
         )
     except BackendError as exc:
-        await message.answer(f"تعذر إضافة مزود مخصص: {str(exc)}")
+        logger.warning("add custom provider failed: %s", exc)
+        await message.answer(f"تعذر إضافة مزود مخصص: {exc.detail or RETRY}")
         return
 
     # The wizard validates models and variants against the state's catalog, so a
@@ -365,7 +372,7 @@ async def model_update_api_key(
     try:
         connection = await backend.connection_for_provider(telegram_id, provider)
         if not connection:
-            raise BackendError("لم يتم العثور على اتصال لهذا المزود.")
+            raise BackendError("no connection", "لم يتم العثور على اتصال لهذا المزود.")
 
         await backend.update_provider(
             telegram_id=telegram_id,
@@ -373,7 +380,8 @@ async def model_update_api_key(
             body={"api_key": api_key},
         )
     except BackendError as exc:
-        await message.answer(f"تعذر تحديث مفتاح API: {str(exc)}")
+        logger.warning("update key failed: %s", exc)
+        await message.answer(f"تعذر تحديث مفتاح API: {exc.detail or RETRY}")
         return
 
     await state.clear()
@@ -495,7 +503,9 @@ async def manage_provider_sync(
         await backend.sync_provider(str(callback.from_user.id), cid)
         await callback.answer("تمت مزامنة النماذج بنجاح ✅", show_alert=True)
     except BackendError as exc:
-        await callback.answer(f"فشلت المزامنة: {str(exc)}", show_alert=True)
+        logger.warning("sync provider failed: %s", exc)
+        # An alert holds at most 200 characters.
+        await callback.answer(f"فشلت المزامنة: {exc.detail or RETRY}"[:200], show_alert=True)
 
 @router.callback_query(F.data.startswith("manage_provider:delete:"))
 async def manage_provider_delete(
@@ -507,7 +517,8 @@ async def manage_provider_delete(
         await callback.message.edit_text("تم حذف الاتصال بنجاح. يمكنك إضافة مزود جديد باستخدام /model.")
         await callback.answer()
     except BackendError as exc:
-        await callback.answer(f"فشل الحذف: {str(exc)}", show_alert=True)
+        logger.warning("delete provider failed: %s", exc)
+        await callback.answer(f"فشل الحذف: {exc.detail or RETRY}"[:200], show_alert=True)
 
 @router.callback_query(F.data == "back_to_providers")
 async def manage_provider_back(

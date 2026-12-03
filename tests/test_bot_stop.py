@@ -29,7 +29,7 @@ def test_stop_closes_the_stream_and_frees_the_user():
     async def endless(**_kwargs):
         try:
             while True:
-                yield "word "
+                yield "text", "word "
                 await asyncio.sleep(0.01)
         finally:
             closed.append(True)
@@ -78,8 +78,8 @@ def test_cancelling_the_handler_itself_is_not_swallowed():
 
 def test_a_long_answer_is_sent_in_valid_pieces():
     async def answer(**_kwargs):
-        yield "a." * 3000  # cutting the escaped text left a lone backslash here
-        yield "\n\n**" + "word " * 1500 + "**"
+        yield "text", "a." * 3000  # cutting the escaped text left a lone backslash here
+        yield "text", "\n\n**" + "word " * 1500 + "**"
 
     async def main():
         message = _message("q")

@@ -12,10 +12,13 @@ pytest.importorskip("aiogram")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "telegram_bot"))
 
 from aiogram import Bot  # noqa: E402
+from aiogram.exceptions import TelegramBadRequest  # noqa: E402
 from aiogram.client.session.base import BaseSession  # noqa: E402
 from aiogram.types import CallbackQuery, Chat, Message, Update, User  # noqa: E402
 
+from app.backend import BackendError  # noqa: E402
 from app.config import Settings  # noqa: E402
+from app.handlers import chat  # noqa: E402
 from app.main import build_dispatcher  # noqa: E402
 from app.states import ModelChange  # noqa: E402
 
@@ -29,6 +32,8 @@ class FakeTelegram(BaseSession):
     def __init__(self):
         super().__init__()
         self.sent: list[str] = []
+        self.methods: list[str] = []
+        self.fail: set[str] = set()
 
     async def close(self):
         pass
@@ -37,17 +42,31 @@ class FakeTelegram(BaseSession):
         yield b""
 
     async def make_request(self, bot, method, timeout=None):
+        name = type(method).__name__
+        if name in self.fail:
+            self.fail.discard(name)
+            raise TelegramBadRequest(method=method, message="Too Many Requests")
+        self.methods.append(name)
         text = getattr(method, "text", None)
         if text is not None:
             self.sent.append(text)
-        if type(method).__name__ in {"SendMessage", "EditMessageText"}:
-            return Message(message_id=99, date=datetime.datetime.now(), chat=CHAT, text=text)
+        if name in {"SendMessage", "EditMessageText"}:
+            return Message(
+                message_id=99, date=datetime.datetime.now(), chat=CHAT, text=text
+            ).as_(bot)
         return True
 
 
 class FakeBackend:
     def __init__(self):
         self.calls: list[tuple] = []
+        self.events: list = []
+
+    async def stream_chat(self, **kwargs):
+        for event in self.events:
+            if isinstance(event, Exception):
+                raise event
+            yield event
 
     async def find_user(self, telegram_id, path_template):
         return {"id": "u1"}
@@ -177,5 +196,50 @@ def test_the_provider_button_opens_its_menu():
         await h.button("manage_provider:c1")
         assert h.backend.calls == []
         assert h.telegram.sent[-1].startswith("إدارة الاتصال")
+
+    run(scenario)
+
+
+def test_research_steps_share_one_status_message_that_is_deleted(monkeypatch):
+    monkeypatch.setattr(chat, "STATUS_EVERY", 0)
+
+    async def scenario(h):
+        h.backend.events = [("tool", "🔎 a"), ("tool", "🔎 b"), ("tool", "🔎 c"), ("text", "answer")]
+        await h.text("question")
+        methods = [m for m in h.telegram.methods if m != "SendChatAction"]
+        assert methods == [
+            "SendMessage", "EditMessageText", "EditMessageText", "SendMessage", "DeleteMessage"
+        ]
+        assert h.telegram.sent[:3] == ["🔎 a (1)", "🔎 b (2)", "🔎 c (3)"]
+        assert h.telegram.sent[-1] == "answer"
+
+    run(scenario)
+
+
+def test_status_updates_are_throttled():
+    async def scenario(h):
+        h.backend.events = [("tool", f"🔎 {i}") for i in range(5)] + [("text", "answer")]
+        await h.text("question")
+        assert h.telegram.methods.count("EditMessageText") == 0
+        assert h.telegram.sent[0] == "🔎 0 (1)" and h.telegram.sent[-1] == "answer"
+
+    run(scenario)
+
+
+def test_a_failed_status_message_does_not_lose_the_answer():
+    async def scenario(h):
+        h.telegram.fail.add("SendMessage")
+        h.backend.events = [("tool", "🔎 a"), ("text", "answer")]
+        await h.text("question")
+        assert h.telegram.sent == ["answer"]
+
+    run(scenario)
+
+
+def test_the_backends_error_reason_is_shown():
+    async def scenario(h):
+        h.backend.events = [("text", "partial"), BackendError("stream", "هناك رد قيد التوليد")]
+        await h.text("question")
+        assert h.telegram.sent == ["هناك رد قيد التوليد"]
 
     run(scenario)

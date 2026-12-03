@@ -1,6 +1,9 @@
 import asyncio
+import contextlib
 import logging
+import time
 from aiogram import Bot, F, Router
+from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.utils.chat_action import ChatActionSender
@@ -18,6 +21,9 @@ stop_router = Router()
 _running: dict[int, asyncio.Task] = {}
 
 logger = logging.getLogger(__name__)
+
+# Telegram limits edits of one message; a skipped step only delays the status.
+STATUS_EVERY = 2.0
 
 @stop_router.message(Command("stop"))
 async def cmd_stop(message: Message) -> None:
@@ -68,18 +74,36 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
         bot=bot,
         chat_id=message.chat.id,
     ):
+        # One message shows the current research step; it is deleted once done.
+        status: Message | None = None
+        steps = 0
+        shown_at = 0.0
         try:
             text_parts: list[str] = []
 
-            async for chunk in backend.stream_chat(
+            async for kind, chunk in backend.stream_chat(
                 path=settings.chat_path,
-                sender=message,
                 message=message.text,
                 telegram_id=str(user.id),
                 username=user.username,
                 display_name=user.first_name,
             ):
-                text_parts.append(chunk)
+                if kind == "text":
+                    text_parts.append(chunk)
+                    continue
+                steps += 1
+                if status is not None and time.monotonic() - shown_at < STATUS_EVERY:
+                    continue
+                label = f"{chunk} ({steps})"
+                try:
+                    if status is None:
+                        status = await message.answer(label, parse_mode=None)
+                    else:
+                        await status.edit_text(label, parse_mode=None)
+                    shown_at = time.monotonic()
+                except TelegramAPIError:
+                    # A lost status line must never cost the answer.
+                    logger.warning("status update failed", exc_info=True)
 
             text = "".join(text_parts)
 
@@ -96,7 +120,9 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
                 )
 
         except BackendError as exc:
-            if " 409:" in str(exc):
+            if exc.detail:
+                await message.answer(exc.detail, parse_mode=None)
+            elif " 409:" in str(exc):
                 await message.answer(
                     "لا توجد جلسة نشطة. استخدم /start أو /model لاختيار نموذج أولاً."
                 )
@@ -107,3 +133,8 @@ async def _reply(message: Message, bot: Bot, backend: BackendClient, settings: S
         except Exception:
             logger.exception("Error while processing text message")
             await message.answer("حدث خطأ أثناء تجهيز الرد، حاول مرة أخرى.")
+
+        finally:
+            if status is not None:
+                with contextlib.suppress(TelegramAPIError):
+                    await status.delete()

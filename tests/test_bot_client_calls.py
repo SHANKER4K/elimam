@@ -103,3 +103,41 @@ def test_the_signatures_are_actually_being_read():
         "telegram_id",
     ]
     assert len(signatures) > 10
+
+
+def test_a_client_error_carries_the_backends_detail_but_not_its_body():
+    import asyncio
+    import sys
+
+    import httpx
+    import pytest
+
+    pytest.importorskip("aiogram")
+    sys.path.insert(0, str(BOT.parent))
+    from app.backend import BackendClient, BackendError
+
+    replies = {
+        "/bad-key": httpx.Response(400, json={"detail": "مفتاح غير صالح"}),
+        "/validation": httpx.Response(422, json={"detail": [{"loc": ["body"]}]}),
+        "/crash": httpx.Response(500, text="Traceback: password=hunter2"),
+    }
+
+    async def main():
+        client = BackendClient("http://backend.test", "secret")
+        client._client = httpx.AsyncClient(
+            transport=httpx.MockTransport(lambda request: replies[request.url.path])
+        )
+        details = {}
+        for path in replies:
+            try:
+                await client._request_json("GET", path)
+            except BackendError as exc:
+                details[path] = exc.detail
+        await client.aclose()
+        return details
+
+    assert asyncio.run(main()) == {
+        "/bad-key": "مفتاح غير صالح",
+        "/validation": None,
+        "/crash": None,
+    }
