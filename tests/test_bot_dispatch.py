@@ -150,3 +150,32 @@ def test_the_optional_custom_key_can_be_skipped():
         assert await h.state.get_state() == ModelChange.model.state
 
     run(scenario)
+
+
+def test_help_lists_the_commands_and_providers_answers():
+    async def scenario(h):
+        await h.text("/help")
+        assert len(h.telegram.sent) == 1
+        assert "/stop" in h.telegram.sent[0] and "Paypal" in h.telegram.sent[0]
+        await h.text("/providers")
+        assert h.telegram.sent[-1] == "إليك قائمة بمزودي الخدمة المتصلين بحسابك:"
+
+    run(scenario)
+
+
+@pytest.mark.parametrize("action", ["sync", "delete"])
+def test_provider_sync_and_delete_buttons_reach_their_handler(action):
+    async def scenario(h):
+        await h.button(f"manage_provider:{action}:c1")
+        assert h.backend.calls == [(f"{action}_provider", "c1")]
+
+    run(scenario)
+
+
+def test_the_provider_button_opens_its_menu():
+    async def scenario(h):
+        await h.button("manage_provider:c1")
+        assert h.backend.calls == []
+        assert h.telegram.sent[-1].startswith("إدارة الاتصال")
+
+    run(scenario)

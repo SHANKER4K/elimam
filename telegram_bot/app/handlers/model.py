@@ -465,7 +465,8 @@ async def model_choose_variant(
     )
     await callback.answer()
 
-@router.callback_query(F.data.startswith("manage_provider:"))
+# Only "manage_provider:<id>": the sync and delete buttons share the prefix.
+@router.callback_query(F.data.regexp(r"^manage_provider:[^:]+$"))
 async def manage_provider_menu(
     callback: CallbackQuery, backend: BackendClient
 ) -> None:

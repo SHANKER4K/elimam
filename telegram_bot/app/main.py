@@ -11,8 +11,7 @@ from aiogram.types import Message
 
 from app.backend import BackendClient
 from app.config import Settings
-from app.handlers import chat, model, reset, start
-from app.handlers.help import router as test_format_router
+from app.handlers import chat, commands, model, reset, start
 
 
 async def end_setup_on_command(handler, event: Message, data: dict):
@@ -30,7 +29,7 @@ def build_dispatcher() -> Dispatcher:
     dp.include_router(start.router)
     dp.include_router(model.router)
     dp.include_router(reset.router)
-    dp.include_router(test_format_router)
+    dp.include_router(commands.router)
     dp.include_router(chat.router)
     return dp
 
