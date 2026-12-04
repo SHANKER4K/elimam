@@ -55,6 +55,15 @@ JEV_QUESTION = {
 logger = logging.getLogger(__name__)
 
 
+def book_id_ref(ids: str, point_id: int) -> str:
+    """Citation id of a books chunk: its `ids` plus the Qdrant point id.
+
+    The seeded `ids` ("category:book:chunk") repeat inside a book (84% of points
+    share one), so only the point id names a single chunk.
+    """
+    return f"{ids}@{point_id}"
+
+
 def hadith_id(book: str, number: float) -> str:
     """Citation id of a hadith, "book:number" with the number as the stored float."""
     return f"{book}:{float(number)}"
@@ -494,6 +503,14 @@ class Retrieval:
                 return self.not_found(collection, key)
             return self.by_hadith(book, number)
 
+        base, at, point_id = key.rpartition("@")
+        if at and point_id.isdigit():
+            points = self.client.retrieve(collection, [int(point_id)], with_vectors=False)
+            # The prefix must agree, or a re-seed has renumbered the points.
+            if not points or (points[0].payload or {}).get("ids") != base:
+                return self.not_found(collection, key)
+            return {**points[0].payload, "ids": key}
+
         points, _ = self.client.scroll(
             collection_name=collection,
             scroll_filter=models.Filter(
@@ -504,10 +521,14 @@ class Retrieval:
                     )
                 ]
             ),
+            limit=2,
             with_vectors=False,
         )
         if not points:
             return self.not_found(collection, key)
+        if len(points) > 1:
+            # Several chunks share this id: any one of them may be the wrong text.
+            return {"error": "ambiguous", "collection": collection, "id": key}
         return points[0].payload
 
     def by_book(self, collection: str, book_id: int, chunk_index: int):
@@ -531,7 +552,11 @@ class Retrieval:
         )
         if not points:
             return self.not_found(collection, f"{book_id}:{chunk_index}")
-        return points[0].payload
+        payload = points[0].payload
+        if collection == "books":
+            # Cite exactly the chunk returned (see book_id_ref).
+            payload = {**payload, "ids": book_id_ref(payload["ids"], points[0].id)}
+        return payload
 
     @staticmethod
     def not_found(collection: str, key: str) -> dict:
