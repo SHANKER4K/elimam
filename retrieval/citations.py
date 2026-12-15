@@ -99,11 +99,15 @@ def _normalize(text: str) -> tuple[str, list[int]]:
 
 
 def clean_chunk(text: str) -> str:
-    """Stored text as a reader should see it: no page markers, `\\n` lines."""
+    """Stored text as a reader should see it: no page markers, `\\n` lines.
+
+    No blank lines either: the text goes inside a tag in the markdown answer,
+    and a blank line there ends the HTML block, splitting the card in two.
+    """
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = _PRINT_PAGE_RE.sub(" ", text)
     text = _PAGE_MARKER_RE.sub("", text)
-    return re.sub(r"\n{3,}", "\n\n", text).strip()
+    return re.sub(r"\n\s*\n", "\n", text).strip()
 
 
 def _is_page_record(collection: str, payload: dict) -> bool:
