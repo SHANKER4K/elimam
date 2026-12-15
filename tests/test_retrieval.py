@@ -260,3 +260,46 @@ def test_get_chunk_delegates_to_by_id(monkeypatch):
         tools, "retrieval", SimpleNamespace(by_id=lambda c, i: {"collection": c, "id": i})
     )
     assert tools.get_chunk("quran", "2:255") == {"collection": "quran", "id": "2:255"}
+
+
+# Books `ids` repeat inside a book (seeded from a chunk number that restarts), so
+# a books citation names the Qdrant point too.
+TITLE = SimpleNamespace(id=15555, payload={"ids": "17:20878:0", "text": "مدونة الحنابلة"})
+PASSAGE = SimpleNamespace(id=15560, payload={"ids": "17:20878:0", "text": "يتوضا بالنبيذ"})
+
+
+class _Books:
+    def retrieve(self, collection_name, ids, with_vectors=False):
+        return [p for p in (TITLE, PASSAGE) if p.id in ids]
+
+    def scroll(self, collection_name, scroll_filter=None, limit=10, with_vectors=False):
+        return [TITLE, PASSAGE][:limit], None
+
+
+def _books() -> Retrieval:
+    r = Retrieval(url="http://127.0.0.1:1")
+    r.__dict__["client"] = _Books()
+    return r
+
+
+def test_a_books_hit_is_cited_by_its_point():
+    assert tools._compact("books", {"id": 15560, "payload": PASSAGE.payload})["ids"] == "17:20878:0@15560"
+    assert tools._compact("sunnah", {"id": 9, "payload": {"ids": "3:4:5"}})["ids"] == "3:4:5"
+
+
+def test_a_point_id_returns_that_chunk_not_the_first_with_the_same_ids():
+    out = _books().by_id("books", "17:20878:0@15560")
+    assert out["text"] == "يتوضا بالنبيذ" and out["ids"] == "17:20878:0@15560"
+
+
+def test_a_point_id_whose_ids_do_not_match_is_not_found():
+    """After a re-seed the same point id can hold another chunk."""
+    assert _books().by_id("books", "1:2:3@15560")["error"] == "not_found"
+
+
+def test_an_id_shared_by_several_chunks_is_ambiguous_not_the_first():
+    assert _books().by_id("books", "17:20878:0")["error"] == "ambiguous"
+
+
+def test_get_book_returns_a_citable_point_id():
+    assert _books().by_book("books", 20878, 0)["ids"] == "17:20878:0@15555"
