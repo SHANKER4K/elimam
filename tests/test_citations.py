@@ -212,3 +212,88 @@ def test_a_search_outage_keeps_the_words():
 
     text, cards = CitationRenderer(lookup=down).render('قال <hadith id="bukhari:1.0">إنما الأعمال</hadith>.')
     assert text == "قال إنما الأعمال." and cards == []
+
+
+# #85: one `sunnah` point that is a whole page of كتاب العلل, as stored
+# (`\r` lines, a printed-page break mid-sentence, the `<<page>>` marker).
+PAGE = (
+    "حَدَّثَنَا أَبُو بَكْرٍ، قَالَ: قَالَ يَحْيَى بْنُ سَعِيدٍ: مَالِكٌ، عَنْ سَعِيدِ بْنِ الْمُسَيِّبِ، "
+    "أَحَبُّ إِلَيَّ مِنْ سُفْيَانَ الثَّوْرِيِّ.\r"
+    "قَالَ يَحْيَى: مَا فِي الْقَوْمِ أَحَدٌ أَصَحُّ حَدِيثًا مِنْ مَالِكِ بْنِ أَنَسٍ، كَانَ\r\r⦗٢٤٤⦘\r"
+    "مَالِكٌ إِمَامًا فِي الْحَدِيثِ.\r"
+    "سَمِعْتُ أَحْمَدَ بْنَ حَنْبَلٍ يَقُولُ: مَا رَأَيْتُ بِعَيْنِي مِثْلَ يَحْيَى بْنِ سَعِيدٍ الْقَطَّانِ. <<51>>"
+)
+PAYLOADS[("sunnah", "9:642:51")] = {
+    "ids": "9:642:51",
+    "text": PAGE,
+    "book_name": "كتاب العلل الواقع بآخر جامع الترمذي - ت بشار",
+    "athar_number": -1,
+}
+THREE_TAGS = (
+    '<athar id="9:642:51">مالك عن سعيد بن المسيب أحب إلي</athar>\n\n'
+    '<athar id="9:642:51">ما في القوم أحد أصح حديثا من مالك بن أنس</athar>\n\n'
+    '<athar id="9:642:51">مالك إماما في الحديث</athar>'
+)
+
+
+def test_a_page_record_shows_the_cited_lines_not_the_whole_page():
+    _, cards = renderer().render(
+        '<athar id="9:642:51">مالك عن سعيد بن المسيب أحب إلي</athar>'
+    )
+
+    assert cards[0]["text"].startswith("حَدَّثَنَا أَبُو بَكْرٍ")
+    assert cards[0]["text"].endswith("مِنْ سُفْيَانَ الثَّوْرِيِّ.")
+    assert "مَا رَأَيْتُ بِعَيْنِي" not in cards[0]["text"]
+
+
+def test_tags_on_one_page_record_never_repeat_the_same_card():
+    text, cards = renderer().render(THREE_TAGS)
+
+    texts = [card["text"] for card in cards]
+    assert len(texts) == len(set(texts)) == 2
+    # The page break no longer splits Yahya's sentence, and the second and
+    # third anchors land on it: one card, not two.
+    assert texts[1] == (
+        "قَالَ يَحْيَى: مَا فِي الْقَوْمِ أَحَدٌ أَصَحُّ حَدِيثًا مِنْ مَالِكِ بْنِ أَنَسٍ، "
+        "كَانَ مَالِكٌ إِمَامًا فِي الْحَدِيثِ."
+    )
+    assert text.count("<athar ") == 2
+
+
+def test_the_stream_drops_a_repeated_card_too():
+    stream = CitationStream(renderer())
+    text, cards = "", []
+    for piece in THREE_TAGS.split("\n\n"):
+        chunk, new = stream.feed(piece + "\n\n")
+        text += chunk
+        cards += new
+
+    assert len(cards) == 2
+    assert text.count("<athar ") == 2
+
+
+def test_same_record_twice_in_a_message_shows_one_card():
+    text, cards = renderer().render(
+        '<athar id="0:7:1">مخلوق</athar> ثم <athar id="0:7:1">كافر</athar>'
+    )
+
+    assert len(cards) == 1
+    assert text.count("<athar ") == 1
+
+
+def test_page_markers_never_reach_a_card():
+    text, cards = renderer().render(THREE_TAGS)
+
+    for card in cards:
+        assert "<<" not in card["text"] and "⦗" not in card["text"]
+    assert "&lt;&lt;" not in text and "⦗" not in text
+
+
+def test_page_record_rendering_keeps_its_cards():
+    once, first = renderer().render(THREE_TAGS)
+    twice, cards = renderer().render(once)
+
+    # `match` may go from fuzzy to exact (the anchor is now the source text);
+    # the cards themselves must not change.
+    assert [c["text"] for c in cards] == [c["text"] for c in first]
+    assert twice.count("<athar ") == 2
