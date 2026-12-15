@@ -5,7 +5,9 @@ shown. It never transcribes scripture: the inner text is an **anchor**, and this
 module replaces it with the canonical span from the retrieved chunk — matched
 with rapidfuzz, so a partial or diacritic-free anchor still lands on the right
 words, with the source's own diacritics. A hadith or athar card holds the whole
-record, and a tafsir card the whole line (one narration with its chain).
+record, and a tafsir card the whole line (one narration with its chain). An
+athar point that is a whole book page holds only the lines that were cited, and
+a message never shows the same card twice.
 
 Resolution only accepts ids that exist in the collection, so a fabricated id
 cannot produce a card; the tag is dropped and the anchor stays as prose.
@@ -68,6 +70,12 @@ _ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
 
 _DROP = set(DIACRITICS) | {"\u200f"}
 
+# Shamela markers inside stored text: `<<51>>` is the page of the record (the
+# prompt reads it from tool results), `⦗٢٤٤⦘` a printed-page break, which
+# usually falls mid-sentence. Neither belongs in a card.
+_PAGE_MARKER_RE = re.compile(r"\s*<<\d+>>")
+_PRINT_PAGE_RE = re.compile(r"\s*⦗[^⦘]*⦘\s*")
+
 Lookup = Callable[[str, str], Any]
 
 
@@ -88,6 +96,24 @@ def _normalize(text: str) -> tuple[str, list[int]]:
         index.append(position)
 
     return "".join(chars), index
+
+
+def clean_chunk(text: str) -> str:
+    """Stored text as a reader should see it: no page markers, `\\n` lines."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _PRINT_PAGE_RE.sub(" ", text)
+    text = _PAGE_MARKER_RE.sub("", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def _is_page_record(collection: str, payload: dict) -> bool:
+    """A `sunnah` point that holds a whole book page, not one narration.
+
+    Books of عِلَل and the like are seeded page by page, with no athar number
+    (`athar_number == -1`): showing the whole record would show the whole page,
+    once per tag (#85).
+    """
+    return collection == "sunnah" and payload.get("athar_number") == -1
 
 
 def match_span(chunk: str, anchor: str, whole_line: bool = False) -> tuple[str, str]:
@@ -141,10 +167,14 @@ class CitationRenderer:
         if not isinstance(payload, dict) or not payload or "error" in payload:
             return None
 
-        chunk = payload.get("text") or ""
-        text, match = match_span(chunk, anchor, whole_line=collection == "tafsir")
-        # One record is one narration: a span drops the chain and most of the text.
-        if collection in ("hadith", "sunnah"):
+        chunk = clean_chunk(payload.get("text") or "")
+        page = _is_page_record(collection, payload)
+        text, match = match_span(
+            chunk, anchor, whole_line=collection == "tafsir" or page
+        )
+        # One record is one narration: a span drops the chain and most of the
+        # text. A page record holds many, so it keeps the lines that were cited.
+        if collection in ("hadith", "sunnah") and not page:
             text = chunk
 
         labels = {k: payload[k] for k in LABEL_FIELDS if payload.get(k) is not None}
@@ -163,6 +193,7 @@ class CitationRenderer:
     def render(self, text: str) -> tuple[str, list[dict]]:
         """Rewrite every complete tag in a finished text."""
         cards: list[dict] = []
+        seen: set[tuple[str, str, str]] = set()
 
         def replace(match: re.Match) -> str:
             attrs = dict(_ATTR_RE.findall(match.group("attrs")))
@@ -172,6 +203,8 @@ class CitationRenderer:
             if resolved is None:
                 return match.group("inner") or ""
             rendered, card = resolved
+            if _seen_before(card, seen):
+                return ""
             cards.append(card)
             return rendered
 
@@ -180,6 +213,19 @@ class CitationRenderer:
     def plain(self, text: str) -> str:
         """Strip the tags, keeping readable text and a bracketed reference."""
         return plain_text(text)
+
+
+def _seen_before(card: dict, seen: set[tuple[str, str, str]]) -> bool:
+    """True when this message already shows a card with the same text.
+
+    Several tags on one record that land on the same words would repeat the
+    same card (#85); the first one stays, the rest are dropped.
+    """
+    key = (card["collection"], card["ids"], card["text"])
+    if key in seen:
+        return True
+    seen.add(key)
+    return False
 
 
 def _attrs_to_string(attrs: dict) -> str:
@@ -233,6 +279,7 @@ class CitationStream:
         self.renderer = renderer or CitationRenderer()
         self.buffer = ""
         self.text = ""
+        self.seen: set[tuple[str, str, str]] = set()
 
     def feed(self, delta: str) -> tuple[str, list[dict]]:
         self.buffer += delta
@@ -266,8 +313,9 @@ class CitationStream:
                 out.append(match.group("inner") or "")
             else:
                 rendered, card = resolved
-                out.append(rendered)
-                cards.append(card)
+                if not _seen_before(card, self.seen):
+                    out.append(rendered)
+                    cards.append(card)
 
             self.buffer = self.buffer[match.end() :]
 
