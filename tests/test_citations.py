@@ -297,3 +297,13 @@ def test_page_record_rendering_keeps_its_cards():
     # the cards themselves must not change.
     assert [c["text"] for c in cards] == [c["text"] for c in first]
     assert twice.count("<athar ") == 2
+
+
+def test_a_card_never_holds_a_blank_line():
+    # A blank line inside the tag ends the markdown HTML block: the card would
+    # show the first paragraph and the rest would fall out as plain text.
+    PAYLOADS[("sunnah", "9:642:52")] = {**PAYLOADS[("sunnah", "9:642:51")], "text": "سطر أول\r\r\rسطر ثان"}
+    text, cards = renderer().render('<athar id="9:642:52">سطر أول سطر ثان</athar>')
+
+    assert cards[0]["text"] == "سطر أول\nسطر ثان"
+    assert "\n\n" not in text
