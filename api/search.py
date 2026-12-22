@@ -23,7 +23,9 @@ def _enforce_caps(request: SearchRequest) -> None:
 
 
 async def _run(
-    request: SearchRequest, mode: Literal["dense", "sparse", "hybrid"]
+    request: SearchRequest,
+    mode: Literal["dense", "sparse", "hybrid"],
+    rerank: bool = True,
 ) -> list:
     _enforce_caps(request)
 
@@ -35,6 +37,7 @@ async def _run(
             rerank_pool=request.rerank_pool,
             filters=request.filters,
             mode=mode,
+            rerank=rerank,
         )
     except Exception as exc:
         # ponytail: the class raises; Qdrant/TEI failures are upstream, so answer
@@ -50,8 +53,9 @@ async def dense_search_endpoint(request: SearchRequest) -> list:
 
 
 @router.post("/sparse_search")
-async def sparse_search_endpoint(request: SearchRequest) -> list:
-    return await _run(request, "sparse")
+async def sparse_search_endpoint(request: SearchRequest, rerank: bool = True) -> list:
+    # ?rerank=false is the note editor's source picker: plain BM25 order.
+    return await _run(request, "sparse", rerank)
 
 
 @router.post("/hybrid_search")

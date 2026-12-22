@@ -8,6 +8,10 @@ every one of these assertions was unreachable without the full stack running.
 import asyncio
 from types import SimpleNamespace
 
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from api import search as search_api
 from retrieval import Retrieval, get_books_books, get_books_sunnah, tools
 from retrieval.schemas import HadithFilters, HadithId, QuranFilters, QuranId, QuranSearchRequest, TafsirId
 
@@ -130,6 +134,47 @@ def test_retrieve_dispatches_on_mode():
         ) == []
 
     assert calls == ["quran", "quran", "quran"]
+
+
+def test_retrieve_without_rerank_keeps_bm25_order():
+    r = Retrieval(url="http://127.0.0.1:1")
+    limits = []
+
+    async def fake_points(collection, query_text, limit, query_filter):
+        limits.append(limit)
+        return [{"id": 1}, {"id": 2}]
+
+    async def no_rerank(*args):
+        raise AssertionError("reranker was called")
+
+    r.__dict__["_sparse_points"] = fake_points
+    r.__dict__["rerank"] = no_rerank
+
+    top = asyncio.run(
+        r.retrieve(
+            collection="quran", query_text="الرحمن", top_k=8, mode="sparse", rerank=False
+        )
+    )
+    assert top == [{"id": 1}, {"id": 2}]
+    assert limits == [8], "without a rerank there is no pool to over-fetch"
+
+
+def test_sparse_endpoint_passes_the_rerank_flag(monkeypatch):
+    seen = []
+
+    async def fake_retrieve(**kwargs):
+        seen.append((kwargs["mode"], kwargs["rerank"]))
+        return []
+
+    monkeypatch.setattr(search_api, "retrieval", SimpleNamespace(retrieve=fake_retrieve))
+    app = FastAPI()
+    app.include_router(search_api.router)
+    client = TestClient(app)
+    body = {"collection": "quran", "query_text": "الرحمن"}
+    for url in ("/search/sparse_search?rerank=false", "/search/sparse_search"):
+        assert client.post(url, json=body).status_code == 200
+
+    assert seen == [("sparse", False), ("sparse", True)]
 
 
 def test_search_tool_clamps_top_k(monkeypatch):

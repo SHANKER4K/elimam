@@ -469,12 +469,14 @@ class Retrieval:
         rerank_pool: int = 50,
         filters: BaseModel | None = None,
         mode: RetrievalMode = "hybrid",
+        rerank: bool = True,
     ) -> list[dict]:
         """Search one collection and rerank the candidates.
 
         `mode` picks the candidate generator: "hybrid" (dense+BM25 RRF, the
         default and what the agent uses), "dense" (semantic only), or "sparse"
-        (BM25 only). All three end in the same cross-encoder rerank.
+        (BM25 only). All three end in the same cross-encoder rerank, unless
+        `rerank=False`: then the top_k come back in the generator's own order.
         """
         query_text = self.preprocess(query_text)
         query_filter = self.build_filter(filters)
@@ -484,6 +486,9 @@ class Retrieval:
             "sparse": self._sparse_points,
             "hybrid": self._hybrid_points,
         }
+
+        if not rerank:
+            return await fetchers[mode](collection, query_text, top_k, query_filter)
 
         points = await fetchers[mode](
             collection, query_text, rerank_pool, query_filter

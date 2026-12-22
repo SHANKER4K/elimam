@@ -139,7 +139,7 @@ identity in the body.** Public paths: `/chat`, `/chat/health`, `/providers`,
 | `POST /chat/web` | web chat `{message, model_name, model_provider, model_variant, session_id, user_provider_id?}`; SSE; persists pydantic-ai messages to `sessions.pydantic_message` |
 | `POST /chat/agui` | same agent over the [AG-UI](https://docs.ag-ui.com) protocol (`RunAgentInput` body, SSE out). `threadId` = session UUID; `forwardedProps` = `{model_provider, model_name, model_variant, user_provider_id?}`; the client sends only its new message, history stays in `sessions.pydantic_message`. Tool events carry a `metadata` bag; extra CUSTOM events `citation` and `tool_call_ready` (`api/agui_events.py`) |
 | `GET /chat/health` | liveness (used by compose healthcheck) |
-| `POST /search/dense_search`, `/sparse_search`, `/hybrid_search` | `{collection, query_text (Arabic), top_k ≤ 100, filters?, rerank_pool ≤ 500}` |
+| `POST /search/dense_search`, `/sparse_search`, `/hybrid_search` | `{collection, query_text (Arabic), top_k ≤ 100, filters?, rerank_pool ≤ 500}`; `/sparse_search?rerank=false` returns plain BM25 order |
 | `GET /providers` | public catalog `{slug: {url, models}}` (DB-backed, cached in-process) |
 | `GET /me/connections` `POST /me/connections` `POST /me/connections/custom` `PATCH/DELETE /me/connections/{id}` | per-user provider connections (`user_providers`) |
 | `POST /me/connections/{id}/sync` `POST .../models` `PATCH/DELETE .../models/{model_id}` | model discovery / manual add / enable-disable |
