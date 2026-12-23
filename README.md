@@ -126,12 +126,18 @@ python -m vectordb.backfill_book_ids             # idempotent, payloads only
 `retrieval/isnad_links.csv` says which hadith-kg record is the same hadith as
 each of ours (`bukhari:97.0` is their al-Bukhari no. 96). The numbers differ, so
 always go through this file. A hadith that is not in it has no known chains.
-Nothing reads it yet. To rebuild it:
+
+`retrieval/isnad.sqlite` is built from it: every chain of those hadiths in the
+nine books, the narrators and what the critics said of them. It is committed and
+opened read-only by `retrieval/isnad.py` (the `get_isnad` tool and the drawing
+behind the `<isnad id="bukhari:1.0"/>` tag), so there is nothing to deploy. To
+rebuild both:
 
 ```bash
 # hadith-kg.db: https://huggingface.co/datasets/emadjumaah/hadith-kg (CC-BY-4.0, credit it)
 # editions/ara-<book>.json: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/
 python -m scripts.match_isnads hadith-kg.db editions/ retrieval/isnad_links.csv
+python -m scripts.build_isnad_db hadith-kg.db retrieval/isnad_links.csv retrieval/isnad.sqlite
 ```
 
 ## API reference
