@@ -83,6 +83,10 @@ def _count_summary(result: Any) -> str:
     return "تم"
 
 
+def _isnad_summary(result: Any) -> str:
+    return f"{result['chains_known']} طريقًا"
+
+
 def _is_error(result: Any) -> bool:
     return (
         isinstance(result, list)
@@ -128,6 +132,9 @@ PRESENTERS: dict[str, ToolPresenter] = {
     "get_quran": ToolPresenter("آية قرآنية", "quran", _ids_of),
     "get_tafsir": ToolPresenter("تفسير آية", "tafsir", _ids_of),
     "get_hadith": ToolPresenter("حديث", "hadith", _hadith_subtitle),
+    "get_isnad": ToolPresenter(
+        "أسانيد الحديث", "hadith", lambda a: str(a.get("ids") or ""), _isnad_summary
+    ),
     "get_book": ToolPresenter("مقتطف من كتاب", "book", _chunk_subtitle),
     "get_sunnah": ToolPresenter("أثر", "athar", _chunk_subtitle),
     "get_chunk": ToolPresenter("قراءة مقتطف", "book", lambda a: str(a.get("ids") or "")),

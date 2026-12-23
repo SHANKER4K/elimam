@@ -29,6 +29,7 @@ from typing import Any, Callable
 from pyarabic.araby import ALEFAT_PATTERN, DIACRITICS
 from rapidfuzz import fuzz
 
+from . import isnad
 from .retrieve import retrieval
 
 logger = logging.getLogger(__name__)
@@ -43,6 +44,7 @@ TAG_COLLECTIONS = {
     "books": "books",
     "athar": "sunnah",
     "sunnah": "sunnah",
+    "isnad": "isnad",
 }
 
 # Payload fields copied onto the rendered tag so a UI can label the card.
@@ -62,7 +64,7 @@ LABEL_FIELDS = (
 MATCH_CUTOFF = 80
 
 _TAG_RE = re.compile(
-    r"<(?P<name>quran|tafsir|hadith|book|books|athar|sunnah)\b"
+    r"<(?P<name>quran|tafsir|hadith|book|books|athar|sunnah|isnad)\b"
     r"(?P<attrs>[^>]*?)(?:/>|>(?P<inner>.*?)</(?P=name)>)",
     re.S,
 )
@@ -161,6 +163,9 @@ class CitationRenderer:
         if not ids:
             return None
 
+        if name == "isnad":
+            return _isnad_card(ids)
+
         try:
             payload = self.lookup(collection, ids)
         except Exception:
@@ -217,6 +222,18 @@ class CitationRenderer:
     def plain(self, text: str) -> str:
         """Strip the tags, keeping readable text and a bracketed reference."""
         return plain_text(text)
+
+
+def _isnad_card(ids: str) -> tuple[str, dict] | None:
+    """The drawing of a hadith's chains. The model gives the id and nothing else."""
+    drawing = isnad.draw(ids)
+    if drawing is None:
+        return None
+    text, labels = drawing
+    rendered = _render_tag("isnad", {"id": ids, **labels}, text)
+    card = {"collection": "isnad", "ids": ids, "text": text, "tag": rendered, **labels}
+    # A block of its own, wherever in a line the model put the tag.
+    return f"\n\n{rendered}\n\n", card
 
 
 def _seen_before(card: dict, seen: set[tuple[str, str, str]]) -> bool:

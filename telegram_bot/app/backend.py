@@ -10,7 +10,9 @@ import httpx
 # The backend streams citation tags (`<quran id="2:255">…</quran>`) for the web UI
 # to render as cards. Telegram has no such renderer, so keep the words and drop
 # the markup; the model's own prose still names the source.
-_TAG_RE = re.compile(r"</?[A-Za-z][^>]*>")
+# An <isnad> holds a drawing's source, not words, so it goes whole. The backend
+# resolves a tag before sending it, so one is never split across two chunks.
+_TAG_RE = re.compile(r"<isnad\b.*?</isnad>|</?[A-Za-z][^>]*>", re.S)
 
 
 def _plain(text: str) -> str:

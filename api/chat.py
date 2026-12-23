@@ -77,6 +77,7 @@ from retrieval import (
     get_books_sunnah,
     get_chunk,
     get_hadith,
+    get_isnad,
     get_quran,
     get_tafsir,
     retrieval,
@@ -156,6 +157,7 @@ tools = FunctionToolset(
     tools=[
         get_quran,
         get_hadith,
+        get_isnad,
         get_tafsir,
         get_book,
         get_books_books,
