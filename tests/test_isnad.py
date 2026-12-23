@@ -276,7 +276,7 @@ def test_a_man_we_do_not_know_has_his_name_and_no_grade(monkeypatch):
 
 
 def test_a_name_many_men_share_is_nobody_until_his_neighbours_tell(monkeypatch):
-    alone = drawn("حدثنا سفيان قال: كذا", monkeypatch, author="")
+    alone = drawn("حدثنا سهلان، حدثنا سفيان قال: كذا", monkeypatch, author="")
     assert '["سفيان"]:::unknown' in alone
     told = drawn("حدثنا الحميدي، حدثنا سفيان، عن الزهري قال: كذا", monkeypatch)
     assert "سفيان بن عيينة" in told
@@ -336,12 +336,27 @@ def test_a_record_of_many_narrations_needs_the_words_of_one():
     assert renderer().render(text.strip())[0] == text
 
 
+def test_who_opens_with_he_said_is_the_first_man(monkeypatch):
+    source = drawn(
+        "٣ - قال حنبل: وسمعت أبا نعيم الفضل بن دكين يقول: كذا", monkeypatch, author=""
+    )
+    assert "أبو نعيم" in men_of(source)[0] or "الفضل بن دكين" in men_of(source)[0]
+    assert "حنبل" in men_of(source)[1]
+
+
+def test_a_footnote_mark_does_not_cut_a_name(monkeypatch):
+    source = drawn("فقد أخبرنا قتيبة بن* سعيد، ثنا مالك قال: كذا", monkeypatch)
+    assert "قتيبة بن سعيد الثقفي" in source
+
+
 def test_a_text_without_an_isnad_has_no_drawing(monkeypatch):
     for text in (
         "باب في الإيمان",
         "قال: وسألته عن الرجل يصلي وحده",
         "",
         "من كذب علي فليتبوأ",
+        "سمعت منه حديثا فأعجبني",
+        "قال أحمد: لا بأس به",
     ):
         lookup = lambda *_, text=text: athar("1:1:1", text)
         assert isnad.draw("1:1:1", "", lookup) is None, text

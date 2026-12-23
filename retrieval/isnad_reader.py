@@ -17,7 +17,7 @@ _MARKS = re.compile(
 )
 # Markup, page numbers, asides, and "رحمه الله" written as one sign.
 _DROP = re.compile(
-    r"<[^>]*>|<<\d+>>|⦗[^⦘]*⦘|\([٠-٩\d]+\)|\[[^\]]*\]|[\ufd40-\ufd4f\ufdfa\ufdfb\ufdfd-\ufdff]"
+    r"<[^>]*>|<<\d+>>|⦗[^⦘]*⦘|\(¬?[٠-٩\d]+\)|\[[^\]]*\]|[\ufd40-\ufd4f\ufdfa\ufdfb\ufdfd-\ufdff]"
 )
 _TOKEN = re.compile(
     r"[\u0621-\u065f\u0670\u0671\u0640]+|[^\s\u0621-\u065f\u0670\u0671\u0640]"
@@ -57,7 +57,7 @@ _NO_NAME = (
     | frozenset(
         "ح رضي رحمه رحمها عنه عنها عنهما في علي الي ثم اذا لما لا ما قد كان كانت كنت كنا وكان وكانت لو "
         "يحدث تحدث املاء لفظا قراءه انا اني يذكر ذكر وذكر كلاهما كلهم جميعا وغيره عليه السلام تعالي "
-        "يسال سال يقرا فقلت فقيل عمن قلت قلنا سالت سالنا سئل رايت كتب مثله نحوه بمثله بنحوه بهذا هذا ذلك وهي هي التي الذي حديث الحديث قوله وعن ايضا".split()
+        "يسال سال يقرا فقلت فقيل عمن قلت قلنا سالت سالنا سئل رايت كتب منه منها منهم له لها لهم فيه به مثله نحوه بمثله بنحوه بهذا هذا ذلك وهي هي التي الذي حديث الحديث قوله وعن ايضا".split()
     )
 )
 _JOINS_NEXT = frozenset(
@@ -213,6 +213,9 @@ class _Reader:
             before = fold(current[-1]) if current else ""
             if not key:  # a mark ends the name, unless "، وفلان" goes on
                 j = self.skip_marks(i)
+                if before in _SON_OF:  # a footnote mark: "صالح بن* سهيل"
+                    i = j
+                    continue
                 if current and self._joined(j):
                     i = j
                     continue
@@ -387,8 +390,10 @@ class _Reader:
             if key in _SAID or key in ("كان", "ان"):
                 if key in _BOTH and branches and both is None:
                     both = len(chain)
-                names, end = self.names(i + 1) if chain else ([], i)
+                names, end = self.names(i + 1)
                 j = self.skip_marks(end)
+                if not chain and not (_is_told(self.key(j)) or self.key(j) in _SAID):
+                    names = []  # "قال أحمد: كذا" opens an opinion, not an isnad
                 if self.prophet(self.skip_marks(i + 1)) and chain:
                     marfu = True
                     break
@@ -419,6 +424,7 @@ class _Reader:
             if (
                 key in _ASIDE
                 or key in _THAT
+                or (not chain and key in ("فقد", "وقد", "قد"))
                 or (_TOLD_HIM.fullmatch(key) and self.key(i + 1) in _FROM)
             ):
                 i += 1

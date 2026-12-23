@@ -214,6 +214,9 @@ AUTHORS = {
     "ابن منده محمد بن إسحاق": 28679,
     "سفيان الثوري": 3436,
     "سفيان بن عيينة": 3443,
+    "أبو داود": 3567,
+    "عثمان بن سعيد الدارمي": 40841,
+    "ضياء الدين المقدسي": 47715,
     "bukhari": 6817,
     "muslim": 7457,
     "abudawud": 3567,
@@ -302,9 +305,10 @@ def _men() -> Men:
 def _read(narration: Narration) -> Read | None:
     men = _men()
     reading = read(narration.text, men.words, men.known)
-    if not reading.chains:
-        return None
     found = [men.identify(chain, narration.author) for chain in reading.chains]
+    # One name nobody knows, "سمعت فلانا يقول", is no isnad to draw.
+    if all(chain == [None] for chain in found):
+        return None
     return Read(narration, reading, found)
 
 
