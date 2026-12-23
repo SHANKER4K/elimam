@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from itertools import pairwise
 from pathlib import Path
 
@@ -316,6 +317,18 @@ def test_a_record_of_many_narrations_needs_the_words_of_one():
     source, labels = isnad.draw("tabary:5:44", "حدثنا هناد بن السري قال حدثنا وكيع")
     assert men_of(source)[0] == "حذيفة بن اليمان العبسي"
     assert "علي بن أبي طلحة" not in source
+    # The author's own words before the isnad do not hide it, and words from its
+    # middle do not cut its beginning.
+    said = "وقد روي في ذلك ما حدثنا هناد بن السري قال حدثنا وكيع عن سفيان قال"
+    for words in ("حدثنا هناد بن السري قال", "حدثنا وكيع عن سفيان"):
+        source, _ = isnad.draw("tabary:5:44", words, lambda *_: {"text": said})
+        assert "هناد بن السري التميمي" in source, words
+    # ... but another narration before it on the line is another narration.
+    said = "حدثنا قتيبة بن سعيد حدثنا مالك قال: لا بأس به. حدثنا هناد بن السري قال حدثنا وكيع قال"
+    source, _ = isnad.draw(
+        "tabary:5:44", "حدثنا هناد بن السري", lambda *_: {"text": said}
+    )
+    assert "وكيع بن الجراح" in source and "مالك" not in source
     # The words stay on the tag, so that the page can ask for the drawing again.
     tag = '<isnad id="tabary:5:44">حدثنا هناد بن السري قال حدثنا وكيع</isnad>'
     text, _ = renderer().render(tag)
@@ -352,3 +365,16 @@ def test_the_endpoint_draws_athar_too():
     words = "حدثني المثنى قال حدثنا أبو صالح"
     body = client.get("/isnad", params={"ids": "tabary:5:44", "of": words}).json()
     assert "علي بن أبي طلحة" in body["source"]
+
+
+def test_requests_at_the_same_time_do_not_mix():
+    texts = [r["text"] for r in (UMAR, UMAR_AGAIN, NOT_UMAR)] * 20
+
+    def men(text):
+        return isnad._read(isnad.Narration("", text, "", None, False)).men
+
+    alone = [men(text) for text in texts]
+    for _ in range(5):
+        isnad._men.cache_clear()  # so that they all ask the database
+        with ThreadPoolExecutor(16) as pool:
+            assert list(pool.map(men, texts)) == alone

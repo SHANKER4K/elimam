@@ -150,6 +150,12 @@ def _is_told(key: str) -> bool:
     return bool(_TOLD.fullmatch(key) or _HEARD.fullmatch(key))
 
 
+def links_in(text: str) -> list[int]:
+    """Where "حدثنا" and its like stand in the text, first to last."""
+    words = re.finditer(r"[\u0621-\u065f\u0670\u0640]+", text)
+    return [m.start() for m in words if _is_told(fold(m[0]))]
+
+
 class _Reader:
     def __init__(self, text: str, words: Container[str], known: Container[str]) -> None:
         self.known = known
@@ -275,7 +281,7 @@ class _Reader:
         """The next link, when it is near: past "من كتابه مرتين", "وكان ثقة"."""
         any_word = any_word or bool(re.match(r"من|في|سنه|ب[^ن]|و", self.key(i)))
         for j in range(i, min(i + 9, len(self.tokens))):
-            if self.tokens[j].raw in '"«' or (
+            if self.tokens[j].raw in '"«.' or (
                 self.tokens[j].raw == ":" and self.key(j - 1) not in _SAID
             ):
                 return None
@@ -434,7 +440,10 @@ class _Reader:
                     chain.append(names)
                     i, answered = end, True
                 break
-            near = self.after_aside(i, any_word=not self.key(i - 1)) if chain else None
+            # After a comma an aside may open with any word; after "قال:" that is what
+            # he said, and the next isnad on the line is another narration's.
+            aside = not self.key(i - 1) and self.tokens[i - 1].raw != ":"
+            near = self.after_aside(i, any_word=aside) if chain else None
             if near is None:
                 break
             i = near

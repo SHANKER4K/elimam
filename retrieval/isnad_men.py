@@ -14,6 +14,7 @@ of the stored chain (python -m scripts.check_isnad_men).
 from __future__ import annotations
 
 import sqlite3
+import threading
 from collections import defaultdict
 from collections.abc import Iterator
 from functools import cached_property, lru_cache
@@ -61,26 +62,32 @@ class Men:
 
     def __init__(self, db: sqlite3.Connection) -> None:
         self.db = db
-        self.words = _Column(db, "words", "word")
-        self.known = _Column(db, "names", "name")
+        self.lock = threading.Lock()
+        self.words = _Column(self, "words", "word")
+        self.known = _Column(self, "names", "name")
+
+    def ask(self, query: str, args: tuple = ()) -> list:
+        """Requests share the connection, and two at once would read each other's rows."""
+        with self.lock:
+            return self.db.execute(query, args).fetchall()
 
     @cached_property
     def _all(self) -> int:
-        return self.db.execute("SELECT sum(gives) FROM narrators").fetchone()[0]
+        return self.ask("SELECT sum(gives) FROM narrators")[0][0]
 
     @lru_cache(8192)
     def _totals(self, man: int) -> tuple[int, int, int]:
         """(times written, taken from a teacher, given to a student)."""
         query = "SELECT written, takes, gives FROM narrators WHERE id = ?"
-        return tuple(self.db.execute(query, (man,)).fetchone())
+        return tuple(self.ask(query, (man,))[0])
 
     @lru_cache(8192)
     def teachers(self, student: int) -> dict[int, int]:
         query = "SELECT teacher, n FROM heard WHERE student = ?"
-        return {row[0]: row[1] for row in self.db.execute(query, (student,))}
+        return {row[0]: row[1] for row in self.ask(query, (student,))}
 
     def _relative(self, student, word: str) -> dict[int, int]:
-        rows = self.db.execute(
+        rows = self.ask(
             "SELECT narrator, n FROM relatives WHERE student = ? AND word = ?",
             (student, word),
         )
@@ -114,7 +121,7 @@ class Men:
                     links[student, man] = 0.5 * n / sum(own.values())
             return links
         form = next((form for form in _forms(key) if form in self.known), "")
-        rows = self.db.execute("SELECT narrator, n FROM names WHERE name = ?", (form,))
+        rows = self.ask("SELECT narrator, n FROM names WHERE name = ?", (form,))
         written = {row[0]: row[1] / (self._totals(row[0])[0] + 1) for row in rows}
         in_full = "بن" in key.split()[1:-1]
         written[NOBODY] = AS_NOBODY_IN_FULL if in_full else AS_NOBODY
@@ -156,15 +163,9 @@ class Men:
 class _Column:
     """`word in column`, asked of the database once per word."""
 
-    def __init__(self, db: sqlite3.Connection, table: str, column: str) -> None:
-        self.ask = lru_cache(65536)(
-            lambda value: (
-                db.execute(
-                    f"SELECT 1 FROM {table} WHERE {column} = ? LIMIT 1", (value,)
-                ).fetchone()
-                is not None
-            )
-        )
+    def __init__(self, men: Men, table: str, column: str) -> None:
+        query = f"SELECT 1 FROM {table} WHERE {column} = ? LIMIT 1"
+        self.has = lru_cache(65536)(lambda value: bool(men.ask(query, (value,))))
 
     def __contains__(self, value: str) -> bool:
-        return value in RELATIVES or self.ask(value)
+        return value in RELATIVES or self.has(value)

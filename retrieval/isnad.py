@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from .isnad_men import Men
-from .isnad_reader import Reading, name_key, read, unnamed, written
+from .isnad_reader import Reading, fold, links_in, name_key, read, unnamed, written
 from .passage import clean_chunk, is_page_record, match_span
 from .retrieve import hadith_id, retrieval
 
@@ -224,6 +224,14 @@ AUTHORS = {
     "tabary": 28842,
 }
 
+TAFSIR_TITLES = {
+    "tabary": "تفسير الطبري",
+    "baghawy": "تفسير البغوي",
+    "katheer": "تفسير ابن كثير",
+    "saadi": "تفسير السعدي",
+    "moyassar": "التفسير الميسر",
+}
+
 Lookup = Callable[[str, str], dict]
 
 
@@ -256,16 +264,32 @@ def _collection(ids: str) -> str | None:
     return None
 
 
+def _passage(text: str, words: str) -> str | None:
+    """The line of `text` from where the isnad that has `words` opens."""
+    line, match = match_span(text, words, whole_line=True)
+    if match == "fallback":
+        return None
+    span, _ = match_span(line, words)
+    at = line.index(span)
+    opening = " ".join(fold(span).split()[:4])
+    men = _men()
+    for start in links_in(line[:at]):
+        # Words from the middle of an isnad, not from another narration's matn.
+        if opening not in read(line[start:], men.words, men.known).matn:
+            return line[start:]
+    return line[at:]
+
+
 def _narration(collection: str, payload: dict, words: str = "") -> Narration | None:
     """The one narration of a record. A record that holds many needs `words` of it."""
     text, many = clean_chunk(payload.get("text") or ""), False
     if collection in ("tafsir", "books") or is_page_record(collection, payload):
-        text, match = match_span(text, words, whole_line=True)
-        if match == "fallback":
+        text = _passage(text, words)
+        if text is None:
             return None
         many = True
     slug = payload.get("book") or payload.get("tafsir_book") or ""
-    title = payload.get("book_name") or BOOK_TITLES.get(slug) or slug
+    title = payload.get("book_name") or {**BOOK_TITLES, **TAFSIR_TITLES}.get(slug, slug)
     author = AUTHORS.get(slug) or AUTHORS.get(payload.get("authors") or "")
     return Narration(payload.get("ids") or "", text, title, author, many)
 
