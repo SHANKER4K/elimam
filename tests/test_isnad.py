@@ -8,7 +8,10 @@ from itertools import pairwise
 from pathlib import Path
 
 import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 
+from api.isnad import router as isnad_router
 from api.tool_presenter import describe_result
 from retrieval import isnad
 from retrieval.citations import CitationRenderer, CitationStream
@@ -136,3 +139,15 @@ def test_the_tool_names_the_men_of_the_chain_and_who_spoke_of_them():
     assert "أبو عبد الله الحاكم: ثقة مأمون" in " ".join(humaydi["sayings"])
     assert result["chains_known"] == sum(b["chains"] for b in result["books"])
     assert describe_result("get_isnad", result, 5)["summary"] == "28 طريقًا"
+
+
+def test_the_endpoint_gives_the_drawing_and_404s_without_one():
+    app = FastAPI()
+    app.include_router(isnad_router)
+    client = TestClient(app)
+    source, labels = isnad.draw("bukhari:1")
+    assert client.get("/isnad", params={"ids": "bukhari:1"}).json() == {
+        "source": source,
+        **labels,
+    }
+    assert client.get("/isnad", params={"ids": "nawawi:1"}).status_code == 404

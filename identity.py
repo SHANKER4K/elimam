@@ -51,6 +51,7 @@ PUBLIC_PATHS = frozenset(
         "/chat",
         "/chat/health",
         "/providers",
+        "/isnad",  # published articles and hadith pages are open to signed-out readers
         "/docs",
         "/openapi.json",
         "/redoc",

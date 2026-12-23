@@ -150,7 +150,7 @@ Auth: every non-public route goes through `identity_middleware`
 hex(hmac_sha256(USER_SHARED_SECRET, "{id}:{ts}"))`, 300 s window) or the bot
 (`X-Bot-Secret: BOT_SHARED_SECRET` + `X-Telegram-Id`). **Never send user
 identity in the body.** Public paths: `/chat`, `/chat/health`, `/providers`,
-`/docs`, `/openapi.json`, `/redoc`.
+`/isnad`, `/docs`, `/openapi.json`, `/redoc`.
 
 | Router | Endpoints |
 | --- | --- |
@@ -159,6 +159,7 @@ identity in the body.** Public paths: `/chat`, `/chat/health`, `/providers`,
 | `POST /chat/agui` | same agent over the [AG-UI](https://docs.ag-ui.com) protocol (`RunAgentInput` body, SSE out). `threadId` = session UUID; `forwardedProps` = `{model_provider, model_name, model_variant, user_provider_id?}`; the client sends only its new message, history stays in `sessions.pydantic_message`. Tool events carry a `metadata` bag; extra CUSTOM events `citation` and `tool_call_ready` (`api/agui_events.py`) |
 | `GET /chat/health` | liveness (used by compose healthcheck) |
 | `POST /search/dense_search`, `/sparse_search`, `/hybrid_search` | `{collection, query_text (Arabic), top_k ≤ 100, filters?, rerank_pool ≤ 500}`; `/sparse_search?rerank=false` returns plain BM25 order |
+| `GET /isnad?ids=bukhari:1.0` | public: `{source (Mermaid), shown, total, covers}`; 404 when the hadith has no known chains |
 | `GET /providers` | public catalog `{slug: {url, models}}` (DB-backed, cached in-process) |
 | `GET /me/connections` `POST /me/connections` `POST /me/connections/custom` `PATCH/DELETE /me/connections/{id}` | per-user provider connections (`user_providers`) |
 | `POST /me/connections/{id}/sync` `POST .../models` `PATCH/DELETE .../models/{model_id}` | model discovery / manual add / enable-disable |
