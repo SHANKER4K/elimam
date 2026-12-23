@@ -26,10 +26,8 @@ import logging
 import re
 from typing import Any, Callable
 
-from pyarabic.araby import ALEFAT_PATTERN, DIACRITICS
-from rapidfuzz import fuzz
-
 from . import isnad
+from .passage import clean_chunk, is_page_record, match_span
 from .retrieve import retrieval
 
 logger = logging.getLogger(__name__)
@@ -59,10 +57,6 @@ LABEL_FIELDS = (
     "category_name",
 )
 
-# Below this the anchor is not in the chunk; emit the whole chunk instead of a
-# wrong span. Calibrated on 2:255: exact 100, one-word typo 95, absent < 60.
-MATCH_CUTOFF = 80
-
 _TAG_RE = re.compile(
     r"<(?P<name>quran|tafsir|hadith|book|books|athar|sunnah|isnad)\b"
     r"(?P<attrs>[^>]*?)(?:/>|>(?P<inner>.*?)</(?P=name)>)",
@@ -70,83 +64,7 @@ _TAG_RE = re.compile(
 )
 _ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
 
-_DROP = set(DIACRITICS) | {"\u200f"}
-
-# Shamela markers inside stored text: `<<51>>` is the page of the record (the
-# prompt reads it from tool results), `⦗٢٤٤⦘` a printed-page break, which
-# usually falls mid-sentence. Neither belongs in a card.
-_PAGE_MARKER_RE = re.compile(r"\s*<<\d+>>")
-_PRINT_PAGE_RE = re.compile(r"\s*⦗[^⦘]*⦘\s*")
-
 Lookup = Callable[[str, str], Any]
-
-
-def _normalize(text: str) -> tuple[str, list[int]]:
-    """Preprocessed text plus a map from normalized to original offsets.
-
-    pyarabic deletes characters, so indices are not comparable across the two
-    strings; the map is what lets us slice the original chunk and keep its
-    diacritics.
-    """
-    chars: list[str] = []
-    index: list[int] = []
-
-    for position, char in enumerate(text):
-        if char in _DROP:
-            continue
-        chars.append(ALEFAT_PATTERN.sub("ا", char))
-        index.append(position)
-
-    return "".join(chars), index
-
-
-def clean_chunk(text: str) -> str:
-    """Stored text as a reader should see it: no page markers, `\\n` lines.
-
-    No blank lines either: the text goes inside a tag in the markdown answer,
-    and a blank line there ends the HTML block, splitting the card in two.
-    """
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-    text = _PRINT_PAGE_RE.sub(" ", text)
-    text = _PAGE_MARKER_RE.sub("", text)
-    return re.sub(r"\n\s*\n", "\n", text).strip()
-
-
-def _is_page_record(collection: str, payload: dict) -> bool:
-    """A `sunnah` point that holds a whole book page, not one narration.
-
-    Books of عِلَل and the like are seeded page by page, with no athar number
-    (`athar_number == -1`): showing the whole record would show the whole page,
-    once per tag (#85).
-    """
-    return collection == "sunnah" and payload.get("athar_number") == -1
-
-
-def match_span(chunk: str, anchor: str, whole_line: bool = False) -> tuple[str, str]:
-    """Locate `anchor` inside `chunk`; returns (canonical text, match kind).
-
-    `whole_line` widens the span to the lines it touches.
-    """
-    anchor = anchor.strip()
-    if not anchor:
-        return chunk, "fallback"
-
-    chunk_norm, index = _normalize(chunk)
-    anchor_norm, _ = _normalize(anchor)
-
-    alignment = fuzz.partial_ratio_alignment(
-        anchor_norm, chunk_norm, score_cutoff=MATCH_CUTOFF
-    )
-    if alignment is None:
-        return chunk, "fallback"
-
-    start = index[alignment.dest_start]
-    end = index[alignment.dest_end - 1] + 1
-    if whole_line:
-        start = chunk.rfind("\n", 0, start) + 1
-        end = chunk.find("\n", end) if "\n" in chunk[end:] else len(chunk)
-
-    return chunk[start:end].strip(), ("exact" if alignment.score == 100.0 else "fuzzy")
 
 
 class CitationRenderer:
@@ -164,7 +82,7 @@ class CitationRenderer:
             return None
 
         if name == "isnad":
-            return _isnad_card(ids)
+            return self._isnad_card(ids, html.unescape(attrs.get("of") or "") or anchor)
 
         try:
             payload = self.lookup(collection, ids)
@@ -177,7 +95,7 @@ class CitationRenderer:
             return None
 
         chunk = clean_chunk(payload.get("text") or "")
-        page = _is_page_record(collection, payload)
+        page = is_page_record(collection, payload)
         text, match = match_span(
             chunk, anchor, whole_line=collection == "tafsir" or page
         )
@@ -198,6 +116,22 @@ class CitationRenderer:
             **labels,
         }
         return rendered, card
+
+    def _isnad_card(self, ids: str, words: str) -> tuple[str, dict] | None:
+        """The drawing of a narration's chains. The model gives the id and, for a
+        record of many narrations, a few words of the one it means."""
+        try:
+            drawing = isnad.draw(ids, words, self.lookup)
+        except Exception:
+            logger.warning("isnad_lookup_failed", exc_info=True, extra={"ids": ids})
+            return None
+        if drawing is None:
+            return None
+        text, labels = drawing
+        rendered = _render_tag("isnad", {"id": ids, **labels}, text)
+        card = {"collection": "isnad", "ids": ids, "text": text, "tag": rendered, **labels}
+        # A block of its own, wherever in a line the model put the tag.
+        return f"\n\n{rendered}\n\n", card
 
     def render(self, text: str) -> tuple[str, list[dict]]:
         """Rewrite every complete tag in a finished text."""
@@ -222,18 +156,6 @@ class CitationRenderer:
     def plain(self, text: str) -> str:
         """Strip the tags, keeping readable text and a bracketed reference."""
         return plain_text(text)
-
-
-def _isnad_card(ids: str) -> tuple[str, dict] | None:
-    """The drawing of a hadith's chains. The model gives the id and nothing else."""
-    drawing = isnad.draw(ids)
-    if drawing is None:
-        return None
-    text, labels = drawing
-    rendered = _render_tag("isnad", {"id": ids, **labels}, text)
-    card = {"collection": "isnad", "ids": ids, "text": text, "tag": rendered, **labels}
-    # A block of its own, wherever in a line the model put the tag.
-    return f"\n\n{rendered}\n\n", card
 
 
 def _seen_before(card: dict, seen: set[tuple[str, str, str]]) -> bool:

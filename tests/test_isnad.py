@@ -34,8 +34,68 @@ def sample(db):
     return [row[0] for row in db.execute(query)][::40]
 
 
+def athar(ids: str, text: str, book: str = "الشريعة للآجري", author: str = "الآجري"):
+    return {"ids": ids, "text": text, "book_name": book, "authors": author}
+
+
+# مواضعها في كتبنا: الصمت لابن أبي الدنيا، والإبانة لابن بطة (ثلاثة)، وتفسير الطبري
+UMAR = athar(
+    "6:13039:159",
+    "١٦١ - حَدَّثَنَا إِسْحَاقُ بْنُ إِبْرَاهِيمَ، حَدَّثَنَا حَمَّادُ بْنُ زَيْدٍ، عَنْ يَحْيَى بْنِ سَعِيدٍ، "
+    "قَالَ: قَالَ عُمَرُ بْنُ عَبْدِ الْعَزِيزِ ﵀: «مَنْ جَعَلَ دِينَهُ غَرَضًا لِلْخُصُومَاتِ أَكْثَرَ التَّنَقُّلَ» <<166>>",
+    "الصمت وآداب اللسان",
+    "ابن أبي الدنيا",
+)
+UMAR_AGAIN = athar(
+    "1:8206:595",
+    "٥٧٧ - حدثنا أبو الحسين إسحاق بن أحمد الكاذي قال: حدثنا عبد الله بن أحمد , قال: حدثني أبي قال: "
+    "حدثنا إسماعيل , عن يونس , قال: نبئت أن عمر بن عبد العزيز , قال: "
+    "«من جعل دينه غرضا للخصومات أكثر التنقل» <<602>>",
+    "الإبانة الكبرى - ابن بطة",
+    "ابن بطة",
+)
+NOT_UMAR = athar(
+    "1:8206:596",
+    "حدثنا أبو حفص عمر بن محمد بن رجاء قال: حدثنا وكيع عن سفيان قال: "
+    "«من جعل دينه غرضا للدنيا ضاع عمره ولم ينفعه علمه يوم القيامة»",
+)
+TABARI = {
+    "ids": "tabary:5:44",
+    "tafsir_book": "tabary",
+    "text": "القول في تأويل قوله تعالى\n"
+    "حدثنا هناد بن السري قال، حدثنا وكيع، عن سفيان، عن حبيب بن أبي ثابت، عن أبي البختري، عن حذيفة قال\n"
+    "حدثني المثنى قال، حدثنا أبو صالح، عن معاوية بن صالح، عن علي بن أبي طلحة، عن ابن عباس قال",
+}
+RECORDS = {r["ids"]: r for r in (UMAR, UMAR_AGAIN, NOT_UMAR, TABARI)}
+
+
+@pytest.fixture(autouse=True)
+def our_records(monkeypatch):
+    """A few records in place of the live collections."""
+    monkeypatch.setattr(
+        isnad.retrieval, "by_id", lambda _, ids: RECORDS.get(ids, {"error": "none"})
+    )
+    monkeypatch.setattr(
+        isnad.retrieval,
+        "with_words",
+        lambda text: [("sunnah", r) for r in (UMAR, UMAR_AGAIN, NOT_UMAR)],
+    )
+
+
 def renderer():
-    return CitationRenderer(lookup=lambda collection, ids: None)
+    return CitationRenderer(lookup=lambda _, ids: RECORDS.get(ids))
+
+
+def drawn(text: str, monkeypatch, **more) -> str:
+    """The drawing of a narration that is nowhere else."""
+    monkeypatch.setattr(isnad.retrieval, "with_words", lambda text: [])
+    source, _ = isnad.draw("1:1:1", "", lambda *_: athar("1:1:1", text, **more))
+    return source
+
+
+def men_of(source: str) -> list[str]:
+    """The boxes' first lines, from the top of the tree down."""
+    return re.findall(r'^\w+(?:\(\[|\[)"([^"<]+)', source, re.MULTILINE)
 
 
 def arrows(source: str) -> set[tuple[str, str]]:
@@ -99,12 +159,15 @@ def test_an_unknown_hadith_has_no_drawing(ids):
     assert renderer().render(f'<isnad id="{ids}">x</isnad>') == ("x", [])
 
 
-def test_a_linked_hadith_without_chains_says_so(db):
+def test_a_linked_hadith_without_stored_chains_is_read_from_its_text(db):
     ids = db.execute(
         "SELECT ids FROM links WHERE record NOT IN (SELECT id FROM records)"
     ).fetchone()[0]
-    assert "موقوف" in isnad.get_isnad(ids)[0]["error"]
-    assert isnad.draw(ids) is None
+    assert isnad.draw(ids) is None  # its text is not among our records here
+    text = "حدثنا قتيبة بن سعيد، حدثنا مالك، عن نافع، عن ابن عمر قال: كذا"
+    source, labels = isnad.draw(ids, "", lambda *_: {"text": text, "book": "muslim"})
+    assert labels["read"] == "text"
+    assert "قتيبة بن سعيد الثقفي" in source and "النبي" not in source
 
 
 def test_what_the_model_writes_inside_the_tag_is_never_drawn():
@@ -151,3 +214,141 @@ def test_the_endpoint_gives_the_drawing_and_404s_without_one():
         **labels,
     }
     assert client.get("/isnad", params={"ids": "nawawi:1"}).status_code == 404
+
+
+# ------------------------------------------------- isnads read from the narration
+
+
+def test_an_athar_is_drawn_from_its_own_text():
+    source, labels = isnad.draw("6:13039:159")
+    own = [a for a in source.splitlines() if "==>" in a]
+    assert (
+        men_of(source)[:6]
+        == [
+            "عمر بن عبد العزيز الأموي",
+            "يحيى بن سعيد الأنصاري",
+            "حماد بن زيد الأزدي",
+            "إسحاق بن أبي إسرائيل المروزي",
+            "ابن أبي الدنيا القرشي",  # the author: he heard Ishaq, the text begins with Ishaq
+            "الصمت وآداب اللسان",
+        ]
+    )
+    assert len(own) == 5 and labels["read"] == "text"
+
+
+def test_the_same_words_in_another_book_are_another_way_and_other_words_are_not():
+    source, labels = isnad.draw("6:13039:159")
+    assert (labels["shown"], labels["total"]) == (2, 2)
+    assert "الإبانة الكبرى" in source and "الشريعة" not in source
+    # He says "نبئت": who told him is a gap, never a man, and never left out.
+    assert '(["من لم يسم"]):::gap' in source
+
+
+def test_a_search_outage_costs_the_other_ways_only(monkeypatch):
+    def down(text):
+        raise ConnectionError
+
+    monkeypatch.setattr(isnad.retrieval, "with_words", down)
+    assert isnad.draw("6:13039:159")[1]["total"] == 1
+
+
+def test_the_prophet_is_on_top_only_when_the_text_says_so(monkeypatch):
+    isnad_of = "حدثنا قتيبة بن سعيد، حدثنا مالك، عن نافع، عن ابن عمر "
+    for said in (
+        "عن النبي ﷺ قال: كذا",
+        "أن رسول الله ﷺ قال: كذا",
+        "قال: نهى رسول الله ﷺ عن كذا",
+    ):
+        assert men_of(drawn(isnad_of + said, monkeypatch))[0] == "النبي ﷺ", said
+    for said in ("قال: من سب النبي قتل", "قال: كذا", "أنه كان يصلي على النبي ﷺ"):
+        top = men_of(drawn(isnad_of + said, monkeypatch))[0]
+        assert top == "عبد الله بن عمر العدوي", said
+
+
+def test_a_man_we_do_not_know_has_his_name_and_no_grade(monkeypatch):
+    text = (
+        "حدثنا فلاح بن مرزبان الكذائي، عن فلاح بن سهلان، عن نافع، عن ابن عمر قال: كذا"
+    )
+    source = drawn(text, monkeypatch)
+    assert '["فلاح بن مرزبان الكذائي"]:::unknown' in source
+    assert '["فلاح بن سهلان"]:::unknown' in source
+
+
+def test_a_name_many_men_share_is_nobody_until_his_neighbours_tell(monkeypatch):
+    alone = drawn("حدثنا سفيان قال: كذا", monkeypatch, author="")
+    assert '["سفيان"]:::unknown' in alone
+    told = drawn("حدثنا الحميدي، حدثنا سفيان، عن الزهري قال: كذا", monkeypatch)
+    assert "سفيان بن عيينة" in told
+
+
+def test_two_unknown_men_of_one_name_are_one_only_under_one_teacher(monkeypatch):
+    a = athar(
+        "1:1:1", "حدثنا سهلان، عن نافع، عن ابن عمر قال: من فعل هذا الفعل فقد أحسن"
+    )
+    b = athar("1:1:2", "حدثنا سهلان، عن الزهري، عن أنس قال: من فعل هذا الفعل فقد أحسن")
+    c = athar(
+        "1:1:3",
+        "حدثنا سهلان، عن نافع، عن ابن عمر قال: من فعل هذا الفعل فقد أحسن",
+        "كتاب آخر",
+        "",
+    )
+    monkeypatch.setattr(
+        isnad.retrieval, "with_words", lambda text: [("sunnah", r) for r in (a, b, c)]
+    )
+    source, labels = isnad.draw("1:1:1", "", lambda *_: a)
+    assert labels["total"] == 3
+    assert men_of(source).count("سهلان") == 2
+
+
+def test_an_isnad_we_could_not_finish_says_the_rest_is_in_the_text(monkeypatch):
+    source = drawn(
+        "حدثنا قتيبة بن سعيد، حدثنا مالك، عن قثقث عن ابن عمر قال: كذا", monkeypatch
+    )
+    assert men_of(source)[0] == "بقية السند في النص"
+    source = drawn("حدثنا قتيبة بن سعيد، حدثنا مالك، قال: كذا", monkeypatch)
+    assert men_of(source)[0] == "مالك بن أنس الأصبحي"
+
+
+def test_a_record_of_many_narrations_needs_the_words_of_one():
+    many = {**TABARI, "text": TABARI["text"].partition("\n")[2]}  # opens with one
+    for words in ("", "حدثنا يونس قال أخبرنا ابن وهب"):
+        assert isnad.draw("tabary:5:44", words, lambda *_: many) is None
+    source, labels = isnad.draw("tabary:5:44", "حدثنا هناد بن السري قال حدثنا وكيع")
+    assert men_of(source)[0] == "حذيفة بن اليمان العبسي"
+    assert "علي بن أبي طلحة" not in source
+    # The words stay on the tag, so that the page can ask for the drawing again.
+    tag = '<isnad id="tabary:5:44">حدثنا هناد بن السري قال حدثنا وكيع</isnad>'
+    text, _ = renderer().render(tag)
+    assert f'of="{labels["of"]}"' in text
+    assert renderer().render(text.strip())[0] == text
+
+
+def test_a_text_without_an_isnad_has_no_drawing(monkeypatch):
+    for text in (
+        "باب في الإيمان",
+        "قال: وسألته عن الرجل يصلي وحده",
+        "",
+        "من كذب علي فليتبوأ",
+    ):
+        lookup = lambda *_, text=text: athar("1:1:1", text)
+        assert isnad.draw("1:1:1", "", lookup) is None, text
+
+
+def test_the_tool_tells_known_men_from_unknown_and_lists_the_other_ways():
+    result = isnad.get_isnad("6:13039:159")
+    assert result["chains"][0][-1] == "عمر بن عبد العزيز الأموي"
+    assert not result["reaches_the_prophet"] and result["isnad_read_whole"]
+    assert all(man["rank"] and man["sayings"] for man in result["narrators"])
+    assert [way["ids"] for way in result["other_ways"]] == ["1:8206:595"]
+    assert describe_result("get_isnad", result, 5)["summary"] == "2 طريقًا"
+
+
+def test_the_endpoint_draws_athar_too():
+    app = FastAPI()
+    app.include_router(isnad_router)
+    client = TestClient(app)
+    body = client.get("/isnad", params={"ids": "6:13039:159"}).json()
+    assert body["source"] == isnad.draw("6:13039:159")[0]
+    words = "حدثني المثنى قال حدثنا أبو صالح"
+    body = client.get("/isnad", params={"ids": "tabary:5:44", "of": words}).json()
+    assert "علي بن أبي طلحة" in body["source"]

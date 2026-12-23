@@ -563,6 +563,26 @@ class Retrieval:
             payload = {**payload, "ids": book_id_ref(payload["ids"], points[0].id)}
         return payload
 
+    def with_words(self, text: str, limit: int = 30) -> list[tuple[str, dict]]:
+        """(collection, payload) of the hadiths and athar that share most words with
+        `text`. BM25 alone: this looks for the same words, not the same meaning."""
+        vector = self.sparse_vector(self.preprocess(text))
+        found = []
+        for collection in ("sunnah", "hadith"):
+            for point in self._query_points(
+                collection=collection,
+                query=vector,
+                using="sparse",
+                limit=limit,
+                query_filter=None,
+            ):
+                payload = dict(point["payload"])
+                if collection == "hadith":
+                    ids = hadith_id(payload["book"], payload["hadith_number"])
+                    payload.setdefault("ids", ids)
+                found.append((collection, payload))
+        return found
+
     @staticmethod
     def not_found(collection: str, key: str) -> dict:
         """What a lookup miss looks like to the LLM: always a dict, like a hit."""
