@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-29T08:54:08.109410+00:00",
+  "variant": "fc450",
+  "total_rows": 1559305,
+  "source_part_counts": {
+    "part0": 376557,
+    "part1": 430263,
+    "part2": 386679,
+    "part3": 365806
+  },
+  "part_results": {
+    "0": {
+      "rows": 376557,
+      "lean_count_before": 0,
+      "lean_count_after": 376557,
+      "gz_lines": 376557,
+      "gz_bytes": 153640690,
+      "max_embedding_token_count": 490,
+      "max_prefix_tokens": 40,
+      "part_db_bytes": 3210485760
+    },
+    "1": {
+      "rows": 430263,
+      "lean_count_before": 376557,
+      "lean_count_after": 806820,
+      "gz_lines": 430263,
+      "gz_bytes": 217153268,
+      "max_embedding_token_count": 490,
+      "max_prefix_tokens": 40,
+      "part_db_bytes": 4393639936
+    },
+    "2": {
+      "rows": 386679,
+      "lean_count_before": 806820,
+      "lean_count_after": 1193499,
+      "gz_lines": 386679,
+      "gz_bytes": 211371955,
+      "max_embedding_token_count": 490,
+      "max_prefix_tokens": 40,
+      "part_db_bytes": 4224770048
+    },
+    "3": {
+      "rows": 365806,
+      "lean_count_before": 1193499,
+      "lean_count_after": 1559305,
+      "gz_lines": 365806,
+      "gz_bytes": 159918528,
+      "max_embedding_token_count": 490,
+      "max_prefix_tokens": 40,
+      "part_db_bytes": 3342323712
+    }
+  },
+  "per_collection_counts": {
+    "books": 723081,
+    "hadith": 414247,
+    "hadith_studies": 159410,
+    "athar": 142746,
+    "tafsir": 119821
+  },
+  "max_token_count": 490,
+  "max_base_token_count": 450,
+  "min_embedding_token_count": 9,
+  "max_token_limit": 510,
+  "max_token_limit_ok": true,
+  "sizes": {
+    "lean_db_bytes": 5171240960,
+    "lean_db_human": "4.82 GB",
+    "approved_fc450_jsonl_gz_bytes": 742084441,
+    "approved_fc450_jsonl_gz_human": "707.71 MB",
+    "combined_bytes": 5913325401,
+    "combined_human": "5.51 GB"
+  },
+  "disk_free_bytes": 12560408576,
+  "disk_free_human": "11.70 GB",
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        75G   60G   12G  84% /",
+  "verification": {
+    "lean_count": 1559305,
+    "integrity_check": "ok",
+    "gz_lines": 1559305,
+    "gz_unique_chunk_ids": 1559305,
+    "gz_all_lines_valid_json": true,
+    "gz_max_token_count": 490,
+    "gz_min_token_count": 9,
+    "max_token_count_le_510": true,
+    "key_field_nulls": {
+      "chunk_id": 0,
+      "book_id": 0,
+      "collection": 0,
+      "chunk_index": 0,
+      "text": 0,
+      "token_count": 0,
+      "embedding_token_count": 0,
+      "char_count": 0,
+      "heading": 0,
+      "heading_path": 0,
+      "unit_type": 0,
+      "has_footnotes": 0,
+      "content_class": 0,
+      "pipeline_version": 0
+    },
+    "all_field_nulls": {
+      "chunk_id": 0,
+      "book_id": 0,
+      "collection": 0,
+      "chunk_index": 0,
+      "text": 0,
+      "token_count": 0,
+      "embedding_token_count": 0,
+      "char_count": 0,
+      "page_start": 1056,
+      "page_end": 708,
+      "shamela_page_start": 0,
+      "shamela_page_end": 0,
+      "heading": 0,
+      "heading_path": 0,
+      "unit_type": 0,
+      "has_footnotes": 0,
+      "content_class": 0,
+      "pipeline_version": 0
+    },
+    "empty_key_field_counts": {
+      "chunk_id": 0,
+      "collection": 0,
+      "text": 0,
+      "unit_type": 0,
+      "pipeline_version": 0
+    },
+    "part_gz_deleted": true
+  },
+  "samples": {
+    "lean_chunks": [
+      {
+        "chunk_id": "16:fc450:00000",
+        "book_id": 16,
+        "collection": "books",
+        "chunk_index": 0,
+        "token_count": 438,
+        "embedding_token_count": 443,
+        "char_count": 1871,
+        "heading": "مقدمة التحقيق",
+        "unit_type": "section",
+        "content_class": "usul_fiqh",
+        "text_preview": "حكم التقليد\n- جواب عن سؤال في:\n- حكم معرفة طالب العلم لدليل المسألة.\n- حكم التقليد للعاميِّ.\n- حكم تقليد المذاهب الأربعة.\nللشيخ العلامة\nحمد بن ناصر بن عثمان بن "
+      },
+      {
+        "chunk_id": "16:fc450:00001",
+        "book_id": 16,
+        "collection": "books",
+        "chunk_index": 1,
+        "token_count": 447,
+        "embedding_token_count": 452,
+        "char_count": 1963,
+        "heading": "مقدمة التحقيق",
+        "unit_type": "section",
+        "content_class": "usul_fiqh",
+        "text_preview": "سوَّدت الزنادقة والمبتدعة الصحائف بالأخبار الباطلة، فنهض أهل الحديث وحموا الأخبار بحفظها وبيان عللها، قال ابن سيرين: (كانوا لا\nيسألون عن الإسناد فلما وقعت الفتن"
+      },
+      {
+        "chunk_id": "16:fc450:00002",
+        "book_id": 16,
+        "collection": "books",
+        "chunk_index": 2,
+        "token_count": 407,
+        "embedding_token_count": 412,
+        "char_count": 1769,
+        "heading": "مقدمة التحقيق",
+        "unit_type": "section",
+        "content_class": "usul_fiqh",
+        "text_preview": "والقسم الثالث: من كان متوسطًا بين القسمين السابقين، وهو المتفقِّه القادر على النظر والاستدلال، وكانت عنده الآلة التي يُميِّز من خلالها القول الأقرب للدليل، بحيث"
+      }
+    ],
+    "embed_inputs": [
+      {
+        "chunk_id": "16:fc450:00000",
+        "book_id": 16,
+        "collection": "books",
+        "token_count": 443,
+        "embed_text_preview": "حكم التقليد > مقدمة التحقيق\nحكم التقليد - جواب عن سؤال في: - حكم معرفة طالب العلم لدليل المسألة. - حكم التقليد للعامي. - حكم تقليد المذاهب الأربعة. للشيخ العلامة حمد بن ناصر بن عثمان بن معمر النجدي التميمي الحنبلي المتوفى: ١٢٢٥ ه تحقيق وتعليق د. عبد العزيز بن عدنان العيدان بسم الله الرحمن الرحيم بسم"
+      },
+      {
+        "chunk_id": "16:fc450:00001",
+        "book_id": 16,
+        "collection": "books",
+        "token_count": 452,
+        "embed_text_preview": "حكم التقليد > مقدمة التحقيق\nسودت الزنادقة والمبتدعة الصحائف بالأخبار الباطلة، فنهض أهل الحديث وحموا الأخبار بحفظها وبيان عللها، قال ابن سيرين: (كانوا لا يسألون عن الإسناد فلما وقعت الفتنة قالوا: سموا لنا رجالكم). وفي علم الاعتقاد؛ تكلم الفلاسفة ومن تأثر بهم بما لا يعرف في القرون المفضلة، فحرس أهل ال"
+      },
+      {
+        "chunk_id": "16:fc450:00002",
+        "book_id": 16,
+        "collection": "books",
+        "token_count": 412,
+        "embed_text_preview": "حكم التقليد > مقدمة التحقيق\nوالقسم الثالث: من كان متوسطا بين القسمين السابقين، وهو المتفقه القادر على النظر والاستدلال، وكانت عنده الآلة التي يميز من خلالها القول الأقرب للدليل، بحيث يشعر برجحان قول على قول: فبين ﵀ أن مثل هذا يجب عليه النظر والاستدلال والعمل للشيخ العلامة عبد الله بن عبد الرحمن أبا "
+      }
+    ]
+  },
+  "created_files": [
+    "/home/deploy/Documents/projects/islam/research/shamela4/shamela_rag/data/fc450_chunks.sqlite",
+    "/home/deploy/Documents/projects/islam/research/shamela4/shamela_rag/artifacts/approved_embed_inputs/approved_fc450.jsonl.gz",
+    "/home/deploy/Documents/projects/islam/research/shamela4/shamela_rag/artifacts/fc450_final_report.json"
+  ]
+}

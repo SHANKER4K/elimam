@@ -1,0 +1,33 @@
+c850: 15319 chunks, vectors matched
+c850: gold sizes {'q001': 'term:2', 'q002': 'term:1', 'q003': 'term:1', 'q004': 'term:3', 'q005': 'term:1', 'q006': 'term:1', 'q007': 'term:1', 'q008': 'term:5', 'q009': 'term:1', 'q010': 'term:7', 'q011': 'term:1', 'q012': 'term:1'}
+c850: BM25 sparse embeddings for 15319 docs in 20.2s (dim 307)
+c850: upserted 15319 points in 36.6s
+{
+  "variant": "c850",
+  "summary": {
+    "dense": {
+      "hit@1": 0.5,
+      "hit@5": 0.5833,
+      "hit@10": 0.6667,
+      "mrr": 0.5556,
+      "book_hit@1": 0.5833,
+      "book_hit@10": 0.8333
+    },
+    "sparse": {
+      "hit@1": 0.1667,
+      "hit@5": 0.5833,
+      "hit@10": 0.6667,
+      "mrr": 0.3681,
+      "book_hit@1": 0.25,
+      "book_hit@10": 0.75
+    },
+    "hybrid": {
+      "hit@1": 0.5,
+      "hit@5": 0.75,
+      "hit@10": 0.75,
+      "mrr": 0.5653,
+      "book_hit@1": 0.5833,
+      "book_hit@10": 0.9167
+    }
+  }
+}

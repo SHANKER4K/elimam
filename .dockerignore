@@ -36,4 +36,6 @@ pyproject.toml
 skills-lock.json
 test_search.py
 web.py
+research/
+services/
 

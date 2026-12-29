@@ -1,0 +1,68 @@
+c450v2: 25149 chunks, vectors matched
+c450v2: gold sizes {'q001': 'term:3', 'q002': 'term:1', 'q003': 'term:2', 'q004': 'term:3', 'q005': 'term:1', 'q006': 'term:3', 'q007': 'term:1', 'q008': 'term:4', 'q009': 'term:1', 'q010': 'term:14', 'q011': 'term:6', 'q012': 'term:3', 'q013': 'term:13', 'q014': 'term:4', 'q015': 'term:1', 'q016': 'term:1', 'q017': 'term:6', 'q018': 'term:1', 'q019': 'term:1', 'q020': 'term:1', 'q021': 'term:4', 'q022': 'term:1', 'q023': 'term:4', 'q024': 'term:2', 'q025': 'term:2', 'q026': 'term:1', 'q027': 'term:16', 'q028': 'term:2', 'q029': 'term:8', 'q030': 'term:1', 'q031': 'term:4', 'q032': 'term:1', 'q033': 'term:13', 'q034': 'term:1', 'q035': 'term:3', 'q036': 'term:6', 'q037': 'term:3', 'q038': 'term:2', 'q039': 'term:1', 'q040': 'term:2', 'q041': 'term:3', 'q042': 'term:1', 'q043': 'term:1', 'q044': 'term:1', 'q045': 'term:4', 'q046': 'term:1', 'q047': 'term:1', 'q048': 'term:3', 'q049': 'term:2', 'q050': 'term:1', 'q051': 'term:4', 'q052': 'term:1', 'q053': 'term:1', 'q054': 'term:1', 'q055': 'term:31', 'q056': 'term:6'}
+c450v2: BM25 sparse embeddings for 25149 docs in 18.5s (dim 167)
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/eval_pilot_qdrant.py:172: UserWarning: Local mode is not recommended for collections with more than 20,000 points. Current collection contains 20224 points. Consider using Qdrant in Docker or Qdrant Cloud for better performance with large datasets.
+  client.upsert(collection_name=coll, points=pts, wait=True)
+c450v2: upserted 25149 points in 41.6s
+{
+  "variant": "c450v2",
+  "summary": {
+    "dense": {
+      "hit@1": 0.4286,
+      "hit@5": 0.6786,
+      "hit@10": 0.8393,
+      "mrr": 0.5634,
+      "book_hit@1": 0.6071,
+      "book_hit@10": 0.9464
+    },
+    "sparse": {
+      "hit@1": 0.3571,
+      "hit@5": 0.5357,
+      "hit@10": 0.6964,
+      "mrr": 0.4391,
+      "book_hit@1": 0.3571,
+      "book_hit@10": 0.8393
+    },
+    "hybrid": {
+      "hit@1": 0.4286,
+      "hit@5": 0.7679,
+      "hit@10": 0.8214,
+      "mrr": 0.5585,
+      "book_hit@1": 0.5714,
+      "book_hit@10": 0.9464
+    }
+  }
+}
+c850v2: 13598 chunks, vectors matched
+c850v2: gold sizes {'q001': 'term:2', 'q002': 'term:1', 'q003': 'term:1', 'q004': 'term:3', 'q005': 'term:1', 'q006': 'term:2', 'q007': 'term:1', 'q008': 'term:4', 'q009': 'term:1', 'q010': 'term:9', 'q011': 'term:3', 'q012': 'term:2', 'q013': 'term:7', 'q014': 'term:2', 'q015': 'term:1', 'q016': 'term:1', 'q017': 'term:3', 'q018': 'term:1', 'q019': 'term:1', 'q020': 'term:1', 'q021': 'term:4', 'q022': 'term:1', 'q023': 'term:3', 'q024': 'term:1', 'q025': 'term:1', 'q026': 'term:1', 'q027': 'term:9', 'q028': 'term:1', 'q029': 'term:5', 'q030': 'term:1', 'q031': 'term:3', 'q032': 'term:1', 'q033': 'term:7', 'q034': 'term:1', 'q035': 'term:2', 'q036': 'term:3', 'q037': 'term:1', 'q038': 'term:1', 'q039': 'term:1', 'q040': 'term:2', 'q041': 'term:3', 'q042': 'term:1', 'q043': 'term:1', 'q044': 'term:1', 'q045': 'term:2', 'q046': 'term:1', 'q047': 'term:1', 'q048': 'term:2', 'q049': 'term:1', 'q050': 'term:1', 'q051': 'term:3', 'q052': 'term:1', 'q053': 'term:1', 'q054': 'term:1', 'q055': 'term:16', 'q056': 'term:3'}
+c850v2: BM25 sparse embeddings for 13598 docs in 19.1s (dim 307)
+c850v2: upserted 13598 points in 33.4s
+{
+  "variant": "c850v2",
+  "summary": {
+    "dense": {
+      "hit@1": 0.3393,
+      "hit@5": 0.6607,
+      "hit@10": 0.7679,
+      "mrr": 0.4746,
+      "book_hit@1": 0.5,
+      "book_hit@10": 0.9107
+    },
+    "sparse": {
+      "hit@1": 0.2679,
+      "hit@5": 0.6071,
+      "hit@10": 0.6607,
+      "mrr": 0.3883,
+      "book_hit@1": 0.3393,
+      "book_hit@10": 0.8571
+    },
+    "hybrid": {
+      "hit@1": 0.4286,
+      "hit@5": 0.7143,
+      "hit@10": 0.8214,
+      "mrr": 0.5405,
+      "book_hit@1": 0.5357,
+      "book_hit@10": 0.8929
+    }
+  }
+}

@@ -1,0 +1,124 @@
+                 pydantic-ai v2.84.0 • Python 3.13.15
+
+      / \        agent: agent • model: system-one:jev-1.13-free • output: BookSampleClassification
+     /   \         tools: 0 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: uvx logfire-cli wizard --task pydantic-ai
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+    1 s0 mixed          conf=0.62 nar=False hadith=True athar=True comm=True (0.51s) الفواكه العذاب في الرد على من لم يحكم ال
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+    1 s1 mixed          conf=0.48 nar=False hadith=True athar=True comm=True (0.33s) الفواكه العذاب في الرد على من لم يحكم ال
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+   36 s0 tafsir         conf=0.81 nar=False hadith=True athar=True comm=True (0.38s) تفسير البغوي - طيبة
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+   36 s1 tafsir         conf=0.83 nar=False hadith=True athar=True comm=True (0.33s) تفسير البغوي - طيبة
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+   37 s0 tafsir         conf=1.00 nar=False hadith=False athar=False comm=True (0.34s) تفسير السعدي = تيسير الكريم الرحمن
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+   37 s1 tafsir         conf=1.00 nar=False hadith=False athar=False comm=True (0.31s) تفسير السعدي = تيسير الكريم الرحمن
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  305 s0 athar_primary  conf=0.99 nar=True hadith=True athar=True comm=False (0.31s) السنة لعبد الله بن أحمد
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  305 s1 athar_primary  conf=0.99 nar=True hadith=True athar=True comm=False (0.30s) السنة لعبد الله بن أحمد
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  683 s0 hadith_primary conf=0.80 nar=True hadith=True athar=True comm=False (0.31s) صحيح مسلم - ط التركية
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  683 s1 hadith_primary conf=1.00 nar=True hadith=True athar=True comm=False (1.30s) صحيح مسلم - ط التركية
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  706 s0 hadith_primary conf=0.90 nar=True hadith=True athar=False comm=False (0.31s) صحيح البخاري - ت البغا
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  706 s1 hadith_primary conf=1.00 nar=True hadith=True athar=True comm=False (0.28s) صحيح البخاري - ت البغا
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  995 s0 mixed          conf=0.27 nar=True hadith=True athar=True comm=False (0.37s) السنة لأبي بكر بن الخلال
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+  995 s1 mixed          conf=0.34 nar=True hadith=True athar=True comm=False (0.35s) السنة لأبي بكر بن الخلال
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 1009 s0 prose          conf=0.82 nar=False hadith=True athar=True comm=True (0.32s) شرح العقيدة الطحاوية - عبد العزيز الراجح
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 1009 s1 prose          conf=0.74 nar=False hadith=True athar=True comm=True (0.32s) شرح العقيدة الطحاوية - عبد العزيز الراجح
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 1220 s0 hadith_primary conf=1.00 nar=True hadith=True athar=True comm=False (0.40s) سنن الترمذي - ط الرسالة
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 1220 s1 hadith_primary conf=1.00 nar=True hadith=True athar=True comm=False (0.40s) سنن الترمذي - ط الرسالة
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 1680 s0 athar_primary  conf=0.98 nar=True hadith=True athar=True comm=False (0.38s) مسائل الإمام أحمد وإسحاق بن راهويه
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 1680 s1 athar_primary  conf=0.92 nar=True hadith=False athar=True comm=True (0.36s) مسائل الإمام أحمد وإسحاق بن راهويه
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 2111 s0 athar_primary  conf=1.00 nar=True hadith=True athar=True comm=False (0.31s) مسائل الإمام أحمد رواية ابنه عبد الله
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 2111 s1 athar_primary  conf=0.98 nar=True hadith=True athar=True comm=False (0.42s) مسائل الإمام أحمد رواية ابنه عبد الله
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3016 s0 prose          conf=0.99 nar=False hadith=False athar=False comm=False (0.29s) ألفية ابن مالك - ط التعاون
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3016 s1 prose          conf=0.99 nar=False hadith=False athar=False comm=False (0.40s) ألفية ابن مالك - ط التعاون
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3264 s0 hadith_primary conf=0.84 nar=True hadith=True athar=True comm=False (0.34s) بلوغ المرام من أدلة الأحكام ت الزهيري
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3264 s1 hadith_primary conf=0.74 nar=True hadith=True athar=True comm=False (0.31s) بلوغ المرام من أدلة الأحكام ت الزهيري
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3276 s0 mixed          conf=0.52 nar=True hadith=True athar=True comm=False (0.40s) شرح أصول اعتقاد أهل السنة والجماعة
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3276 s1 mixed          conf=0.45 nar=True hadith=True athar=True comm=False (0.30s) شرح أصول اعتقاد أهل السنة والجماعة
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3543 s0 prose          conf=0.76 nar=False hadith=True athar=True comm=False (0.45s) الرحيق المختوم
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 3543 s1 prose          conf=0.93 nar=False hadith=True athar=True comm=False (0.33s) الرحيق المختوم
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 4122 s0 prose          conf=1.00 nar=False hadith=False athar=False comm=False (0.30s) زاد المستقنع في اختصار المقنع - ت العسكر
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 4122 s1 prose          conf=1.00 nar=False hadith=False athar=False comm=False (0.48s) زاد المستقنع في اختصار المقنع - ت العسكر
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 4791 s0 athar_primary  conf=0.69 nar=True hadith=True athar=True comm=False (0.45s) الشريعة للآجري
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 4791 s1 athar_primary  conf=0.82 nar=True hadith=True athar=True comm=False (0.39s) الشريعة للآجري
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 5841 s0 prose          conf=0.95 nar=False hadith=True athar=True comm=True (0.34s) بداية المجتهد ونهاية المقتصد
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 5841 s1 prose          conf=0.59 nar=False hadith=True athar=True comm=True (0.33s) بداية المجتهد ونهاية المقتصد
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 6494 s0 mixed          conf=0.44 nar=True hadith=False athar=True comm=False (0.30s) موطأ مالك - رواية يحيى - ت الأعظمي
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/classify_pilot.py:159: PydanticAIDeprecationWarning: `usage` is a property, not a method: use `.usage` instead of `.usage()`.
+  usage = res.usage().__dict__ if hasattr(res, "usage") else {}
+ 6494 s1 hadith_primary conf=0.52 nar=True hadith=False athar=True comm=False (0.29s) موطأ مالك - رواية يحيى - ت الأعظمي

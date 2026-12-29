@@ -1,0 +1,98 @@
+{
+  "step1_allowlist": {
+    "authors": 198,
+    "books_approved": 2438,
+    "pages": 1905832,
+    "gb": 3.983,
+    "tiers": {
+      "approved_seed": 54,
+      "approved_expanded": 94,
+      "approved_early": 50
+    },
+    "pilot_outside_allowlist": [
+      36,
+      3016,
+      3264,
+      5841
+    ]
+  },
+  "step3_collections": {
+    "quran": {
+      "books": 0,
+      "pages": 0,
+      "source": "Tanzil (external)",
+      "notes": "يُبنى لاحقًا من نص Tanzil مع surah/ayah"
+    },
+    "hadith": {
+      "books": 395,
+      "pages": 447866,
+      "source": "Shamela approved_books",
+      "notes": "متون الحديث (isnad+matn)"
+    },
+    "athar": {
+      "books": 92,
+      "pages": 149085,
+      "source": "Shamela approved_books",
+      "notes": "آثار الصحابة والتابعين والسلف"
+    },
+    "tafsir": {
+      "books": 91,
+      "pages": 131600,
+      "source": "Shamela approved_books",
+      "notes": "كتب التفسير"
+    },
+    "hadith_studies": {
+      "books": 221,
+      "pages": 226433,
+      "source": "Shamela approved_books",
+      "notes": "شروح الحديث وعلومه وتخريجه وعلله"
+    },
+    "books": {
+      "books": 1639,
+      "pages": 950848,
+      "source": "Shamela approved_books",
+      "notes": "بقية الكتب: عقيدة فقه أصول لغة تاريخ تراجم..."
+    }
+  },
+  "step2_units": {
+    "extraction_method": "regex_numbered_v2_filtered",
+    "books_processed": 487,
+    "units_total": 495511,
+    "by_collection": {
+      "athar": {
+        "units": 124955,
+        "books": 89,
+        "avg_chars": 365.0
+      },
+      "hadith": {
+        "units": 370556,
+        "books": 369,
+        "avg_chars": 562.0
+      }
+    },
+    "status": {
+      "no_numbered_units": {
+        "books": 29,
+        "units": 0
+      },
+      "ok": {
+        "books": 441,
+        "units": 495327
+      },
+      "weak": {
+        "books": 17,
+        "units": 184
+      }
+    },
+    "notes": [
+      "v2 filters narration keywords after tashkeel removal; false-positive intro lists mostly removed",
+      "weak/no-numbered books will fall back to TOC chunking"
+    ]
+  },
+  "download_status": {
+    "approved_books_total": 2438,
+    "pages_present": 492,
+    "pages_missing": 1946,
+    "note": "متبقي كتب books/tafsir/hadith_studies؛ توقف التنزيل بسبب HF 429 rate limit (retry-after) وسيُستأنف"
+  }
+}

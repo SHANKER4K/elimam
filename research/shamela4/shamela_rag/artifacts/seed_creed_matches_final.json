@@ -1,0 +1,1376 @@
+[
+  {
+    "entry_no": 1,
+    "seed_title": "القدر",
+    "seed_author": "عبد الله بن وهب",
+    "seed_death": 197,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      1896,
+      144
+    ],
+    "matched_titles": [
+      "القدر - ابن وهب - ت العثيم",
+      "القدر - ابن وهب - ت الحفيان"
+    ],
+    "matched_authors": [
+      "ابن وهب",
+      "ابن وهب"
+    ]
+  },
+  {
+    "entry_no": 2,
+    "seed_title": "السنة",
+    "seed_author": "الحميدي",
+    "seed_death": 219,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 3,
+    "seed_title": "الإيمان",
+    "seed_author": "أبو عبيد القاسم بن سلام",
+    "seed_death": 224,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      4197,
+      1160,
+      1154
+    ],
+    "matched_titles": [
+      "الإيمان - أبو عبيد - ط المعارف",
+      "الإيمان - أبو عبيد - ط مسلم",
+      "الإيمان - أبو عبيد - ط المكتب الإسلامي"
+    ],
+    "matched_authors": [
+      "أبو عبيد القاسم بن سلام",
+      "أبو عبيد القاسم بن سلام",
+      "أبو عبيد القاسم بن سلام"
+    ]
+  },
+  {
+    "entry_no": 4,
+    "seed_title": "الإيمان",
+    "seed_author": "ابن أبي شيبة",
+    "seed_death": 235,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2834
+    ],
+    "matched_titles": [
+      "الإيمان - ابن أبي شيبة"
+    ],
+    "matched_authors": [
+      "أبو بكر بن أبي شيبة"
+    ]
+  },
+  {
+    "entry_no": 5,
+    "seed_title": "الحيدة والاعتذار في الرد على من قال بخلق القرآن",
+    "seed_author": "أبو الحسن الكناني",
+    "seed_death": 240,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2740
+    ],
+    "matched_titles": [
+      "الحيدة والاعتذار في الرد على من قال بخلق القرآن"
+    ],
+    "matched_authors": [
+      "عبد العزيز الكناني"
+    ]
+  },
+  {
+    "entry_no": 6,
+    "seed_title": "الرد على الجهمية والزنادقة",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2750
+    ],
+    "matched_titles": [
+      "الرد على الجهمية والزنادقة للإمام أحمد ت صبري"
+    ],
+    "matched_authors": [
+      "أحمد بن حنبل"
+    ]
+  },
+  {
+    "entry_no": 7,
+    "seed_title": "السنة",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2230
+    ],
+    "matched_titles": [
+      "أصول السنة لأحمد بن حنبل"
+    ],
+    "matched_authors": [
+      "أحمد بن حنبل"
+    ]
+  },
+  {
+    "entry_no": 8,
+    "seed_title": "رسالة إلى مسدد بن مسرهد",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 9,
+    "seed_title": "الإيمان",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 10,
+    "seed_title": "الإيمان",
+    "seed_author": "أبو عبد الله العدني",
+    "seed_death": 243,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4765
+    ],
+    "matched_titles": [
+      "الإيمان للعدني"
+    ],
+    "matched_authors": [
+      "العدني"
+    ]
+  },
+  {
+    "entry_no": 11,
+    "seed_title": "خلق أفعال العباد",
+    "seed_author": "البخاري",
+    "seed_death": 256,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      3483
+    ],
+    "matched_titles": [
+      "خلق أفعال العباد للبخاري"
+    ],
+    "matched_authors": [
+      "البخاري"
+    ]
+  },
+  {
+    "entry_no": 12,
+    "seed_title": "شرح السنة",
+    "seed_author": "المزني",
+    "seed_death": 264,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2255
+    ],
+    "matched_titles": [
+      "شرح السنة للمزني"
+    ],
+    "matched_authors": [
+      "المزني"
+    ]
+  },
+  {
+    "entry_no": 13,
+    "seed_title": "الرد على أهل الأهواء",
+    "seed_author": "أبو زرعة الرازي",
+    "seed_death": 264,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 14,
+    "seed_title": "الفتن",
+    "seed_author": "حنبل بن إسحاق",
+    "seed_death": 273,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4802
+    ],
+    "matched_titles": [
+      "الفتن لحنبل بن إسحاق"
+    ],
+    "matched_authors": [
+      "حنبل بن إسحاق"
+    ]
+  },
+  {
+    "entry_no": 15,
+    "seed_title": "الاختلاف في اللفظ والرد على الجهمية والمشبهة",
+    "seed_author": "ابن قتيبة الدينوري",
+    "seed_death": 276,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      6284
+    ],
+    "matched_titles": [
+      "الاختلاف في اللفظ والرد على الجهمية لابن قتيبة"
+    ],
+    "matched_authors": [
+      "ابن قتيبة"
+    ]
+  },
+  {
+    "entry_no": 16,
+    "seed_title": "إجماع السلف في الاعتقاد كما حكاه",
+    "seed_author": "حرب الكرماني",
+    "seed_death": 280,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      115
+    ],
+    "matched_titles": [
+      "إجماع السلف في الاعتقاد كما حكاه حرب الكرماني"
+    ],
+    "matched_authors": [
+      "حرب الكرماني"
+    ]
+  },
+  {
+    "entry_no": 17,
+    "seed_title": "النقض على بشر المريسي الجهمي",
+    "seed_author": "عثمان بن سعيد الدارمي",
+    "seed_death": 280,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      5478
+    ],
+    "matched_titles": [
+      "نقض الدارمي على المريسي - ت الشوامي"
+    ],
+    "matched_authors": [
+      "عثمان بن سعيد الدارمي"
+    ]
+  },
+  {
+    "entry_no": 18,
+    "seed_title": "الرد على الجهمية",
+    "seed_author": "عثمان الدارمي",
+    "seed_death": 280,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      5477,
+      4780
+    ],
+    "matched_titles": [
+      "الرد على الجهمية للدارمي - ت الشوامي",
+      "الرد على الجهمية للدارمي - ت البدر"
+    ],
+    "matched_authors": [
+      "عثمان بن سعيد الدارمي",
+      "عثمان بن سعيد الدارمي"
+    ]
+  },
+  {
+    "entry_no": 19,
+    "seed_title": "البدع والنهي عنها",
+    "seed_author": "ابن وضاح القرطبي",
+    "seed_death": 286,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2894
+    ],
+    "matched_titles": [
+      "البدع والنهي عنها"
+    ],
+    "matched_authors": [
+      "محمد بن وضاح القرطبي"
+    ]
+  },
+  {
+    "entry_no": 20,
+    "seed_title": "السنة",
+    "seed_author": "ابن أبي عاصم",
+    "seed_death": 287,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      2028,
+      4452
+    ],
+    "matched_titles": [
+      "السنة لابن أبي عاصم",
+      "السنة لابن أبي عاصم ومعها ظلال الجنة للألباني"
+    ],
+    "matched_authors": [
+      "ابن أبي عاصم",
+      "ابن أبي عاصم"
+    ]
+  },
+  {
+    "entry_no": 21,
+    "seed_title": "المذكر والتذكير والذكر",
+    "seed_author": "ابن أبي عاصم",
+    "seed_death": 287,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      4814
+    ],
+    "matched_titles": [
+      "المذكر والتذكير لابن أبي عاصم"
+    ],
+    "matched_authors": [
+      "ابن أبي عاصم"
+    ]
+  },
+  {
+    "entry_no": 22,
+    "seed_title": "السنة",
+    "seed_author": "عبد الله بن أحمد بن حنبل",
+    "seed_death": 290,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      305
+    ],
+    "matched_titles": [
+      "السنة لعبد الله بن أحمد"
+    ],
+    "matched_authors": [
+      "عبد الله بن أحمد"
+    ]
+  },
+  {
+    "entry_no": 23,
+    "seed_title": "السنة",
+    "seed_author": "محمد بن نصر المروزي",
+    "seed_death": 294,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4788
+    ],
+    "matched_titles": [
+      "السنة للمروزي"
+    ],
+    "matched_authors": [
+      "محمد بن نصر المروزي"
+    ]
+  },
+  {
+    "entry_no": 24,
+    "seed_title": "العرش",
+    "seed_author": "محمد بن عثمان بن أبي شيبة",
+    "seed_death": 297,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4589
+    ],
+    "matched_titles": [
+      "العرش وما روي فيه"
+    ],
+    "matched_authors": [
+      "محمد بن عثمان بن أبي شيبة"
+    ]
+  },
+  {
+    "entry_no": 25,
+    "seed_title": "القدر",
+    "seed_author": "الفريابي",
+    "seed_death": 301,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4211
+    ],
+    "matched_titles": [
+      "القدر للفريابي"
+    ],
+    "matched_authors": [
+      "الفريابي"
+    ]
+  },
+  {
+    "entry_no": 26,
+    "seed_title": "دلائل النبوة",
+    "seed_author": "الفريابي",
+    "seed_death": 301,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4862
+    ],
+    "matched_titles": [
+      "دلائل النبوة - الفريابي"
+    ],
+    "matched_authors": [
+      "الفريابي"
+    ]
+  },
+  {
+    "entry_no": 27,
+    "seed_title": "صفة المنافق",
+    "seed_author": "الفريابي",
+    "seed_death": 301,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2918
+    ],
+    "matched_titles": [
+      "صفة النفاق وذم المنافقين للفريابي"
+    ],
+    "matched_authors": [
+      "الفريابي"
+    ]
+  },
+  {
+    "entry_no": 28,
+    "seed_title": "خصائص أمير المؤمنين علي بن أبي طالب",
+    "seed_author": "النسائي",
+    "seed_death": 303,
+    "status": "matched_variant",
+    "note": "النسائي: خصائص علي",
+    "matched_book_ids": [
+      1902
+    ],
+    "matched_titles": [
+      "خصائص علي"
+    ],
+    "matched_authors": [
+      "النسائي"
+    ]
+  },
+  {
+    "entry_no": 29,
+    "seed_title": "صريح السنة",
+    "seed_author": "ابن جرير الطبري",
+    "seed_death": 310,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4869
+    ],
+    "matched_titles": [
+      "صريح السنة للطبري"
+    ],
+    "matched_authors": [
+      "ابن جرير الطبري"
+    ]
+  },
+  {
+    "entry_no": 30,
+    "seed_title": "التبصير في معالم الدين",
+    "seed_author": "ابن جرير الطبري",
+    "seed_death": 310,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      6288
+    ],
+    "matched_titles": [
+      "التبصير في معالم الدين للطبري"
+    ],
+    "matched_authors": [
+      "ابن جرير الطبري"
+    ]
+  },
+  {
+    "entry_no": 31,
+    "seed_title": "التوحيد وإثبات صفات الرب عزوجل",
+    "seed_author": "ابن خزيمة",
+    "seed_death": 311,
+    "status": "matched_variant",
+    "note": "ابن خزيمة: التوحيد (عنوان مختصر)",
+    "matched_book_ids": [
+      4769
+    ],
+    "matched_titles": [
+      "التوحيد لابن خزيمة"
+    ],
+    "matched_authors": [
+      "ابن خزيمة"
+    ]
+  },
+  {
+    "entry_no": 32,
+    "seed_title": "السنة",
+    "seed_author": "أبو بكر الخلال",
+    "seed_death": 311,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      995
+    ],
+    "matched_titles": [
+      "السنة لأبي بكر بن الخلال"
+    ],
+    "matched_authors": [
+      "أبو بكر الخلال"
+    ]
+  },
+  {
+    "entry_no": 33,
+    "seed_title": "قصيدة في السنة",
+    "seed_author": "ابن أبي داود",
+    "seed_death": 316,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 34,
+    "seed_title": "البعث",
+    "seed_author": "ابن أبي داود",
+    "seed_death": 316,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2933
+    ],
+    "matched_titles": [
+      "البعث لابن أبي داود"
+    ],
+    "matched_authors": [
+      "ابن أبي داود"
+    ]
+  },
+  {
+    "entry_no": 35,
+    "seed_title": "شرح السنة",
+    "seed_author": "البربهاري",
+    "seed_death": 329,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      3072
+    ],
+    "matched_titles": [
+      "شرح السنة للبربهاري"
+    ],
+    "matched_authors": [
+      "أبو محمد البربهاري"
+    ]
+  },
+  {
+    "entry_no": 36,
+    "seed_title": "الرد على من يقول القرآن مخلوق",
+    "seed_author": "أبو بكر النجاد",
+    "seed_death": 348,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2229
+    ],
+    "matched_titles": [
+      "الرد على من يقول القرآن مخلوق"
+    ],
+    "matched_authors": [
+      "أبو بكر النجاد"
+    ]
+  },
+  {
+    "entry_no": 37,
+    "seed_title": "الشريعة",
+    "seed_author": "محمد بن الحسين الآجري",
+    "seed_death": 360,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4791
+    ],
+    "matched_titles": [
+      "الشريعة للآجري"
+    ],
+    "matched_authors": [
+      "الآجري"
+    ]
+  },
+  {
+    "entry_no": 38,
+    "seed_title": "التصديق بالنظر إلى الله تعالى في الآخرة",
+    "seed_author": "الآجري",
+    "seed_death": 360,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 39,
+    "seed_title": "العظمة",
+    "seed_author": "أبو الشيخ الأصبهاني",
+    "seed_death": 369,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4799
+    ],
+    "matched_titles": [
+      "العظمة لأبي الشيخ الأصبهاني"
+    ],
+    "matched_authors": [
+      "أبو الشيخ الأصبهاني"
+    ]
+  },
+  {
+    "entry_no": 40,
+    "seed_title": "اعتقاد أهل السنة",
+    "seed_author": "أبو بكر الإسماعيلي",
+    "seed_death": 371,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      3815
+    ],
+    "matched_titles": [
+      "اعتقاد أئمة الحديث"
+    ],
+    "matched_authors": [
+      "أبو بكر الإسماعيلي"
+    ]
+  },
+  {
+    "entry_no": 41,
+    "seed_title": "شعار أهل الحديث",
+    "seed_author": "أبو أحمد الحاكم",
+    "seed_death": 378,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4868
+    ],
+    "matched_titles": [
+      "شعار أصحاب الحديث لأبي أحمد الحاكم"
+    ],
+    "matched_authors": [
+      "أبو أحمد الحاكم"
+    ]
+  },
+  {
+    "entry_no": 42,
+    "seed_title": "القصيدة النونية",
+    "seed_author": "القحطاني",
+    "seed_death": 378,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      2680
+    ],
+    "matched_titles": [
+      "نونية القحطاني"
+    ],
+    "matched_authors": [
+      "أبو عبد الله القحطاني"
+    ]
+  },
+  {
+    "entry_no": 43,
+    "seed_title": "الرؤية",
+    "seed_author": "الدارقطني",
+    "seed_death": 385,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      5868
+    ],
+    "matched_titles": [
+      "رؤية الله للدارقطني"
+    ],
+    "matched_authors": [
+      "الدارقطني"
+    ]
+  },
+  {
+    "entry_no": 44,
+    "seed_title": "أحاديث الصفات",
+    "seed_author": "الدارقطني",
+    "seed_death": 385,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      4794,
+      4209
+    ],
+    "matched_titles": [
+      "الصفات للدارقطني ت الغنيمان",
+      "الصفات للدارقطني ت الفقيهي"
+    ],
+    "matched_authors": [
+      "الدارقطني",
+      "الدارقطني"
+    ]
+  },
+  {
+    "entry_no": 45,
+    "seed_title": "أحاديث النزول",
+    "seed_author": "الدارقطني",
+    "seed_death": 385,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4825
+    ],
+    "matched_titles": [
+      "النزول للدارقطني"
+    ],
+    "matched_authors": [
+      "الدارقطني"
+    ]
+  },
+  {
+    "entry_no": 46,
+    "seed_title": "الكتاب اللطيف لشرح مذاهب أهل السنة",
+    "seed_author": "ابن شاهين",
+    "seed_death": 385,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      4866
+    ],
+    "matched_titles": [
+      "شرح مذاهب أهل السنة لابن شاهين"
+    ],
+    "matched_authors": [
+      "ابن شاهين"
+    ]
+  },
+  {
+    "entry_no": 47,
+    "seed_title": "مقدمة كتاب الرسالة",
+    "seed_author": "ابن أبي زيد القيرواني",
+    "seed_death": 386,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      8103
+    ],
+    "matched_titles": [
+      "عقيدة السلف - مقدمة أبي زيد القيرواني لكتابه الرسالة"
+    ],
+    "matched_authors": [
+      "ابن أبي زيد القيرواني"
+    ]
+  },
+  {
+    "entry_no": 48,
+    "seed_title": "الإبانة عن شريعة الفرقة الناجية",
+    "seed_author": "ابن بطة العكبري",
+    "seed_death": 387,
+    "status": "matched_variant",
+    "note": "ابن بطة: الإبانة الكبرى = الإبانة عن شريعة الفرقة الناجية",
+    "matched_book_ids": [
+      2892
+    ],
+    "matched_titles": [
+      "الإبانة الكبرى - ابن بطة"
+    ],
+    "matched_authors": [
+      "ابن بطة"
+    ]
+  },
+  {
+    "entry_no": 49,
+    "seed_title": "الإيمان",
+    "seed_author": "أبو عبد الله بن منده",
+    "seed_death": 395,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4764
+    ],
+    "matched_titles": [
+      "الإيمان - ابن منده"
+    ],
+    "matched_authors": [
+      "ابن منده محمد بن إسحاق"
+    ]
+  },
+  {
+    "entry_no": 50,
+    "seed_title": "التوحيد ومعرفة أسماء الله وصفاته",
+    "seed_author": "أبو عبد الله بن منده",
+    "seed_death": 395,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      2896
+    ],
+    "matched_titles": [
+      "التوحيد لابن منده - ت الفقيهي"
+    ],
+    "matched_authors": [
+      "ابن منده محمد بن إسحاق"
+    ]
+  },
+  {
+    "entry_no": 51,
+    "seed_title": "الرد على الجهمية",
+    "seed_author": "أبو عبد الله بن منده",
+    "seed_death": 395,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      4779,
+      1736
+    ],
+    "matched_titles": [
+      "الرد على الجهمية لابن منده - ط المكتبة الأثرية",
+      "الرد على الجهمية لابن منده - مجلة الجامعة الإسلامية"
+    ],
+    "matched_authors": [
+      "ابن منده محمد بن إسحاق",
+      "ابن منده محمد بن إسحاق"
+    ]
+  },
+  {
+    "entry_no": 52,
+    "seed_title": "رؤية الله تبارك وتعالى",
+    "seed_author": "ابن النحاس",
+    "seed_death": 416,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      2915
+    ],
+    "matched_titles": [
+      "رؤية الله لابن النحاس"
+    ],
+    "matched_authors": [
+      "ابن النحاس، عبد الرحمن بن عمر"
+    ]
+  },
+  {
+    "entry_no": 53,
+    "seed_title": "شرح أصول اعتقاد أهل السنة والجماعة",
+    "seed_author": "اللالكائي",
+    "seed_death": 418,
+    "status": "matched",
+    "note": "عدة طبعات/إصدارات لنفس العمل",
+    "matched_book_ids": [
+      3276,
+      4890
+    ],
+    "matched_titles": [
+      "شرح أصول اعتقاد أهل السنة والجماعة",
+      "كرامات الأولياء للالكائي - من شرح أصول اعتقاد أهل السنة والجماعة للالكائي"
+    ],
+    "matched_authors": [
+      "اللالكائي",
+      "اللالكائي"
+    ]
+  },
+  {
+    "entry_no": 54,
+    "seed_title": "الإمامة والرد على الرافضة",
+    "seed_author": "أبو نعيم الأصبهاني",
+    "seed_death": 430,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2236
+    ],
+    "matched_titles": [
+      "الإمامة والرد على الرافضة"
+    ],
+    "matched_authors": [
+      "أبو نعيم الأصبهاني"
+    ]
+  },
+  {
+    "entry_no": 55,
+    "seed_title": "فضائل الخلفاء الأربعة وغيرهم",
+    "seed_author": "أبو نعيم الأصبهاني",
+    "seed_death": 430,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      2920
+    ],
+    "matched_titles": [
+      "فضائل الخلفاء الراشدين لأبي نعيم الأصبهاني"
+    ],
+    "matched_authors": [
+      "أبو نعيم الأصبهاني"
+    ]
+  },
+  {
+    "entry_no": 56,
+    "seed_title": "دلائل النبوة",
+    "seed_author": "أبو نعيم الأصبهاني",
+    "seed_death": 430,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      3877
+    ],
+    "matched_titles": [
+      "دلائل النبوة - أبو نعيم الأصبهاني"
+    ],
+    "matched_authors": [
+      "أبو نعيم الأصبهاني"
+    ]
+  },
+  {
+    "entry_no": 57,
+    "seed_title": "رسالة في إثبات الاستواء والفوقية ومسألة الحرف والصوت",
+    "seed_author": "أبو محمد الجويني",
+    "seed_death": 438,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2253
+    ],
+    "matched_titles": [
+      "رسالة في إثبات الاستواء والفوقية ومسألة الحرف والصوت في القرآن المجيد"
+    ],
+    "matched_authors": [
+      "والد إمام الحرمين الجويني"
+    ]
+  },
+  {
+    "entry_no": 58,
+    "seed_title": "رسالة السجزي إلى أهل زبيد في الرد على من أنكر الحرف والصوت",
+    "seed_author": "أبو نصر السجزي",
+    "seed_death": 444,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4109
+    ],
+    "matched_titles": [
+      "رسالة السجزي إلى أهل زبيد في الرد على من أنكر الحرف والصوت"
+    ],
+    "matched_authors": [
+      "عبيد الله السجزي"
+    ]
+  },
+  {
+    "entry_no": 59,
+    "seed_title": "عقيدة السلف وأصحاب الحديث",
+    "seed_author": "شيخ الإسلام الصابوني",
+    "seed_death": 449,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 60,
+    "seed_title": "اعتقاد الإمام الشافعي",
+    "seed_author": "أبو طالب العشاري",
+    "seed_death": 451,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 61,
+    "seed_title": "جواب الخطيب البغدادي عن سؤال أهل دمشق في الصفات",
+    "seed_author": "الخطيب البغدادي",
+    "seed_death": 463,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 62,
+    "seed_title": "الرد على من يقول ألم حرف",
+    "seed_author": "أبو القاسم بن منده",
+    "seed_death": 470,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      6281
+    ],
+    "matched_titles": [
+      "الرد على من يقول الم حرف لابن منده"
+    ],
+    "matched_authors": [
+      "ابن منده عبد الرحمن بن محمد"
+    ]
+  },
+  {
+    "entry_no": 63,
+    "seed_title": "المختار في أصول السنة",
+    "seed_author": "ابن البنا",
+    "seed_death": 471,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 64,
+    "seed_title": "ذم الكلام وأهله",
+    "seed_author": "أبو إسماعيل الهروي",
+    "seed_death": 481,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      1271
+    ],
+    "matched_titles": [
+      "ذم الكلام وأهله"
+    ],
+    "matched_authors": [
+      "أبو إسماعيل الهروي"
+    ]
+  },
+  {
+    "entry_no": 65,
+    "seed_title": "الأربعين في دلائل التوحيد",
+    "seed_author": "أبو إسماعيل الهروي",
+    "seed_death": 481,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      2228
+    ],
+    "matched_titles": [
+      "الأربعون في دلائل التوحيد"
+    ],
+    "matched_authors": [
+      "أبو إسماعيل الهروي"
+    ]
+  },
+  {
+    "entry_no": 66,
+    "seed_title": "الانتصار لأصحاب الحديث",
+    "seed_author": "أبو المظفر السمعاني",
+    "seed_death": 489,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      1934
+    ],
+    "matched_titles": [
+      "الانتصار لأصحاب الحديث"
+    ],
+    "matched_authors": [
+      "أبو المظفر السمعاني"
+    ]
+  },
+  {
+    "entry_no": 67,
+    "seed_title": "الحجة في بيان المحجة وشرح عقيدة أهل السنة",
+    "seed_author": "أبو القاسم الأصبهاني",
+    "seed_death": 535,
+    "status": "matched_alias",
+    "note": "أبو القاسم الأصبهاني/إسماعيل التيمي الأصبهاني (قوام السنة) نفس المؤلف",
+    "matched_book_ids": [
+      2235
+    ],
+    "matched_titles": [
+      "الحجة في بيان المحجة"
+    ],
+    "matched_authors": [
+      "إسماعيل التيمي الأصبهاني"
+    ]
+  },
+  {
+    "entry_no": 68,
+    "seed_title": "دلائل النبوة",
+    "seed_author": "أبو القاسم الأصبهاني",
+    "seed_death": 535,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2292
+    ],
+    "matched_titles": [
+      "دلائل النبوة - إسماعيل الأصبهاني"
+    ],
+    "matched_authors": [
+      "إسماعيل التيمي الأصبهاني"
+    ]
+  },
+  {
+    "entry_no": 69,
+    "seed_title": "الرسالة الواضحة في الرد على الأشاعرة",
+    "seed_author": "ابن الحنبلي",
+    "seed_death": 536,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 70,
+    "seed_title": "الانتصار في الرد على المعتزلة القدرية الأشرار",
+    "seed_author": "العمراني",
+    "seed_death": 558,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2596
+    ],
+    "matched_titles": [
+      "الانتصار في الرد على المعتزلة القدرية الأشرار"
+    ],
+    "matched_authors": [
+      "العمراني"
+    ]
+  },
+  {
+    "entry_no": 71,
+    "seed_title": "فتيا وجوابها في ذكر الاعتقاد وذم الخلاف",
+    "seed_author": "أبو العلاء العطار",
+    "seed_death": 569,
+    "status": "needs_check",
+    "note": "العنوان مطابق لكن المؤلف في البيانات أبو العلاء الهمذاني (ت 596) والبطاقة تقول أبو العلاء العطار (ت 569)؛ يلزم تأكيد",
+    "matched_book_ids": [
+      2232
+    ],
+    "matched_titles": [
+      "فتيا وجوابها في ذكر الاعتقاد"
+    ],
+    "matched_authors": [
+      "أبو العلاء الهمذاني"
+    ]
+  },
+  {
+    "entry_no": 72,
+    "seed_title": "الاقتصاد في الاعتقاد",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2690
+    ],
+    "matched_titles": [
+      "الاقتصاد في الاعتقاد للمقدسي"
+    ],
+    "matched_authors": [
+      "عبد الغني المقدسي"
+    ]
+  },
+  {
+    "entry_no": 73,
+    "seed_title": "التوحيد",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      3368
+    ],
+    "matched_titles": [
+      "التوحيد للمقدسي"
+    ],
+    "matched_authors": [
+      "عبد الغني المقدسي"
+    ]
+  },
+  {
+    "entry_no": 74,
+    "seed_title": "عقيدة الحافظ عبد الغني المقدسي",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      4165
+    ],
+    "matched_titles": [
+      "عقيدة الحافظ تقي الدين عبد الغني بن عبد الواحد المقدسي"
+    ],
+    "matched_authors": [
+      "عبد الغني المقدسي"
+    ]
+  },
+  {
+    "entry_no": 75,
+    "seed_title": "محنة الإمام أحمد بن حنبل",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 76,
+    "seed_title": "إثبات صفة العلو",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2555
+    ],
+    "matched_titles": [
+      "إثبات صفة العلو - ابن قدامة"
+    ],
+    "matched_authors": [
+      "ابن قدامة"
+    ]
+  },
+  {
+    "entry_no": 77,
+    "seed_title": "تحريم النظر في كتب أهل الكلام",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2248
+    ],
+    "matched_titles": [
+      "تحريم النظر في كتب الكلام"
+    ],
+    "matched_authors": [
+      "ابن قدامة"
+    ]
+  },
+  {
+    "entry_no": 78,
+    "seed_title": "حكاية المناظرة في القرآن مع بعض أهل البدعة",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "matched_variant",
+    "note": "ابن قدامة: المناظرة في القرآن = حكاية المناظرة",
+    "matched_book_ids": [
+      1888
+    ],
+    "matched_titles": [
+      "المناظرة في القرآن"
+    ],
+    "matched_authors": [
+      "ابن قدامة"
+    ]
+  },
+  {
+    "entry_no": 79,
+    "seed_title": "ذم التأويل",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2231
+    ],
+    "matched_titles": [
+      "ذم التأويل"
+    ],
+    "matched_authors": [
+      "ابن قدامة"
+    ]
+  },
+  {
+    "entry_no": 80,
+    "seed_title": "لمعة الاعتقاد",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      7003
+    ],
+    "matched_titles": [
+      "لمعة الاعتقاد"
+    ],
+    "matched_authors": [
+      "ابن قدامة"
+    ]
+  },
+  {
+    "entry_no": 81,
+    "seed_title": "الصراط المستقيم في إثبات الحرف القديم",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "absent_in_dataset",
+    "note": "غير موجود في بيانات الشاملة (بحسب البحث)",
+    "matched_book_ids": [],
+    "matched_titles": [],
+    "matched_authors": []
+  },
+  {
+    "entry_no": 82,
+    "seed_title": "اختصاص القرآن بعوده إلى الرحمن",
+    "seed_author": "الضياء المقدسي",
+    "seed_death": 643,
+    "status": "matched",
+    "note": "",
+    "matched_book_ids": [
+      2227
+    ],
+    "matched_titles": [
+      "اختصاص القرآن بعوده إلى الرحيم الرحمن"
+    ],
+    "matched_authors": [
+      "ضياء الدين المقدسي"
+    ]
+  },
+  {
+    "entry_no": 83,
+    "seed_title": "الأمر باتباع السنن واجتناب البدع",
+    "seed_author": "الضياء المقدسي",
+    "seed_death": 643,
+    "status": "matched_variant",
+    "note": "عنوان/مؤلف بصيغة مختلفة قليلًا؛ تطابق المؤلف وسنة الوفاة",
+    "matched_book_ids": [
+      169
+    ],
+    "matched_titles": [
+      "اتباع السنن واجتناب البدع"
+    ],
+    "matched_authors": [
+      "ضياء الدين المقدسي"
+    ]
+  },
+  {
+    "entry_no": 84,
+    "seed_title": "النهي عن سب الأصحاب وما فيه من الإثم والعقاب",
+    "seed_author": "الضياء المقدسي",
+    "seed_death": 643,
+    "status": "matched_review_ok",
+    "note": "الضياء المقدسي: النهي عن سب الأصحاب",
+    "matched_book_ids": [
+      4635
+    ],
+    "matched_titles": [
+      "النهي عن سب الأصحاب - الضياء المقدسي"
+    ],
+    "matched_authors": [
+      "ضياء الدين المقدسي"
+    ]
+  }
+]

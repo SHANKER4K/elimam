@@ -28,8 +28,8 @@ from typing import NamedTuple
 
 from .isnad_men import Men
 from .isnad_reader import Reading, fold, links_in, name_key, read, unnamed, written
-from .passage import clean_chunk, is_page_record, match_span
-from .retrieve import hadith_id, retrieval
+from .passage import clean_chunk, match_span
+from .retrieve import retrieval
 
 logger = logging.getLogger(__name__)
 
@@ -96,11 +96,15 @@ def _connect() -> sqlite3.Connection:
     return db
 
 
+def _hadith_id(book: str, number: str) -> str:
+    return f"{book}:{float(number)}"
+
+
 def _load(db: sqlite3.Connection, ids: str) -> Isnads | None:
     """None when the hadith is not linked; no chains when it is but has none."""
     book, _, number = ids.partition(":")
     try:
-        ids = hadith_id(book, number)
+        ids = _hadith_id(book, number)
     except ValueError:
         return None
     link = db.execute("SELECT record FROM links WHERE ids = ?", (ids,)).fetchone()
@@ -285,16 +289,28 @@ def _passage(text: str, words: str) -> str | None:
 
 def _narration(collection: str, payload: dict, words: str = "") -> Narration | None:
     """The one narration of a record. A record that holds many needs `words` of it."""
-    text, many = clean_chunk(payload.get("text") or ""), False
-    if collection in ("tafsir", "books") or is_page_record(collection, payload):
+    text = clean_chunk(payload.get("text") or "")
+    unit_type = payload.get("unit_type") or ""
+    # New fc450 chunks: hadith/athar units are one narration; tafsir, book,
+    # hadith_studies sections may contain several. Legacy sunnah pages had
+    # `athar_number == -1`.
+    many = (
+        collection in ("tafsir", "books", "hadith_studies")
+        or payload.get("athar_number") == -1
+        or (collection in ("sunnah", "athar") and unit_type not in ("", "hadith", "athar"))
+    )
+    if many:
         text = _passage(text, words)
         if text is None:
             return None
-        many = True
     slug = payload.get("book") or payload.get("tafsir_book") or ""
     title = payload.get("book_name") or {**BOOK_TITLES, **TAFSIR_TITLES}.get(slug, slug)
-    author = AUTHORS.get(slug) or AUTHORS.get(payload.get("authors") or "")
-    return Narration(payload.get("ids") or "", text, title, author, many)
+    author = (
+        AUTHORS.get(slug)
+        or AUTHORS.get(payload.get("author") or "")
+        or AUTHORS.get(payload.get("authors") or "")
+    )
+    return Narration(payload.get("ids") or payload.get("chunk_id") or "", text, title, author, many)
 
 
 @lru_cache(None)
@@ -401,11 +417,19 @@ def _ways(db: sqlite3.Connection, asked: Read, others: list[Read]) -> list[Way]:
 def _find(ids: str, words: str, lookup: Lookup) -> Read | None:
     collection = _collection(ids)
     if collection is None:
-        return None
-    payload = lookup(collection, ids)
-    if not isinstance(payload, dict) or not payload or "error" in payload:
-        return None
-    narration = _narration(collection, {**payload, "ids": ids}, words)
+        # New corpus chunk id (`book_id:fc450:index`): the collection is only
+        # known from the SQLite row itself.
+        payload = retrieval.by_any_id(ids)
+        if not isinstance(payload, dict) or not payload or "error" in payload:
+            return None
+        collection = payload.get("collection") or ""
+        if not collection:
+            return None
+    else:
+        payload = lookup(collection, ids)
+        if not isinstance(payload, dict) or not payload or "error" in payload:
+            return None
+    narration = _narration(collection, {**payload, "ids": payload.get("ids") or ids}, words)
     return narration and _read(narration)
 
 

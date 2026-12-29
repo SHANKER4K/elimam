@@ -21,12 +21,7 @@ _PRINT_PAGE_RE = re.compile(r"\s*⦗[^⦘]*⦘\s*")
 
 
 def _normalize(text: str) -> tuple[str, list[int]]:
-    """Preprocessed text plus a map from normalized to original offsets.
-
-    pyarabic deletes characters, so indices are not comparable across the two
-    strings; the map is what lets us slice the original chunk and keep its
-    diacritics.
-    """
+    """Preprocessed text plus a map from normalized to original offsets."""
     chars: list[str] = []
     index: list[int] = []
 
@@ -51,21 +46,8 @@ def clean_chunk(text: str) -> str:
     return re.sub(r"\n\s*\n", "\n", text).strip()
 
 
-def is_page_record(collection: str, payload: dict) -> bool:
-    """A `sunnah` point that holds a whole book page, not one narration.
-
-    Books of عِلَل and the like are seeded page by page, with no athar number
-    (`athar_number == -1`): showing the whole record would show the whole page,
-    once per tag (#85).
-    """
-    return collection == "sunnah" and payload.get("athar_number") == -1
-
-
 def match_span(chunk: str, anchor: str, whole_line: bool = False) -> tuple[str, str]:
-    """Locate `anchor` inside `chunk`; returns (canonical text, match kind).
-
-    `whole_line` widens the span to the lines it touches.
-    """
+    """Locate `anchor` inside `chunk`; returns (canonical text, match kind)."""
     anchor = anchor.strip()
     if not anchor:
         return chunk, "fallback"

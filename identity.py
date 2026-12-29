@@ -51,7 +51,7 @@ PUBLIC_PATHS = frozenset(
         "/chat",
         "/chat/health",
         "/providers",
-        "/isnad",  # published articles and hadith pages are open to signed-out readers
+        "/isnad",  # isnad trees are public source data, like the UI reader
         "/docs",
         "/openapi.json",
         "/redoc",

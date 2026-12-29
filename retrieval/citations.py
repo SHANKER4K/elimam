@@ -1,22 +1,23 @@
-"""Source citation tags: `<quran id="2:255">لا تأخذه سنة</quran>`.
+"""Source citation tags for the curated Shamela4 corpus.
 
-The model marks where a chunk goes and writes the one or two words it wants
-shown. It never transcribes scripture: the inner text is an **anchor**, and this
-module replaces it with the canonical span from the retrieved chunk — matched
-with rapidfuzz, so a partial or diacritic-free anchor still lands on the right
-words, with the source's own diacritics. A hadith or athar card holds the whole
-record, and a tafsir card the whole line (one narration with its chain). An
-athar point that is a whole book page holds only the lines that were cited, and
-a message never shows the same card twice.
+Examples:
+    <quran id="2:255">لا تأخذه سنة</quran>
+    <hadith id="144:fc450:00031">إنما الأعمال بالنيات</hadith>
+    <athar id="...">...</athar>
+    <tafsir id="...">...</tafsir>
+    <book id="...">...</book>
+    <study id="...">...</study>
 
-Resolution only accepts ids that exist in the collection, so a fabricated id
-cannot produce a card; the tag is dropped and the anchor stays as prose.
+Ids are chunk ids as returned by the search tools (for quran: surah:ayah).
+The model writes the anchor words inside the tag; the renderer replaces them
+with the source text so it never has to transcribe Arabic itself. Unknown ids
+are dropped (keeping the anchor as prose), so a fabricated citation cannot
+create a card.
 
 The same pass exists twice on purpose:
-
 - `CitationStream` rewrites text as it streams, holding back a partial tag;
-- `render` rewrites a finished text (used when persisting the message, so
-  citation cards survive a reload without persisting tool results).
+- `render` rewrites a finished text (used when persisting a message, so cards
+  survive a reload without persisting tool results).
 """
 
 from __future__ import annotations
@@ -27,38 +28,44 @@ import re
 from typing import Any, Callable
 
 from . import isnad
-from .passage import clean_chunk, is_page_record, match_span
+from .passage import clean_chunk, match_span
 from .retrieve import retrieval
 
 logger = logging.getLogger(__name__)
 
-# Tag name -> collection. `<book>` and `<athar>` are the human names of the
-# books/sunnah collections; both spellings are accepted.
+# Tag name -> retrieval collection.
 TAG_COLLECTIONS = {
     "quran": "quran",
     "tafsir": "tafsir",
     "hadith": "hadith",
+    "athar": "athar",
+    "sunnah": "athar",
     "book": "books",
     "books": "books",
-    "athar": "sunnah",
-    "sunnah": "sunnah",
+    "study": "hadith_studies",
+    "hadith_studies": "hadith_studies",
     "isnad": "isnad",
 }
+
+# Collections whose whole record is shown as one card rather than only the
+# anchor span. Books keep the cited span (a chunk may be a long section).
+WHOLE_RECORD_COLLECTIONS = {"hadith", "athar", "tafsir", "hadith_studies"}
 
 # Payload fields copied onto the rendered tag so a UI can label the card.
 LABEL_FIELDS = (
     "surah",
     "surah_number",
     "ayah_number",
-    "tafsir_book",
-    "book",
-    "grade",
     "book_name",
+    "author",
     "category_name",
+    "unit_type",
+    "page_start",
+    "page_end",
 )
 
 _TAG_RE = re.compile(
-    r"<(?P<name>quran|tafsir|hadith|book|books|athar|sunnah|isnad)\b"
+    r"<(?P<name>quran|tafsir|hadith|athar|sunnah|book|books|study|hadith_studies|isnad)\b"
     r"(?P<attrs>[^>]*?)(?:/>|>(?P<inner>.*?)</(?P=name)>)",
     re.S,
 )
@@ -77,7 +84,6 @@ class CitationRenderer:
         """Turn one tag into (rendered tag, card); None when the id is unknown."""
         collection = TAG_COLLECTIONS[name]
         ids = attrs.get("id")
-
         if not ids:
             return None
 
@@ -95,14 +101,8 @@ class CitationRenderer:
             return None
 
         chunk = clean_chunk(payload.get("text") or "")
-        page = is_page_record(collection, payload)
-        text, match = match_span(
-            chunk, anchor, whole_line=collection == "tafsir" or page
-        )
-        # One record is one narration: a span drops the chain and most of the
-        # text. A page record holds many, so it keeps the lines that were cited.
-        if collection in ("hadith", "sunnah") and not page:
-            text = chunk
+        span, match = match_span(chunk, html.unescape(anchor or ""))
+        text = chunk if collection in WHOLE_RECORD_COLLECTIONS else span
 
         labels = {k: payload[k] for k in LABEL_FIELDS if payload.get(k) is not None}
         rendered = _render_tag(name, {"id": ids, "match": match, **labels}, text)
@@ -118,8 +118,7 @@ class CitationRenderer:
         return rendered, card
 
     def _isnad_card(self, ids: str, words: str) -> tuple[str, dict] | None:
-        """The drawing of a narration's chains. The model gives the id and, for a
-        record of many narrations, a few words of the one it means."""
+        """The drawing of a narration's chains, resolved by isnad.draw()."""
         try:
             drawing = isnad.draw(ids, words, self.lookup)
         except Exception:
@@ -159,11 +158,7 @@ class CitationRenderer:
 
 
 def _seen_before(card: dict, seen: set[tuple[str, str, str]]) -> bool:
-    """True when this message already shows a card with the same text.
-
-    Several tags on one record that land on the same words would repeat the
-    same card (#85); the first one stays, the rest are dropped.
-    """
+    """True when this message already shows a card with the same text."""
     key = (card["collection"], card["ids"], card["text"])
     if key in seen:
         return True
@@ -194,10 +189,6 @@ def _reference(name: str, attrs: dict[str, str]) -> str:
         return f"{attrs['surah']}: {ayah}".strip(": ")
     if attrs.get("book_name"):
         return f"{attrs['book_name']} ({ids})"
-    if attrs.get("book"):
-        # hadith ids look like "bukhari:1.0"; drop the float noise.
-        number = ids.split(":")[-1].removesuffix(".0")
-        return f"{attrs['book']}: {number}"
     return f"{collection}: {ids}"
 
 
@@ -211,12 +202,7 @@ def plain_text(text: str) -> str:
 
 
 class CitationStream:
-    """Rewrites a text stream tag by tag, holding back a partial tag.
-
-    `feed` returns the text that is safe to send plus any cards resolved since
-    the last call. Text outside tags passes through unchanged; only the tail
-    starting at an unmatched `<` waits for its `>`.
-    """
+    """Rewrites a text stream tag by tag, holding back a partial tag."""
 
     def __init__(self, renderer: CitationRenderer | None = None) -> None:
         self.renderer = renderer or CitationRenderer()
@@ -231,11 +217,7 @@ class CitationStream:
 
         while True:
             match = _TAG_RE.search(self.buffer)
-
             if match is None:
-                # Hold from the earliest `<`: complete tags were already consumed
-                # above, so anything left is an unterminated tag. (`rfind` here
-                # would hold only from `</...`, leaking the opening half.)
                 cut = self.buffer.find("<")
                 if cut == -1:
                     out.append(self.buffer)
@@ -250,9 +232,7 @@ class CitationStream:
             resolved = self.renderer.resolve(
                 match.group("name"), attrs, match.group("inner") or ""
             )
-
             if resolved is None:
-                # Unknown id: keep the words, drop the claim.
                 out.append(match.group("inner") or "")
             else:
                 rendered, card = resolved
@@ -267,7 +247,6 @@ class CitationStream:
         return chunk, cards
 
     def flush(self) -> str:
-        """Emit whatever is left (an unterminated tag is model output, keep it)."""
         chunk, self.buffer = self.buffer, ""
         self.text += chunk
         return chunk

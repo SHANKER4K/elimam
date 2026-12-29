@@ -1,0 +1,2214 @@
+[
+  {
+    "entry_no": 1,
+    "seed_title": "القدر",
+    "seed_author": "عبد الله بن وهب",
+    "seed_death": 197,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 1896,
+        "title": "القدر - ابن وهب - ت العثيم",
+        "author": "ابن وهب",
+        "death": 197,
+        "category": "كتب السنة",
+        "pages": 63,
+        "dir": "06__كتب-السنة/1896__القدر-ابن-وهب-ت-العثيم",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 144,
+        "title": "القدر - ابن وهب - ت الحفيان",
+        "author": "ابن وهب",
+        "death": 197,
+        "category": "كتب السنة",
+        "pages": 74,
+        "dir": "06__كتب-السنة/144__القدر-ابن-وهب-ت-الحفيان",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 2,
+    "seed_title": "السنة",
+    "seed_author": "الحميدي",
+    "seed_death": 219,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 3,
+    "seed_title": "الإيمان",
+    "seed_author": "أبو عبيد القاسم بن سلام",
+    "seed_death": 224,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4197,
+        "title": "الإيمان - أبو عبيد - ط المعارف",
+        "author": "أبو عبيد القاسم بن سلام",
+        "death": 224,
+        "category": "العقيدة",
+        "pages": 101,
+        "dir": "01__العقيدة/4197__الإيمان-أبو-عبيد-ط-المعارف",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 1160,
+        "title": "الإيمان - أبو عبيد - ط مسلم",
+        "author": "أبو عبيد القاسم بن سلام",
+        "death": 224,
+        "category": "العقيدة",
+        "pages": 104,
+        "dir": "01__العقيدة/1160__الإيمان-أبو-عبيد-ط-مسلم",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 1154,
+        "title": "الإيمان - أبو عبيد - ط المكتب الإسلامي",
+        "author": "أبو عبيد القاسم بن سلام",
+        "death": 224,
+        "category": "العقيدة",
+        "pages": 70,
+        "dir": "01__العقيدة/1154__الإيمان-أبو-عبيد-ط-المكتب-الإسلامي",
+        "score": 0.98,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 4,
+    "seed_title": "الإيمان",
+    "seed_author": "ابن أبي شيبة",
+    "seed_death": 235,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2834,
+        "title": "الإيمان - ابن أبي شيبة",
+        "author": "أبو بكر بن أبي شيبة",
+        "death": 235,
+        "category": "العقيدة",
+        "pages": 151,
+        "dir": "01__العقيدة/2834__الإيمان-ابن-أبي-شيبة",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 5,
+    "seed_title": "الحيدة والاعتذار في الرد على من قال بخلق القرآن",
+    "seed_author": "أبو الحسن الكناني",
+    "seed_death": 240,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2740,
+        "title": "الحيدة والاعتذار في الرد على من قال بخلق القرآن",
+        "author": "عبد العزيز الكناني",
+        "death": 240,
+        "category": "العقيدة",
+        "pages": 86,
+        "dir": "01__العقيدة/2740__الحيدة-والاعتذار-في-الرد-على-من-قال-بخلق-القرآن",
+        "score": 1.064,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 6,
+    "seed_title": "الرد على الجهمية والزنادقة",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2750,
+        "title": "الرد على الجهمية والزنادقة للإمام أحمد ت صبري",
+        "author": "أحمد بن حنبل",
+        "death": 241,
+        "category": "العقيدة",
+        "pages": 193,
+        "dir": "01__العقيدة/2750__الرد-على-الجهمية-والزنادقة-للإمام-أحمد-ت-صبري",
+        "score": 1.0,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 2740,
+        "title": "الحيدة والاعتذار في الرد على من قال بخلق القرآن",
+        "author": "عبد العزيز الكناني",
+        "death": 240,
+        "category": "العقيدة",
+        "pages": 86,
+        "dir": "01__العقيدة/2740__الحيدة-والاعتذار-في-الرد-على-من-قال-بخلق-القرآن",
+        "score": 0.429,
+        "title_score": 0.45,
+        "author_score": 0.0,
+        "death_diff": 1
+      },
+      {
+        "book_id": 8406,
+        "title": "الآيات القرآنية الواردة في الرد على البدع المتقابلة دراسة عقدية",
+        "author": "أحمد بن علي الزاملي",
+        "death": 99999,
+        "category": "العقيدة",
+        "pages": 593,
+        "dir": "01__العقيدة/8406__الآيات-القرآنية-الواردة-في-الرد-على-البدع-المتقابلة-دراسة-عقدية",
+        "score": 0.369,
+        "title_score": 0.45,
+        "author_score": 0.5,
+        "death_diff": 999
+      }
+    ]
+  },
+  {
+    "entry_no": 7,
+    "seed_title": "السنة",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2230,
+        "title": "أصول السنة لأحمد بن حنبل",
+        "author": "أحمد بن حنبل",
+        "death": 241,
+        "category": "العقيدة",
+        "pages": 51,
+        "dir": "01__العقيدة/2230__أصول-السنة-لأحمد-بن-حنبل",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 305,
+        "title": "السنة لعبد الله بن أحمد",
+        "author": "عبد الله بن أحمد",
+        "death": 290,
+        "category": "العقيدة",
+        "pages": 1471,
+        "dir": "01__العقيدة/305__السنة-لعبد-الله-بن-أحمد",
+        "score": 0.76,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 49
+      },
+      {
+        "book_id": 6852,
+        "title": "الحافظ العراقي وأثره في السنة",
+        "author": "أحمد بن معبد عبد الكريم",
+        "death": 99999,
+        "category": "علوم الحديث",
+        "pages": 2213,
+        "dir": "10__علوم-الحديث/6852__الحافظ-العراقي-وأثره-في-السنة",
+        "score": 0.747,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 999
+      }
+    ]
+  },
+  {
+    "entry_no": 8,
+    "seed_title": "رسالة إلى مسدد بن مسرهد",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 7339,
+        "title": "رسالة عاجلة إلى الشباب المسلم",
+        "author": "أزهري أحمد محمود",
+        "death": 99999,
+        "category": "كتب عامة",
+        "pages": 20,
+        "dir": "39__كتب-عامة/7339__رسالة-عاجلة-إلى-الشباب-المسلم",
+        "score": 0.313,
+        "title_score": 0.36,
+        "author_score": 0.5,
+        "death_diff": 999
+      },
+      {
+        "book_id": 7338,
+        "title": "رسالة عاجلة إلى الأخت المسلمة",
+        "author": "أزهري أحمد محمود",
+        "death": 99999,
+        "category": "كتب عامة",
+        "pages": 23,
+        "dir": "39__كتب-عامة/7338__رسالة-عاجلة-إلى-الأخت-المسلمة",
+        "score": 0.313,
+        "title_score": 0.36,
+        "author_score": 0.5,
+        "death_diff": 999
+      },
+      {
+        "book_id": 3867,
+        "title": "رسالة إلى المدرسين والمدرسات",
+        "author": "أبو بكر أحمد السيد",
+        "death": 99999,
+        "category": "كتب عامة",
+        "pages": 34,
+        "dir": "39__كتب-عامة/3867__رسالة-إلى-المدرسين-والمدرسات",
+        "score": 0.313,
+        "title_score": 0.36,
+        "author_score": 0.5,
+        "death_diff": 999
+      }
+    ]
+  },
+  {
+    "entry_no": 9,
+    "seed_title": "الإيمان",
+    "seed_author": "أحمد بن حنبل",
+    "seed_death": 241,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 4765,
+        "title": "الإيمان للعدني",
+        "author": "العدني",
+        "death": 243,
+        "category": "كتب السنة",
+        "pages": 134,
+        "dir": "06__كتب-السنة/4765__الإيمان-للعدني",
+        "score": 0.775,
+        "title_score": 1.0,
+        "author_score": 0.0,
+        "death_diff": 2
+      },
+      {
+        "book_id": 2703,
+        "title": "الإيمان بين السلف والمتكلمين",
+        "author": "أحمد بن عطية الغامدي",
+        "death": 1432,
+        "category": "العقيدة",
+        "pages": 205,
+        "dir": "01__العقيدة/2703__الإيمان-بين-السلف-والمتكلمين",
+        "score": 0.747,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 1191
+      }
+    ]
+  },
+  {
+    "entry_no": 10,
+    "seed_title": "الإيمان",
+    "seed_author": "أبو عبد الله العدني",
+    "seed_death": 243,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4765,
+        "title": "الإيمان للعدني",
+        "author": "العدني",
+        "death": 243,
+        "category": "كتب السنة",
+        "pages": 134,
+        "dir": "06__كتب-السنة/4765__الإيمان-للعدني",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 11,
+    "seed_title": "خلق أفعال العباد",
+    "seed_author": "البخاري",
+    "seed_death": 256,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 3483,
+        "title": "خلق أفعال العباد للبخاري",
+        "author": "البخاري",
+        "death": 256,
+        "category": "كتب السنة",
+        "pages": 295,
+        "dir": "06__كتب-السنة/3483__خلق-أفعال-العباد-للبخاري",
+        "score": 1.062,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 12,
+    "seed_title": "شرح السنة",
+    "seed_author": "المزني",
+    "seed_death": 264,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2255,
+        "title": "شرح السنة للمزني",
+        "author": "المزني",
+        "death": 264,
+        "category": "العقيدة",
+        "pages": 22,
+        "dir": "01__العقيدة/2255__شرح-السنة-للمزني",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 13,
+    "seed_title": "الرد على أهل الأهواء",
+    "seed_author": "أبو زرعة الرازي",
+    "seed_death": 264,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 14,
+    "seed_title": "الفتن",
+    "seed_author": "حنبل بن إسحاق",
+    "seed_death": 273,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4802,
+        "title": "الفتن لحنبل بن إسحاق",
+        "author": "حنبل بن إسحاق",
+        "death": 273,
+        "category": "كتب السنة",
+        "pages": 50,
+        "dir": "06__كتب-السنة/4802__الفتن-لحنبل-بن-إسحاق",
+        "score": 1.0,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 15,
+    "seed_title": "الاختلاف في اللفظ والرد على الجهمية والمشبهة",
+    "seed_author": "ابن قتيبة الدينوري",
+    "seed_death": 276,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 6284,
+        "title": "الاختلاف في اللفظ والرد على الجهمية لابن قتيبة",
+        "author": "ابن قتيبة",
+        "death": 276,
+        "category": "كتب السنة",
+        "pages": 53,
+        "dir": "06__كتب-السنة/6284__الاختلاف-في-اللفظ-والرد-على-الجهمية-لابن-قتيبة",
+        "score": 0.822,
+        "title_score": 0.8,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 16,
+    "seed_title": "إجماع السلف في الاعتقاد كما حكاه",
+    "seed_author": "حرب الكرماني",
+    "seed_death": 280,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 115,
+        "title": "إجماع السلف في الاعتقاد كما حكاه حرب الكرماني",
+        "author": "حرب الكرماني",
+        "death": 280,
+        "category": "العقيدة",
+        "pages": 107,
+        "dir": "01__العقيدة/115__إجماع-السلف-في-الاعتقاد-كما-حكاه-حرب-الكرماني",
+        "score": 1.057,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 17,
+    "seed_title": "النقض على بشر المريسي الجهمي",
+    "seed_author": "عثمان بن سعيد الدارمي",
+    "seed_death": 280,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 5478,
+        "title": "نقض الدارمي على المريسي - ت الشوامي",
+        "author": "عثمان بن سعيد الدارمي",
+        "death": 280,
+        "category": "العقيدة",
+        "pages": 354,
+        "dir": "01__العقيدة/5478__نقض-الدارمي-على-المريسي-ت-الشوامي",
+        "score": 0.708,
+        "title_score": 0.54,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 3129,
+        "title": "نقض الدارمي على المريسي - ت الألمعي",
+        "author": "عثمان بن سعيد الدارمي",
+        "death": 280,
+        "category": "العقيدة",
+        "pages": 984,
+        "dir": "01__العقيدة/3129__نقض-الدارمي-على-المريسي-ت-الألمعي",
+        "score": 0.708,
+        "title_score": 0.54,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 18,
+    "seed_title": "الرد على الجهمية",
+    "seed_author": "عثمان الدارمي",
+    "seed_death": 280,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 5477,
+        "title": "الرد على الجهمية للدارمي - ت الشوامي",
+        "author": "عثمان بن سعيد الدارمي",
+        "death": 280,
+        "category": "العقيدة",
+        "pages": 191,
+        "dir": "01__العقيدة/5477__الرد-على-الجهمية-للدارمي-ت-الشوامي",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 4780,
+        "title": "الرد على الجهمية للدارمي - ت البدر",
+        "author": "عثمان بن سعيد الدارمي",
+        "death": 280,
+        "category": "العقيدة",
+        "pages": 219,
+        "dir": "01__العقيدة/4780__الرد-على-الجهمية-للدارمي-ت-البدر",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 19,
+    "seed_title": "البدع والنهي عنها",
+    "seed_author": "ابن وضاح القرطبي",
+    "seed_death": 286,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2894,
+        "title": "البدع والنهي عنها",
+        "author": "محمد بن وضاح القرطبي",
+        "death": 286,
+        "category": "كتب السنة",
+        "pages": 304,
+        "dir": "06__كتب-السنة/2894__البدع-والنهي-عنها",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 20,
+    "seed_title": "السنة",
+    "seed_author": "ابن أبي عاصم",
+    "seed_death": 287,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2028,
+        "title": "السنة لابن أبي عاصم",
+        "author": "ابن أبي عاصم",
+        "death": 287,
+        "category": "كتب السنة",
+        "pages": 1576,
+        "dir": "06__كتب-السنة/2028__السنة-لابن-أبي-عاصم",
+        "score": 1.0,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 4452,
+        "title": "السنة لابن أبي عاصم ومعها ظلال الجنة للألباني",
+        "author": "ابن أبي عاصم",
+        "death": 287,
+        "category": "كتب السنة",
+        "pages": 817,
+        "dir": "06__كتب-السنة/4452__السنة-لابن-أبي-عاصم-ومعها-ظلال-الجنة-للألباني",
+        "score": 0.971,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 21,
+    "seed_title": "المذكر والتذكير والذكر",
+    "seed_author": "ابن أبي عاصم",
+    "seed_death": 287,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 4814,
+        "title": "المذكر والتذكير لابن أبي عاصم",
+        "author": "ابن أبي عاصم",
+        "death": 287,
+        "category": "كتب السنة",
+        "pages": 24,
+        "dir": "06__كتب-السنة/4814__المذكر-والتذكير-لابن-أبي-عاصم",
+        "score": 0.803,
+        "title_score": 0.67,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 22,
+    "seed_title": "السنة",
+    "seed_author": "عبد الله بن أحمد بن حنبل",
+    "seed_death": 290,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 305,
+        "title": "السنة لعبد الله بن أحمد",
+        "author": "عبد الله بن أحمد",
+        "death": 290,
+        "category": "العقيدة",
+        "pages": 1471,
+        "dir": "01__العقيدة/305__السنة-لعبد-الله-بن-أحمد",
+        "score": 0.91,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      },
+      {
+        "book_id": 2230,
+        "title": "أصول السنة لأحمد بن حنبل",
+        "author": "أحمد بن حنبل",
+        "death": 241,
+        "category": "العقيدة",
+        "pages": 51,
+        "dir": "01__العقيدة/2230__أصول-السنة-لأحمد-بن-حنبل",
+        "score": 0.837,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 49
+      },
+      {
+        "book_id": 6852,
+        "title": "الحافظ العراقي وأثره في السنة",
+        "author": "أحمد بن معبد عبد الكريم",
+        "death": 99999,
+        "category": "علوم الحديث",
+        "pages": 2213,
+        "dir": "10__علوم-الحديث/6852__الحافظ-العراقي-وأثره-في-السنة",
+        "score": 0.747,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 999
+      }
+    ]
+  },
+  {
+    "entry_no": 23,
+    "seed_title": "السنة",
+    "seed_author": "محمد بن نصر المروزي",
+    "seed_death": 294,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4788,
+        "title": "السنة للمروزي",
+        "author": "محمد بن نصر المروزي",
+        "death": 294,
+        "category": "كتب السنة",
+        "pages": 349,
+        "dir": "06__كتب-السنة/4788__السنة-للمروزي",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 24,
+    "seed_title": "العرش",
+    "seed_author": "محمد بن عثمان بن أبي شيبة",
+    "seed_death": 297,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4589,
+        "title": "العرش وما روي فيه",
+        "author": "محمد بن عثمان بن أبي شيبة",
+        "death": 297,
+        "category": "كتب السنة",
+        "pages": 430,
+        "dir": "06__كتب-السنة/4589__العرش-وما-روي-فيه",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 25,
+    "seed_title": "القدر",
+    "seed_author": "الفريابي",
+    "seed_death": 301,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4211,
+        "title": "القدر للفريابي",
+        "author": "الفريابي",
+        "death": 301,
+        "category": "العقيدة",
+        "pages": 239,
+        "dir": "01__العقيدة/4211__القدر-للفريابي",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 26,
+    "seed_title": "دلائل النبوة",
+    "seed_author": "الفريابي",
+    "seed_death": 301,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4862,
+        "title": "دلائل النبوة - الفريابي",
+        "author": "الفريابي",
+        "death": 301,
+        "category": "السيرة النبوية",
+        "pages": 50,
+        "dir": "24__السيرة-النبوية/4862__دلائل-النبوة-الفريابي",
+        "score": 1.05,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 3469,
+        "title": "الدلائل في غريب الحديث",
+        "author": "قاسم السرقسطي",
+        "death": 302,
+        "category": "الغريب والمعاجم",
+        "pages": 1122,
+        "dir": "30__الغريب-والمعاجم/3469__الدلائل-في-غريب-الحديث",
+        "score": 0.51,
+        "title_score": 0.5,
+        "author_score": 0.0,
+        "death_diff": 1
+      }
+    ]
+  },
+  {
+    "entry_no": 27,
+    "seed_title": "صفة المنافق",
+    "seed_author": "الفريابي",
+    "seed_death": 301,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2918,
+        "title": "صفة النفاق وذم المنافقين للفريابي",
+        "author": "الفريابي",
+        "death": 301,
+        "category": "كتب السنة",
+        "pages": 113,
+        "dir": "06__كتب-السنة/2918__صفة-النفاق-وذم-المنافقين-للفريابي",
+        "score": 0.919,
+        "title_score": 0.95,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 28,
+    "seed_title": "خصائص أمير المؤمنين علي بن أبي طالب",
+    "seed_author": "النسائي",
+    "seed_death": 303,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 29,
+    "seed_title": "صريح السنة",
+    "seed_author": "ابن جرير الطبري",
+    "seed_death": 310,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4869,
+        "title": "صريح السنة للطبري",
+        "author": "ابن جرير الطبري",
+        "death": 310,
+        "category": "كتب السنة",
+        "pages": 21,
+        "dir": "06__كتب-السنة/4869__صريح-السنة-للطبري",
+        "score": 1.05,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 995,
+        "title": "السنة لأبي بكر بن الخلال",
+        "author": "أبو بكر الخلال",
+        "death": 311,
+        "category": "كتب السنة",
+        "pages": 1919,
+        "dir": "06__كتب-السنة/995__السنة-لأبي-بكر-بن-الخلال",
+        "score": 0.49,
+        "title_score": 0.5,
+        "author_score": 0.0,
+        "death_diff": 1
+      }
+    ]
+  },
+  {
+    "entry_no": 30,
+    "seed_title": "التبصير في معالم الدين",
+    "seed_author": "ابن جرير الطبري",
+    "seed_death": 310,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 6288,
+        "title": "التبصير في معالم الدين للطبري",
+        "author": "ابن جرير الطبري",
+        "death": 310,
+        "category": "كتب السنة",
+        "pages": 118,
+        "dir": "06__كتب-السنة/6288__التبصير-في-معالم-الدين-للطبري",
+        "score": 1.062,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 31,
+    "seed_title": "التوحيد وإثبات صفات الرب عزوجل",
+    "seed_author": "ابن خزيمة",
+    "seed_death": 311,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 32,
+    "seed_title": "السنة",
+    "seed_author": "أبو بكر الخلال",
+    "seed_death": 311,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 995,
+        "title": "السنة لأبي بكر بن الخلال",
+        "author": "أبو بكر الخلال",
+        "death": 311,
+        "category": "كتب السنة",
+        "pages": 1919,
+        "dir": "06__كتب-السنة/995__السنة-لأبي-بكر-بن-الخلال",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 4869,
+        "title": "صريح السنة للطبري",
+        "author": "ابن جرير الطبري",
+        "death": 310,
+        "category": "كتب السنة",
+        "pages": 21,
+        "dir": "06__كتب-السنة/4869__صريح-السنة-للطبري",
+        "score": 0.82,
+        "title_score": 1.0,
+        "author_score": 0.0,
+        "death_diff": 1
+      }
+    ]
+  },
+  {
+    "entry_no": 33,
+    "seed_title": "قصيدة في السنة",
+    "seed_author": "ابن أبي داود",
+    "seed_death": 316,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 34,
+    "seed_title": "البعث",
+    "seed_author": "ابن أبي داود",
+    "seed_death": 316,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2933,
+        "title": "البعث لابن أبي داود",
+        "author": "ابن أبي داود",
+        "death": 316,
+        "category": "كتب السنة",
+        "pages": 81,
+        "dir": "06__كتب-السنة/2933__البعث-لابن-أبي-داود",
+        "score": 1.0,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 35,
+    "seed_title": "شرح السنة",
+    "seed_author": "البربهاري",
+    "seed_death": 329,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 3072,
+        "title": "شرح السنة للبربهاري",
+        "author": "أبو محمد البربهاري",
+        "death": 329,
+        "category": "العقيدة",
+        "pages": 105,
+        "dir": "01__العقيدة/3072__شرح-السنة-للبربهاري",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 8219,
+        "title": "شرح القصائد السبع الطوال الجاهليات",
+        "author": "ابن الأنباري",
+        "death": 328,
+        "category": "الأدب",
+        "pages": 588,
+        "dir": "32__الأدب/8219__شرح-القصائد-السبع-الطوال-الجاهليات",
+        "score": 0.429,
+        "title_score": 0.45,
+        "author_score": 0.0,
+        "death_diff": 1
+      }
+    ]
+  },
+  {
+    "entry_no": 36,
+    "seed_title": "الرد على من يقول القرآن مخلوق",
+    "seed_author": "أبو بكر النجاد",
+    "seed_death": 348,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2229,
+        "title": "الرد على من يقول القرآن مخلوق",
+        "author": "أبو بكر النجاد",
+        "death": 348,
+        "category": "كتب السنة",
+        "pages": 42,
+        "dir": "06__كتب-السنة/2229__الرد-على-من-يقول-القرآن-مخلوق",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 37,
+    "seed_title": "الشريعة",
+    "seed_author": "محمد بن الحسين الآجري",
+    "seed_death": 360,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4791,
+        "title": "الشريعة للآجري",
+        "author": "الآجري",
+        "death": 360,
+        "category": "كتب السنة",
+        "pages": 2385,
+        "dir": "06__كتب-السنة/4791__الشريعة-للآجري",
+        "score": 0.989,
+        "title_score": 1.0,
+        "author_score": 0.33,
+        "death_diff": 0
+      },
+      {
+        "book_id": 6232,
+        "title": "الشورى في الشريعة الإسلامية",
+        "author": "حسين بن محمد المهدي",
+        "death": 99999,
+        "category": "السياسة الشرعية والقضاء",
+        "pages": 244,
+        "dir": "20__السياسة-الشرعية-والقضاء/6232__الشورى-في-الشريعة-الإسلامية",
+        "score": 0.79,
+        "title_score": 1.0,
+        "author_score": 0.67,
+        "death_diff": 999
+      }
+    ]
+  },
+  {
+    "entry_no": 38,
+    "seed_title": "التصديق بالنظر إلى الله تعالى في الآخرة",
+    "seed_author": "الآجري",
+    "seed_death": 360,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 39,
+    "seed_title": "العظمة",
+    "seed_author": "أبو الشيخ الأصبهاني",
+    "seed_death": 369,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4799,
+        "title": "العظمة لأبي الشيخ الأصبهاني",
+        "author": "أبو الشيخ الأصبهاني",
+        "death": 369,
+        "category": "كتب السنة",
+        "pages": 1461,
+        "dir": "06__كتب-السنة/4799__العظمة-لأبي-الشيخ-الأصبهاني",
+        "score": 1.0,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 40,
+    "seed_title": "اعتقاد أهل السنة",
+    "seed_author": "أبو بكر الإسماعيلي",
+    "seed_death": 371,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 3815,
+        "title": "اعتقاد أئمة الحديث",
+        "author": "أبو بكر الإسماعيلي",
+        "death": 371,
+        "category": "العقيدة",
+        "pages": 31,
+        "dir": "01__العقيدة/3815__اعتقاد-أئمة-الحديث",
+        "score": 0.69,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 4756,
+        "title": "الاعتقاد للبيهقي",
+        "author": "أبو بكر البيهقي",
+        "death": 458,
+        "category": "كتب السنة",
+        "pages": 435,
+        "dir": "06__كتب-السنة/4756__الاعتقاد-للبيهقي",
+        "score": 0.45,
+        "title_score": 0.5,
+        "author_score": 0.5,
+        "death_diff": 87
+      },
+      {
+        "book_id": 995,
+        "title": "السنة لأبي بكر بن الخلال",
+        "author": "أبو بكر الخلال",
+        "death": 311,
+        "category": "كتب السنة",
+        "pages": 1919,
+        "dir": "06__كتب-السنة/995__السنة-لأبي-بكر-بن-الخلال",
+        "score": 0.43,
+        "title_score": 0.5,
+        "author_score": 0.5,
+        "death_diff": 60
+      }
+    ]
+  },
+  {
+    "entry_no": 41,
+    "seed_title": "شعار أهل الحديث",
+    "seed_author": "أبو أحمد الحاكم",
+    "seed_death": 378,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4868,
+        "title": "شعار أصحاب الحديث لأبي أحمد الحاكم",
+        "author": "أبو أحمد الحاكم",
+        "death": 378,
+        "category": "كتب السنة",
+        "pages": 109,
+        "dir": "06__كتب-السنة/4868__شعار-أصحاب-الحديث-لأبي-أحمد-الحاكم",
+        "score": 0.98,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 577,
+        "title": "الأنوار ومحاسن الأشعار",
+        "author": "الشمشاطي",
+        "death": 377,
+        "category": "الأدب",
+        "pages": 124,
+        "dir": "32__الأدب/577__الأنوار-ومحاسن-الأشعار",
+        "score": 0.739,
+        "title_score": 0.95,
+        "author_score": 0.0,
+        "death_diff": 1
+      }
+    ]
+  },
+  {
+    "entry_no": 42,
+    "seed_title": "القصيدة النونية",
+    "seed_author": "القحطاني",
+    "seed_death": 378,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 2680,
+        "title": "نونية القحطاني",
+        "author": "أبو عبد الله القحطاني",
+        "death": 378,
+        "category": "العقيدة",
+        "pages": 44,
+        "dir": "01__العقيدة/2680__نونية-القحطاني",
+        "score": 0.69,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 43,
+    "seed_title": "الرؤية",
+    "seed_author": "الدارقطني",
+    "seed_death": 385,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 5868,
+        "title": "رؤية الله للدارقطني",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "كتب السنة",
+        "pages": 345,
+        "dir": "06__كتب-السنة/5868__رؤية-الله-للدارقطني",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 44,
+    "seed_title": "أحاديث الصفات",
+    "seed_author": "الدارقطني",
+    "seed_death": 385,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4794,
+        "title": "الصفات للدارقطني ت الغنيمان",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "كتب السنة",
+        "pages": 61,
+        "dir": "06__كتب-السنة/4794__الصفات-للدارقطني-ت-الغنيمان",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 4209,
+        "title": "الصفات للدارقطني ت الفقيهي",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "كتب السنة",
+        "pages": 81,
+        "dir": "06__كتب-السنة/4209__الصفات-للدارقطني-ت-الفقيهي",
+        "score": 0.987,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 3241,
+        "title": "علل الدارقطني = العلل الواردة في الأحاديث النبوية",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "العلل والسؤلات الحديثية",
+        "pages": 6688,
+        "dir": "09__العلل-والسؤلات-الحديثية/3241__علل-الدارقطني-العلل-الواردة-في-الأحاديث-النبوية",
+        "score": 0.609,
+        "title_score": 0.45,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 45,
+    "seed_title": "أحاديث النزول",
+    "seed_author": "الدارقطني",
+    "seed_death": 385,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4825,
+        "title": "النزول للدارقطني",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "كتب السنة",
+        "pages": 98,
+        "dir": "06__كتب-السنة/4825__النزول-للدارقطني",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 3241,
+        "title": "علل الدارقطني = العلل الواردة في الأحاديث النبوية",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "العلل والسؤلات الحديثية",
+        "pages": 6688,
+        "dir": "09__العلل-والسؤلات-الحديثية/3241__علل-الدارقطني-العلل-الواردة-في-الأحاديث-النبوية",
+        "score": 0.609,
+        "title_score": 0.45,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 1351,
+        "title": "أحاديث الموطأ وذكر اتفاق الرواة عن مالك واختلافهم",
+        "author": "الدارقطني",
+        "death": 385,
+        "category": "التخريج والأطراف",
+        "pages": 205,
+        "dir": "08__التخريج-والأطراف/1351__أحاديث-الموطأ-وذكر-اتفاق-الرواة-عن-مالك-واختلافهم",
+        "score": 0.609,
+        "title_score": 0.45,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 46,
+    "seed_title": "الكتاب اللطيف لشرح مذاهب أهل السنة",
+    "seed_author": "ابن شاهين",
+    "seed_death": 385,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 4866,
+        "title": "شرح مذاهب أهل السنة لابن شاهين",
+        "author": "ابن شاهين",
+        "death": 385,
+        "category": "كتب السنة",
+        "pages": 325,
+        "dir": "06__كتب-السنة/4866__شرح-مذاهب-أهل-السنة-لابن-شاهين",
+        "score": 0.69,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 47,
+    "seed_title": "مقدمة كتاب الرسالة",
+    "seed_author": "ابن أبي زيد القيرواني",
+    "seed_death": 386,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 8103,
+        "title": "عقيدة السلف - مقدمة أبي زيد القيرواني لكتابه الرسالة",
+        "author": "ابن أبي زيد القيرواني",
+        "death": 386,
+        "category": "العقيدة",
+        "pages": 66,
+        "dir": "01__العقيدة/8103__عقيدة-السلف-مقدمة-أبي-زيد-القيرواني-لكتابه-الرسالة",
+        "score": 0.975,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 48,
+    "seed_title": "الإبانة عن شريعة الفرقة الناجية",
+    "seed_author": "ابن بطة العكبري",
+    "seed_death": 387,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 49,
+    "seed_title": "الإيمان",
+    "seed_author": "أبو عبد الله بن منده",
+    "seed_death": 395,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4764,
+        "title": "الإيمان - ابن منده",
+        "author": "ابن منده محمد بن إسحاق",
+        "death": 395,
+        "category": "كتب السنة",
+        "pages": 1230,
+        "dir": "06__كتب-السنة/4764__الإيمان-ابن-منده",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 50,
+    "seed_title": "التوحيد ومعرفة أسماء الله وصفاته",
+    "seed_author": "أبو عبد الله بن منده",
+    "seed_death": 395,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 2896,
+        "title": "التوحيد لابن منده - ت الفقيهي",
+        "author": "ابن منده محمد بن إسحاق",
+        "death": 395,
+        "category": "كتب السنة",
+        "pages": 974,
+        "dir": "06__كتب-السنة/2896__التوحيد-لابن-منده-ت-الفقيهي",
+        "score": 0.665,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 589,
+        "title": "التوحيد لابن منده - ت الوهيبي والغصن",
+        "author": "ابن منده محمد بن إسحاق",
+        "death": 395,
+        "category": "كتب السنة",
+        "pages": 831,
+        "dir": "06__كتب-السنة/589__التوحيد-لابن-منده-ت-الوهيبي-والغصن",
+        "score": 0.661,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 51,
+    "seed_title": "الرد على الجهمية",
+    "seed_author": "أبو عبد الله بن منده",
+    "seed_death": 395,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4779,
+        "title": "الرد على الجهمية لابن منده - ط المكتبة الأثرية",
+        "author": "ابن منده محمد بن إسحاق",
+        "death": 395,
+        "category": "العقيدة",
+        "pages": 133,
+        "dir": "01__العقيدة/4779__الرد-على-الجهمية-لابن-منده-ط-المكتبة-الأثرية",
+        "score": 0.975,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 1736,
+        "title": "الرد على الجهمية لابن منده - مجلة الجامعة الإسلامية",
+        "author": "ابن منده محمد بن إسحاق",
+        "death": 395,
+        "category": "العقيدة",
+        "pages": 34,
+        "dir": "01__العقيدة/1736__الرد-على-الجهمية-لابن-منده-مجلة-الجامعة-الإسلامية",
+        "score": 0.975,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 6281,
+        "title": "الرد على من يقول الم حرف لابن منده",
+        "author": "ابن منده عبد الرحمن بن محمد",
+        "death": 470,
+        "category": "كتب السنة",
+        "pages": 51,
+        "dir": "06__كتب-السنة/6281__الرد-على-من-يقول-الم-حرف-لابن-منده",
+        "score": 0.552,
+        "title_score": 0.6,
+        "author_score": 1.0,
+        "death_diff": 75
+      }
+    ]
+  },
+  {
+    "entry_no": 52,
+    "seed_title": "رؤية الله تبارك وتعالى",
+    "seed_author": "ابن النحاس",
+    "seed_death": 416,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 2915,
+        "title": "رؤية الله لابن النحاس",
+        "author": "ابن النحاس، عبد الرحمن بن عمر",
+        "death": 416,
+        "category": "كتب السنة",
+        "pages": 14,
+        "dir": "06__كتب-السنة/2915__رؤية-الله-لابن-النحاس",
+        "score": 0.677,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 53,
+    "seed_title": "شرح أصول اعتقاد أهل السنة والجماعة",
+    "seed_author": "اللالكائي",
+    "seed_death": 418,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 3276,
+        "title": "شرح أصول اعتقاد أهل السنة والجماعة",
+        "author": "اللالكائي",
+        "death": 418,
+        "category": "كتب السنة",
+        "pages": 2958,
+        "dir": "06__كتب-السنة/3276__شرح-أصول-اعتقاد-أهل-السنة-والجماعة",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 4890,
+        "title": "كرامات الأولياء للالكائي - من شرح أصول اعتقاد أهل السنة والجماعة للالكائي",
+        "author": "اللالكائي",
+        "death": 418,
+        "category": "كتب السنة",
+        "pages": 319,
+        "dir": "06__كتب-السنة/4890__كرامات-الأولياء-للالكائي-من-شرح-أصول-اعتقاد-أهل-السنة-والجماعة-للالكائي",
+        "score": 1.036,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 54,
+    "seed_title": "الإمامة والرد على الرافضة",
+    "seed_author": "أبو نعيم الأصبهاني",
+    "seed_death": 430,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2236,
+        "title": "الإمامة والرد على الرافضة",
+        "author": "أبو نعيم الأصبهاني",
+        "death": 430,
+        "category": "العقيدة",
+        "pages": 178,
+        "dir": "01__العقيدة/2236__الإمامة-والرد-على-الرافضة",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 55,
+    "seed_title": "فضائل الخلفاء الأربعة وغيرهم",
+    "seed_author": "أبو نعيم الأصبهاني",
+    "seed_death": 430,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 2920,
+        "title": "فضائل الخلفاء الراشدين لأبي نعيم الأصبهاني",
+        "author": "أبو نعيم الأصبهاني",
+        "death": 430,
+        "category": "كتب السنة",
+        "pages": 366,
+        "dir": "06__كتب-السنة/2920__فضائل-الخلفاء-الراشدين-لأبي-نعيم-الأصبهاني",
+        "score": 0.677,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 56,
+    "seed_title": "دلائل النبوة",
+    "seed_author": "أبو نعيم الأصبهاني",
+    "seed_death": 430,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 3877,
+        "title": "دلائل النبوة - أبو نعيم الأصبهاني",
+        "author": "أبو نعيم الأصبهاني",
+        "death": 430,
+        "category": "السيرة النبوية",
+        "pages": 721,
+        "dir": "24__السيرة-النبوية/3877__دلائل-النبوة-أبو-نعيم-الأصبهاني",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 2292,
+        "title": "دلائل النبوة - إسماعيل الأصبهاني",
+        "author": "إسماعيل التيمي الأصبهاني",
+        "death": 535,
+        "category": "السيرة النبوية",
+        "pages": 207,
+        "dir": "24__السيرة-النبوية/2292__دلائل-النبوة-إسماعيل-الأصبهاني",
+        "score": 0.839,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 105
+      }
+    ]
+  },
+  {
+    "entry_no": 57,
+    "seed_title": "رسالة في إثبات الاستواء والفوقية ومسألة الحرف والصوت",
+    "seed_author": "أبو محمد الجويني",
+    "seed_death": 438,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2253,
+        "title": "رسالة في إثبات الاستواء والفوقية ومسألة الحرف والصوت في القرآن المجيد",
+        "author": "والد إمام الحرمين الجويني",
+        "death": 438,
+        "category": "العقيدة",
+        "pages": 53,
+        "dir": "01__العقيدة/2253__رسالة-في-إثبات-الاستواء-والفوقية-ومسألة-الحرف-والصوت-في-القرآن-المجيد",
+        "score": 1.021,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 58,
+    "seed_title": "رسالة السجزي إلى أهل زبيد في الرد على من أنكر الحرف والصوت",
+    "seed_author": "أبو نصر السجزي",
+    "seed_death": 444,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4109,
+        "title": "رسالة السجزي إلى أهل زبيد في الرد على من أنكر الحرف والصوت",
+        "author": "عبيد الله السجزي",
+        "death": 444,
+        "category": "العقيدة",
+        "pages": 322,
+        "dir": "01__العقيدة/4109__رسالة-السجزي-إلى-أهل-زبيد-في-الرد-على-من-أنكر-الحرف-والصوت",
+        "score": 1.064,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 59,
+    "seed_title": "عقيدة السلف وأصحاب الحديث",
+    "seed_author": "شيخ الإسلام الصابوني",
+    "seed_death": 449,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 60,
+    "seed_title": "اعتقاد الإمام الشافعي",
+    "seed_author": "أبو طالب العشاري",
+    "seed_death": 451,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 61,
+    "seed_title": "جواب الخطيب البغدادي عن سؤال أهل دمشق في الصفات",
+    "seed_author": "الخطيب البغدادي",
+    "seed_death": 463,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 4804,
+        "title": "الفقيه والمتفقه - الخطيب البغدادي",
+        "author": "الخطيب البغدادي",
+        "death": 463,
+        "category": "أصول الفقه",
+        "pages": 1462,
+        "dir": "11__أصول-الفقه/4804__الفقيه-والمتفقه-الخطيب-البغدادي",
+        "score": 0.621,
+        "title_score": 0.4,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 6884,
+        "title": "تسمية ما ورد به الخطيب دمشق من الكتب - ومصنفاته",
+        "author": "محمد بن أحمد المالكي",
+        "death": 465,
+        "category": "فهارس الكتب والأدلة",
+        "pages": 40,
+        "dir": "37__فهارس-الكتب-والأدلة/6884__تسمية-ما-ورد-به-الخطيب-دمشق-من-الكتب-ومصنفاته",
+        "score": 0.358,
+        "title_score": 0.4,
+        "author_score": 0.0,
+        "death_diff": 2
+      }
+    ]
+  },
+  {
+    "entry_no": 62,
+    "seed_title": "الرد على من يقول ألم حرف",
+    "seed_author": "أبو القاسم بن منده",
+    "seed_death": 470,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 6281,
+        "title": "الرد على من يقول الم حرف لابن منده",
+        "author": "ابن منده عبد الرحمن بن محمد",
+        "death": 470,
+        "category": "كتب السنة",
+        "pages": 51,
+        "dir": "06__كتب-السنة/6281__الرد-على-من-يقول-الم-حرف-لابن-منده",
+        "score": 1.004,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 63,
+    "seed_title": "المختار في أصول السنة",
+    "seed_author": "ابن البنا",
+    "seed_death": 471,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 64,
+    "seed_title": "ذم الكلام وأهله",
+    "seed_author": "أبو إسماعيل الهروي",
+    "seed_death": 481,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 1271,
+        "title": "ذم الكلام وأهله",
+        "author": "أبو إسماعيل الهروي",
+        "death": 481,
+        "category": "العقيدة",
+        "pages": 1181,
+        "dir": "01__العقيدة/1271__ذم-الكلام-وأهله",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 65,
+    "seed_title": "الأربعين في دلائل التوحيد",
+    "seed_author": "أبو إسماعيل الهروي",
+    "seed_death": 481,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 2228,
+        "title": "الأربعون في دلائل التوحيد",
+        "author": "أبو إسماعيل الهروي",
+        "death": 481,
+        "category": "كتب السنة",
+        "pages": 54,
+        "dir": "06__كتب-السنة/2228__الأربعون-في-دلائل-التوحيد",
+        "score": 0.824,
+        "title_score": 0.68,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 1787,
+        "title": "التحفة الربانية في شرح الأربعين حديثا النووية",
+        "author": "إسماعيل الأنصاري",
+        "death": 1417,
+        "category": "شروح الحديث",
+        "pages": 102,
+        "dir": "07__شروح-الحديث/1787__التحفة-الربانية-في-شرح-الأربعين-حديثا-النووية",
+        "score": 0.39,
+        "title_score": 0.45,
+        "author_score": 0.5,
+        "death_diff": 936
+      }
+    ]
+  },
+  {
+    "entry_no": 66,
+    "seed_title": "الانتصار لأصحاب الحديث",
+    "seed_author": "أبو المظفر السمعاني",
+    "seed_death": 489,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 1934,
+        "title": "الانتصار لأصحاب الحديث",
+        "author": "أبو المظفر السمعاني",
+        "death": 489,
+        "category": "كتب السنة",
+        "pages": 83,
+        "dir": "06__كتب-السنة/1934__الانتصار-لأصحاب-الحديث",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 67,
+    "seed_title": "الحجة في بيان المحجة وشرح عقيدة أهل السنة",
+    "seed_author": "أبو القاسم الأصبهاني",
+    "seed_death": 535,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 2235,
+        "title": "الحجة في بيان المحجة",
+        "author": "إسماعيل التيمي الأصبهاني",
+        "death": 535,
+        "category": "كتب السنة",
+        "pages": 1030,
+        "dir": "06__كتب-السنة/2235__الحجة-في-بيان-المحجة",
+        "score": 0.633,
+        "title_score": 0.45,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 68,
+    "seed_title": "دلائل النبوة",
+    "seed_author": "أبو القاسم الأصبهاني",
+    "seed_death": 535,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2292,
+        "title": "دلائل النبوة - إسماعيل الأصبهاني",
+        "author": "إسماعيل التيمي الأصبهاني",
+        "death": 535,
+        "category": "السيرة النبوية",
+        "pages": 207,
+        "dir": "24__السيرة-النبوية/2292__دلائل-النبوة-إسماعيل-الأصبهاني",
+        "score": 0.989,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      },
+      {
+        "book_id": 3877,
+        "title": "دلائل النبوة - أبو نعيم الأصبهاني",
+        "author": "أبو نعيم الأصبهاني",
+        "death": 430,
+        "category": "السيرة النبوية",
+        "pages": 721,
+        "dir": "24__السيرة-النبوية/3877__دلائل-النبوة-أبو-نعيم-الأصبهاني",
+        "score": 0.839,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 105
+      },
+      {
+        "book_id": 3469,
+        "title": "الدلائل في غريب الحديث",
+        "author": "قاسم السرقسطي",
+        "death": 302,
+        "category": "الغريب والمعاجم",
+        "pages": 1122,
+        "dir": "30__الغريب-والمعاجم/3469__الدلائل-في-غريب-الحديث",
+        "score": 0.45,
+        "title_score": 0.5,
+        "author_score": 0.5,
+        "death_diff": 233
+      }
+    ]
+  },
+  {
+    "entry_no": 69,
+    "seed_title": "الرسالة الواضحة في الرد على الأشاعرة",
+    "seed_author": "ابن الحنبلي",
+    "seed_death": 536,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 70,
+    "seed_title": "الانتصار في الرد على المعتزلة القدرية الأشرار",
+    "seed_author": "العمراني",
+    "seed_death": 558,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2596,
+        "title": "الانتصار في الرد على المعتزلة القدرية الأشرار",
+        "author": "العمراني",
+        "death": 558,
+        "category": "الفرق والردود",
+        "pages": 912,
+        "dir": "02__الفرق-والردود/2596__الانتصار-في-الرد-على-المعتزلة-القدرية-الأشرار",
+        "score": 1.1,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 71,
+    "seed_title": "فتيا وجوابها في ذكر الاعتقاد وذم الخلاف",
+    "seed_author": "أبو العلاء العطار",
+    "seed_death": 569,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 2232,
+        "title": "فتيا وجوابها في ذكر الاعتقاد",
+        "author": "أبو العلاء الهمذاني",
+        "death": 596,
+        "category": "العقيدة",
+        "pages": 41,
+        "dir": "01__العقيدة/2232__فتيا-وجوابها-في-ذكر-الاعتقاد",
+        "score": 0.564,
+        "title_score": 0.64,
+        "author_score": 0.5,
+        "death_diff": 27
+      }
+    ]
+  },
+  {
+    "entry_no": 72,
+    "seed_title": "الاقتصاد في الاعتقاد",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2690,
+        "title": "الاقتصاد في الاعتقاد للمقدسي",
+        "author": "عبد الغني المقدسي",
+        "death": 600,
+        "category": "العقيدة",
+        "pages": 236,
+        "dir": "01__العقيدة/2690__الاقتصاد-في-الاعتقاد-للمقدسي",
+        "score": 1.05,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 73,
+    "seed_title": "التوحيد",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 3368,
+        "title": "التوحيد للمقدسي",
+        "author": "عبد الغني المقدسي",
+        "death": 600,
+        "category": "كتب السنة",
+        "pages": 82,
+        "dir": "06__كتب-السنة/3368__التوحيد-للمقدسي",
+        "score": 1.025,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 1034,
+        "title": "رسالة التوحيد المسمى بـ تقوية الإيمان",
+        "author": "إسماعيل بن عبد الغني الدهلوي",
+        "death": 1246,
+        "category": "العقيدة",
+        "pages": 102,
+        "dir": "01__العقيدة/1034__رسالة-التوحيد-المسمى-بـ-تقوية-الإيمان",
+        "score": 0.74,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 646
+      }
+    ]
+  },
+  {
+    "entry_no": 74,
+    "seed_title": "عقيدة الحافظ عبد الغني المقدسي",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 4165,
+        "title": "عقيدة الحافظ تقي الدين عبد الغني بن عبد الواحد المقدسي",
+        "author": "عبد الغني المقدسي",
+        "death": 600,
+        "category": "العقيدة",
+        "pages": 127,
+        "dir": "01__العقيدة/4165__عقيدة-الحافظ-تقي-الدين-عبد-الغني-بن-عبد-الواحد-المقدسي",
+        "score": 1.036,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 3234,
+        "title": "الأمر بالمعروف والنهي عن المنكر - عبد الغني المقدسي",
+        "author": "عبد الغني المقدسي",
+        "death": 600,
+        "category": "كتب السنة",
+        "pages": 97,
+        "dir": "06__كتب-السنة/3234__الأمر-بالمعروف-والنهي-عن-المنكر-عبد-الغني-المقدسي",
+        "score": 0.702,
+        "title_score": 0.54,
+        "author_score": 1.0,
+        "death_diff": 0
+      },
+      {
+        "book_id": 6405,
+        "title": "حديث الإفك لعبد الغني المقدسي",
+        "author": "عبد الغني المقدسي",
+        "death": 600,
+        "category": "كتب السنة",
+        "pages": 12,
+        "dir": "06__كتب-السنة/6405__حديث-الإفك-لعبد-الغني-المقدسي",
+        "score": 0.69,
+        "title_score": 0.5,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 75,
+    "seed_title": "محنة الإمام أحمد بن حنبل",
+    "seed_author": "عبد الغني المقدسي",
+    "seed_death": 600,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 6741,
+        "title": "جزء من تخريج أحمد بن عبد الواحد البخاري",
+        "author": "المقدسي، أحمد بن عبد الواحد",
+        "death": 623,
+        "category": "كتب السنة",
+        "pages": 21,
+        "dir": "06__كتب-السنة/6741__جزء-من-تخريج-أحمد-بن-عبد-الواحد-البخاري",
+        "score": 0.389,
+        "title_score": 0.36,
+        "author_score": 0.5,
+        "death_diff": 23
+      }
+    ]
+  },
+  {
+    "entry_no": 76,
+    "seed_title": "إثبات صفة العلو",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2555,
+        "title": "إثبات صفة العلو - ابن قدامة",
+        "author": "ابن قدامة",
+        "death": 620,
+        "category": "كتب السنة",
+        "pages": 142,
+        "dir": "06__كتب-السنة/2555__إثبات-صفة-العلو-ابن-قدامة",
+        "score": 0.935,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      },
+      {
+        "book_id": 2060,
+        "title": "مسألة العلو والنزول في الحديث",
+        "author": "ابن القيسراني محمد بن طاهر المقدسي",
+        "death": 507,
+        "category": "علوم الحديث",
+        "pages": 54,
+        "dir": "10__علوم-الحديث/2060__مسألة-العلو-والنزول-في-الحديث",
+        "score": 0.814,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 113
+      },
+      {
+        "book_id": 5951,
+        "title": "المرشد الوجيز إلى علوم تتعلق بالكتاب العزيز",
+        "author": "أبو شامة المقدسي",
+        "death": 665,
+        "category": "علوم القرآن وأصول التفسير",
+        "pages": 288,
+        "dir": "04__علوم-القرآن-وأصول-التفسير/5951__المرشد-الوجيز-إلى-علوم-تتعلق-بالكتاب-العزيز",
+        "score": 0.733,
+        "title_score": 0.95,
+        "author_score": 0.5,
+        "death_diff": 45
+      }
+    ]
+  },
+  {
+    "entry_no": 77,
+    "seed_title": "تحريم النظر في كتب أهل الكلام",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2248,
+        "title": "تحريم النظر في كتب الكلام",
+        "author": "ابن قدامة",
+        "death": 620,
+        "category": "العقيدة",
+        "pages": 43,
+        "dir": "01__العقيدة/2248__تحريم-النظر-في-كتب-الكلام",
+        "score": 1.01,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 78,
+    "seed_title": "حكاية المناظرة في القرآن مع بعض أهل البدعة",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 79,
+    "seed_title": "ذم التأويل",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2231,
+        "title": "ذم التأويل",
+        "author": "ابن قدامة",
+        "death": 620,
+        "category": "كتب السنة",
+        "pages": 41,
+        "dir": "06__كتب-السنة/2231__ذم-التأويل",
+        "score": 1.01,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 80,
+    "seed_title": "لمعة الاعتقاد",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 7003,
+        "title": "لمعة الاعتقاد",
+        "author": "ابن قدامة",
+        "death": 620,
+        "category": "العقيدة",
+        "pages": 39,
+        "dir": "01__العقيدة/7003__لمعة-الاعتقاد",
+        "score": 1.01,
+        "title_score": 1.0,
+        "author_score": 0.5,
+        "death_diff": 0
+      },
+      {
+        "book_id": 2690,
+        "title": "الاقتصاد في الاعتقاد للمقدسي",
+        "author": "عبد الغني المقدسي",
+        "death": 600,
+        "category": "العقيدة",
+        "pages": 236,
+        "dir": "01__العقيدة/2690__الاقتصاد-في-الاعتقاد-للمقدسي",
+        "score": 0.491,
+        "title_score": 0.5,
+        "author_score": 0.5,
+        "death_diff": 20
+      }
+    ]
+  },
+  {
+    "entry_no": 81,
+    "seed_title": "الصراط المستقيم في إثبات الحرف القديم",
+    "seed_author": "ابن قدامة المقدسي",
+    "seed_death": 620,
+    "status": "missing",
+    "matches": []
+  },
+  {
+    "entry_no": 82,
+    "seed_title": "اختصاص القرآن بعوده إلى الرحمن",
+    "seed_author": "الضياء المقدسي",
+    "seed_death": 643,
+    "status": "auto_strong",
+    "matches": [
+      {
+        "book_id": 2227,
+        "title": "اختصاص القرآن بعوده إلى الرحيم الرحمن",
+        "author": "ضياء الدين المقدسي",
+        "death": 643,
+        "category": "العقيدة",
+        "pages": 20,
+        "dir": "01__العقيدة/2227__اختصاص-القرآن-بعوده-إلى-الرحيم-الرحمن",
+        "score": 1.07,
+        "title_score": 1.0,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 83,
+    "seed_title": "الأمر باتباع السنن واجتناب البدع",
+    "seed_author": "الضياء المقدسي",
+    "seed_death": 643,
+    "status": "auto_medium",
+    "matches": [
+      {
+        "book_id": 169,
+        "title": "اتباع السنن واجتناب البدع",
+        "author": "ضياء الدين المقدسي",
+        "death": 643,
+        "category": "العقيدة",
+        "pages": 58,
+        "dir": "01__العقيدة/169__اتباع-السنن-واجتناب-البدع",
+        "score": 0.777,
+        "title_score": 0.6,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  },
+  {
+    "entry_no": 84,
+    "seed_title": "النهي عن سب الأصحاب وما فيه من الإثم والعقاب",
+    "seed_author": "الضياء المقدسي",
+    "seed_death": 643,
+    "status": "review",
+    "matches": [
+      {
+        "book_id": 4635,
+        "title": "النهي عن سب الأصحاب - الضياء المقدسي",
+        "author": "ضياء الدين المقدسي",
+        "death": 643,
+        "category": "كتب السنة",
+        "pages": 65,
+        "dir": "06__كتب-السنة/4635__النهي-عن-سب-الأصحاب-الضياء-المقدسي",
+        "score": 0.646,
+        "title_score": 0.43,
+        "author_score": 1.0,
+        "death_diff": 0
+      }
+    ]
+  }
+]

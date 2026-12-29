@@ -22,3 +22,9 @@ tafsir_data/
 qdrant_storage/
 .worktrees/
 omniroute
+
+# Shamela4 research: generated data, embeddings, and local Qdrant storage are not committed
+research/shamela4/shamela_rag/artifacts/embeddings/
+research/shamela4/shamela_rag/artifacts/embeddings_fc450/
+research/shamela4/shamela_rag/artifacts/approved_embed_inputs/
+research/shamela4/shamela_rag/artifacts/embed_inputs/

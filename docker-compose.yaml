@@ -1,4 +1,3 @@
-
 services:
   backend:
     expose:
@@ -10,21 +9,17 @@ services:
     container_name: backend
     restart: unless-stopped
     depends_on:
+      - qdrant
       - embedding
-      - reranker
     # ponytail: no published port - the Next.js proxy is the only entry point.
     # Reachable on the compose network as http://backend:8000 (nginx/bot).
 
     environment:
-      # Vector search
-      - QDRANT_URL=${QDRANT_URL}
-      - QDRANT_API_KEY=${QDRANT_API_KEY}
-      # Jev reranker. /app/.env is mounted too, but every secret is listed here.
-      - JEV_API_URL=${JEV_API_URL:-https://opencode.ai/inference/systemone/v1/systemone}
-      - JEV_API_KEY=${JEV_API_KEY:-}
-      - JEV_MODEL=${JEV_MODEL:-jev-1.13-free}
-      - JEV_POOL=${JEV_POOL:-24}
-      - JEV_RERANK=${JEV_RERANK:-on}
+      # Curated Shamela4 retrieval: local Qdrant + local Mizan embeddings.
+      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_API_KEY=
+      - EMBEDDING_URL=http://embedding:80
+      - SHAMELA_DATA_DIR=/data/shamela
       - ENCRYPTION_MASTER_KEY=${ENCRYPTION_MASTER_KEY}
 
       # Database
@@ -45,15 +40,13 @@ services:
 
       # Security - shared secret must match the telegram service below.
       - BOT_SHARED_SECRET=${BOT_SHARED_SECRET}
-      # Persist model caches across restarts: HF hub cache (GATE-AraBert-v1
-      # original) bind-mounted from host, fastembed BM25 in the named volume.
-      - HF_HOME=/models/hf
+      # FastEmbed BM25 model cache; persisted in the named volume.
       - XDG_CACHE_HOME=/models/cache
 
     volumes:
-      - ./skills/turath-index-skill.md:/app/skills/turath-index-skill
+      - ./skills/turath-index-skill.md:/app/skills/turath-index-skill.md:ro
       - ./.env:/app/.env:ro
-      - /home/ismail/.cache/huggingface:/models/hf
+      - ./research/shamela4/shamela_rag/data:/data/shamela:ro
       - model_cache:/models
 
     healthcheck:
@@ -63,36 +56,40 @@ services:
       retries: 5
       start_period: 120s
 
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: shamela_qdrant
+    restart: unless-stopped
+    mem_limit: 3g
+    cpus: 2
+    environment:
+      - QDRANT__TELEMETRY_DISABLED=true
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - ./research/shamela4/shamela_rag/data/qdrant_storage:/qdrant/storage
+
   embedding:
-    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
-    container_name: elimam_embedding
+    build:
+      context: ./services/mizan
+    image: elimam-mizan:latest
+    container_name: elimam_embedding_mizan
     restart: unless-stopped
-
-    command:
-      - --model-id
-      - Omartificial-Intelligence-Space/GATE-AraBert-v1
-
+    mem_limit: 3g
+    environment:
+      - MODEL_ID=ALJIACHI/Mizan-Embeddings-0.1B
+      - MAX_SEQ_LENGTH=512
+      - TORCH_NUM_THREADS=4
+      - EMBED_BATCH_SIZE=32
+      - HF_HOME=/data
+      - HF_HUB_CACHE=/data
+      - HUGGINGFACE_HUB_CACHE=/data
+      - HF_HUB_OFFLINE=1
     volumes:
-      - ./models/gate-arabert:/data
-
+      - ./models/mizan:/data:ro
     ports:
-      - "8080:80"
-
-  reranker:
-    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
-    container_name: elimam_reranker
-    restart: unless-stopped
-
-    command:
-      - --model-id
-      - cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
-
-    volumes:
-      - ./models/reranker:/data
-
-    ports:
-      - "8081:80"
-
+      - "127.0.0.1:8082:80"
 
   telegram:
     build:

@@ -1,0 +1,34 @@
+scoring 120 candidate pairs (variant=c450, mode=hybrid, top=10)
+  20/120 scored (2.0s)
+  40/120 scored (4.0s)
+  60/120 scored (5.9s)
+  80/120 scored (7.7s)
+  100/120 scored (9.6s)
+  120/120 scored (11.6s)
+{
+  "dense_base": {
+    "hit@1": 0.25,
+    "hit@5": 0.9167,
+    "hit@10": 0.9167,
+    "mrr": 0.4917
+  },
+  "jev_score": {
+    "hit@1": 0.5833,
+    "hit@5": 0.9167,
+    "hit@10": 0.9167,
+    "mrr": 0.7083
+  },
+  "jev_score_plus_noul": {
+    "hit@1": 0.5833,
+    "hit@5": 0.9167,
+    "hit@10": 0.9167,
+    "mrr": 0.7083
+  },
+  "jev_noul": {
+    "hit@1": 0.4167,
+    "hit@5": 0.9167,
+    "hit@10": 0.9167,
+    "mrr": 0.6111
+  }
+}
+saved /home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/artifacts/eval/rerank_jev_c450_hybrid.json

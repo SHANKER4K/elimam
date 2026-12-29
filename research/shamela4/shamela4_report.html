@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shamela4_Full_DB — Dataset Report</title>
+<style>
+:root { --font-ar: "Noto Naskh Arabic", "Amiri", "Segoe UI", Tahoma, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); color: var(--foreground, #1f2937); line-height: 1.45; }
+.report { display: flex; flex-direction: column; gap: 13px; }
+.kicker { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground, #6b7280); font-weight: 600; }
+h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.08; margin: 3px 0 5px; letter-spacing: -0.02em; }
+.lede { margin: 0; color: var(--muted-foreground, #6b7280); font-size: 12.5px; max-width: 75ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.chip { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border, #e5e7eb); color: var(--muted-foreground, #6b7280); background: var(--secondary, #f3f4f6); }
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.kpi { background: var(--card, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius, 10px); padding: 9px 10px; }
+.kpi .val { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.kpi .lbl { font-size: 10.5px; color: var(--muted-foreground, #6b7280); margin-top: 2px; }
+.kpi .sub { font-size: 9.5px; color: var(--muted-foreground, #6b7280); margin-top: 3px; line-height: 1.3; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 11px; align-items: start; }
+.panel { background: var(--card, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius, 12px); padding: 12px 13px; }
+.panel h2 { font-size: 13.5px; margin: 0 0 1px; letter-spacing: -0.01em; }
+.panel .desc { font-size: 11px; color: var(--muted-foreground, #6b7280); margin: 0 0 8px; }
+.sec-title { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground, #6b7280); font-weight: 700; margin: 3px 0 -5px; }
+.muted { color: var(--muted-foreground, #6b7280); }
+.ar { font-family: var(--font-ar); font-size: 12.5px; direction: rtl; unicode-bidi: isolate; }
+.mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 10.8px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 1.1fr) 1.5fr minmax(96px, auto); gap: 7px; align-items: center; padding: 3px 0; border-bottom: 1px dashed var(--border, #e5e7eb); }
+.bar-row:last-child { border-bottom: 0; }
+.bar-label { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.bar-label .muted { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { height: 8px; background: var(--secondary, #f3f4f6); border-radius: 999px; overflow: hidden; }
+.bar-track.soft { height: 6px; }
+.bar-fill { height: 100%; background: var(--chart-1, #3b6fd4); border-radius: 999px; }
+.bar-val { font-size: 10.5px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.bar-val span { color: var(--muted-foreground, #6b7280); }
+.fmt-row { display: grid; grid-template-columns: minmax(140px, 1.15fr) 1fr minmax(66px, auto); gap: 7px; align-items: center; padding: 2.5px 0; }
+.fmt-name { font-size: 11px; }
+.fmt-name .muted { font-size: 9.5px; }
+.stack { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 5px 0 7px; background: var(--secondary, #f3f4f6); }
+.stack-seg { height: 100%; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.legend-item { display: grid; grid-template-columns: 8px 1fr auto; gap: 5px; align-items: center; font-size: 10.2px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.callout { font-size: 10.5px; line-height: 1.4; border-left: 3px solid var(--warning, #b45309); background: color-mix(in srgb, var(--warning, #b45309) 8%, transparent); padding: 6px 8px; border-radius: 0 7px 7px 0; margin-top: 7px; }
+.trap { background: var(--card, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius, 10px); padding: 9px 11px; }
+.trap .num { font-size: 9.5px; font-weight: 700; color: var(--destructive, #b91c1c); letter-spacing: .06em; }
+.trap h3 { font-size: 12.5px; margin: 1px 0 3px; }
+.trap p { font-size: 10.8px; color: var(--muted-foreground, #6b7280); margin: 0; line-height: 1.42; }
+.qcard { background: var(--card, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius, 10px); padding: 10px 12px; }
+.qcard h3 { font-size: 12px; margin: 0 0 3px; }
+.qcard p { font-size: 11px; color: var(--muted-foreground, #6b7280); margin: 0; line-height: 1.45; }
+.qcard strong { color: var(--foreground, #1f2937); }
+.qcard code { font-family: var(--font-mono, monospace); font-size: 10px; background: var(--code-background, #f3f4f6); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 10.8px; }
+th { text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground, #6b7280); padding: 4px 6px; border-bottom: 1px solid var(--border, #e5e7eb); white-space: nowrap; }
+td { padding: 4px 6px; border-bottom: 1px solid var(--border, #e5e7eb); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.table-wrap { overflow-x: auto; }
+ol.defaults { margin: 0; padding-left: 18px; font-size: 11.2px; line-height: 1.48; }
+ol.defaults li { margin-bottom: 2px; }
+ol.defaults strong { color: var(--foreground, #1f2937); }
+.files { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.file { font-family: var(--font-mono, monospace); font-size: 10px; background: var(--code-background, #f3f4f6); border: 1px solid var(--border, #e5e7eb); padding: 2px 6px; border-radius: 5px; }
+.foot { font-size: 10px; color: var(--muted-foreground, #6b7280); margin: 0; line-height: 1.4; }
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .legend { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr 1.1fr; }
+  .bar-val { grid-column: 1 / -1; text-align: left; margin-top: -3px; }
+}
+</style>
+</head>
+<body>
+<div class="report">
+
+  <header>
+    <div class="kicker">Dataset investigation · 27 Dec 2026</div>
+    <h1>Shamela4_Full_DB</h1>
+    <p class="lede">Complete Arabic dump of al-Maktaba al-Shamela v4 — 8,589 books, 7.6M pages, 40 categories. What is inside, the traps that change ingestion, and the Qdrant shape for a curated corpus.</p>
+    <div class="chips">
+      <span class="chip">Snapshot 2026-04-26</span>
+      <span class="chip">Arabic</span>
+      <span class="chip">pages.jsonl 18.96 GB</span>
+      <span class="chip">toc.jsonl 0.67 GB</span>
+      <span class="chip">MIT tag / research-use card</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="val">8,589</div><div class="lbl">books</div><div class="sub">40 categories · 3,187 authors</div></div>
+    <div class="kpi"><div class="val">7.61M</div><div class="lbl">pages</div><div class="sub">4.06M TOC entries</div></div>
+    <div class="kpi"><div class="val">18.96 GB</div><div class="lbl">pages.jsonl</div><div class="sub">~19–20 GB total</div></div>
+    <div class="kpi"><div class="val">2,033</div><div class="lbl">hadith-ecosystem</div><div class="sub">29.3% pages · 4.65 GB</div></div>
+    <div class="kpi"><div class="val">14.3%</div><div class="lbl">of text is footnotes</div><div class="sub">up to 76% in one book</div></div>
+    <div class="kpi"><div class="val">~6–8M</div><div class="lbl">est. chunks, full</div><div class="sub">curated: ~1.5–5M</div></div>
+  </div>
+
+  <div class="sec-title">What is inside</div>
+  <div class="grid2">
+    <section class="panel">
+      <h2>Top 8 categories by pages</h2>
+      <p class="desc">Hadith collections, biographies, tafsir and hadith commentaries dominate.</p>
+      <div class="bar-row"><div class="bar-label"><span class="ar">كتب السنة</span><span class="muted">Hadith Collections (Kutub al-Sunnah)</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">1,196,946<span> p · 2.00 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">التراجم والطبقات</span><span class="muted">Biographies &amp; Tabaqat</span></div><div class="bar-track"><div class="bar-fill" style="width:56.8%"></div></div><div class="bar-val">680,421<span> p · 1.58 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">التفسير</span><span class="muted">Tafsir / Quran Exegesis</span></div><div class="bar-track"><div class="bar-fill" style="width:56.1%"></div></div><div class="bar-val">671,070<span> p · 1.92 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">شروح الحديث</span><span class="muted">Hadith Commentaries</span></div><div class="bar-track"><div class="bar-fill" style="width:52.4%"></div></div><div class="bar-val">626,990<span> p · 1.85 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">التاريخ</span><span class="muted">History</span></div><div class="bar-track"><div class="bar-fill" style="width:25.1%"></div></div><div class="bar-val">299,976<span> p · 0.84 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">الجوامع</span><span class="muted">Compilations / Jawami&#x27;</span></div><div class="bar-track"><div class="bar-fill" style="width:24.6%"></div></div><div class="bar-val">294,179<span> p · 0.89 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">الأدب</span><span class="muted">Literature / Adab</span></div><div class="bar-track"><div class="bar-fill" style="width:23.7%"></div></div><div class="bar-val">283,831<span> p · 0.69 GB</span></div></div><div class="bar-row"><div class="bar-label"><span class="ar">العقيدة</span><span class="muted">Aqeedah / Creed</span></div><div class="bar-track"><div class="bar-fill" style="width:22.4%"></div></div><div class="bar-val">267,610<span> p · 0.67 GB</span></div></div>
+      <div class="callout">Category 6 = 1,241 books / 1.20M pages. Category 37 hides a 124,569-page manuscript catalogue; the biggest journals are Majallat al-Risala (65,431 p) and Majallat al-Buhuth (48,258 p).</div>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:11px;">
+      <section class="panel">
+        <h2>Content families by bytes</h2>
+        <p class="desc">18.95 GB of page text, grouped.</p>
+        <div class="stack"><div class="stack-seg" style="width:24.5%;background:var(--chart-1)" title="Hadith collections &amp; sciences: 4.65 GB · 24.5%"></div><div class="stack-seg" style="width:24.0%;background:var(--chart-2)" title="Fiqh, usul &amp; fatwa: 4.55 GB · 24.0%"></div><div class="stack-seg" style="width:17.2%;background:var(--chart-3)" title="Aqeedah &amp; Quran: 3.26 GB · 17.2%"></div><div class="stack-seg" style="width:18.8%;background:var(--chart-4)" title="Spirituality, history, biography: 3.57 GB · 18.8%"></div><div class="stack-seg" style="width:8.7%;background:var(--chart-5)" title="Language, logic, literature &amp; other: 1.65 GB · 8.7%"></div><div class="stack-seg" style="width:6.7%;background:var(--chart-6)" title="Compilations, indexes &amp; general: 1.28 GB · 6.7%"></div></div>
+        <div class="legend"><div class="legend-item"><span class="dot" style="background:var(--chart-1)"></span><span>Hadith collections &amp; sciences</span><span class="muted">4.65 GB · 24.5%</span></div><div class="legend-item"><span class="dot" style="background:var(--chart-2)"></span><span>Fiqh, usul &amp; fatwa</span><span class="muted">4.55 GB · 24.0%</span></div><div class="legend-item"><span class="dot" style="background:var(--chart-3)"></span><span>Aqeedah &amp; Quran</span><span class="muted">3.26 GB · 17.2%</span></div><div class="legend-item"><span class="dot" style="background:var(--chart-4)"></span><span>Spirituality, history, biography</span><span class="muted">3.57 GB · 18.8%</span></div><div class="legend-item"><span class="dot" style="background:var(--chart-5)"></span><span>Language, logic, literature &amp; other</span><span class="muted">1.65 GB · 8.7%</span></div><div class="legend-item"><span class="dot" style="background:var(--chart-6)"></span><span>Compilations, indexes &amp; general</span><span class="muted">1.28 GB · 6.7%</span></div></div>
+      </section>
+      <section class="panel">
+        <h2>Format, not genre</h2>
+        <p class="desc"><code>book_type</code> is publication format. There is no Salafi/orthodoxy flag and no hadith/athar/textbook label.</p>
+        <div class="fmt-row"><div class="fmt-name"><span class="ar">كتاب</span> <span class="muted">Book</span></div><div class="bar-track soft"><div class="bar-fill" style="width:85.3%"></div></div><div class="bar-val">7,329<span> · 85.3%</span></div></div><div class="fmt-row"><div class="fmt-name"><span class="ar">رسالة</span> <span class="muted">Treatise</span></div><div class="bar-track soft"><div class="bar-fill" style="width:6.3%"></div></div><div class="bar-val">537<span> · 6.3%</span></div></div><div class="fmt-row"><div class="fmt-name"><span class="ar">مجلة</span> <span class="muted">Journal</span></div><div class="bar-track soft"><div class="bar-fill" style="width:3.7%"></div></div><div class="bar-val">321<span> · 3.7%</span></div></div><div class="fmt-row"><div class="fmt-name"><span class="ar">دروس مفرغة</span> <span class="muted">Lessons</span></div><div class="bar-track soft"><div class="bar-fill" style="width:3.5%"></div></div><div class="bar-val">297<span> · 3.5%</span></div></div><div class="fmt-row"><div class="fmt-name"><span class="ar">رسالة جامعية</span> <span class="muted">Thesis</span></div><div class="bar-track soft"><div class="bar-fill" style="width:2.0%"></div></div><div class="bar-val">98<span> · 1.1%</span></div></div><div class="fmt-row"><div class="fmt-name"><span class="ar">مخطوطة</span> <span class="muted">Manuscript</span></div><div class="bar-track soft"><div class="bar-fill" style="width:2.0%"></div></div><div class="bar-val">7<span> · 0.1%</span></div></div>
+        <div class="callout">Add reviewed fields: <span class="mono">content_class</span> and <span class="mono">form</span>. Curation to Ahl al-Sunnah / Salaf needs a human-reviewed author/work allowlist — not category or author-death guesses.</div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sec-title">Qdrant blueprint</div>
+  <div class="grid2">
+    <article class="qcard"><h3>Collections</h3><p><strong>One curated main collection</strong> <code>islamic_library_v1</code> (alias <code>islamic_library_current</code>) with payload filters; optional <code>islamic_reference_v1</code> for dictionaries, indexes, periodicals. Keep hadith inside main unless you need a dedicated hadith product. Never 40 category collections.</p></article><article class="qcard"><h3>Chunking</h3><p><strong>Structure-aware recursive chunking</strong>: hadith units (isnad + matn together) and TOC sections, split long sections at paragraphs, merge short ones. Target <strong>350–500 normalized tokens</strong>, max 512, 10–15% overlap. Parent-child retrieval; never separate matn from commentary.</p></article><article class="qcard"><h3>Search</h3><p>Dense <code>BAAI/bge-m3</code> (1024-d) or <code>Qwen3-Embedding-0.6B</code> + lexical (bge-m3 sparse or Qdrant BM25) → <strong>RRF fusion</strong> → rerank top 30–50. Filter by category, content_class, author, book_id, work_id, unit_type.</p></article><article class="qcard"><h3>Quantization</h3><p>Low-RAM default: <strong>binary 1-bit + rescore</strong> (oversampling 2–3×). Quality-first: <strong>int8</strong> (4×) or <strong>4-bit TurboQuant</strong> (8×, Qdrant ≥1.18). Store originals as float16 on disk; benchmark Arabic recall before committing.</p></article>
+  </div>
+
+  <section class="panel">
+    <h2>Vector storage per 1M chunks (1024-d)</h2>
+    <p class="desc">RAM is the quantized vector tier; add ~20–50% for HNSW, payload indexes and sparse vectors. Originals stay on disk for rescoring (~2.05 GB/1M at float16, 4.10 GB at float32).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Encoding</th><th>Bytes / vector</th><th>Per 1M</th><th>Compression</th><th>Note</th></tr></thead>
+      <tbody><tr><td>float32</td><td class="mono">4,096 B</td><td class="mono">4.10 GB</td><td class="mono">1×</td><td>Reference; avoid RAM at scale</td></tr><tr><td>float16</td><td class="mono">2,048 B</td><td class="mono">2.05 GB</td><td class="mono">2×</td><td>Good disk default (datatype: float16)</td></tr><tr><td>int8 scalar</td><td class="mono">1,024 B</td><td class="mono">1.02 GB</td><td class="mono">4×</td><td>Safe; minimal recall loss</td></tr><tr><td>4-bit TurboQuant</td><td class="mono">512 B</td><td class="mono">0.51 GB</td><td class="mono">8×</td><td>Qdrant ≥1.18; often near int8</td></tr><tr><td>2-bit TurboQuant / binary</td><td class="mono">256 B</td><td class="mono">0.26 GB</td><td class="mono">16×</td><td>Rescore recommended</td></tr><tr><td>1-bit binary</td><td class="mono">128 B</td><td class="mono">0.13 GB</td><td class="mono">32×</td><td>Lowest RAM; always rescore</td></tr></tbody>
+    </table></div>
+    <div class="callout">Full corpus 6–8M chunks → RAM ~0.8–1.0 GB (1-bit), ~3.1–4.1 GB (4-bit), ~6.1–8.2 GB (int8); fp16 originals ~12.3–16.4 GB disk. TOC-aware chunk simulation: 2,907 chunks per 1M normalized tokens (29,962 chunks from 10.3M tokens on 29 books).</div>
+  </section>
+
+  <div class="sec-title">Data traps that change the pipeline</div>
+  <div class="grid2">
+    <article class="trap"><div class="num">TRAP 01</div><h3>Footnotes are not optional</h3><p>Footnotes are 14.3% of sampled text. In the Aqeedah lessons book (1009), body is only the matn (0.71M chars); footnotes hold the commentary (0.32M chars). Merge body + footnotes for embedding.</p></article><article class="trap"><div class="num">TRAP 02</div><h3>Volumes are interleaved</h3><p>pages.jsonl alternates volumes and sequence_num overlaps. Sort by shamela_page_id (contiguous 1..N in all 29 sampled books) to recover reading order.</p></article><article class="trap"><div class="num">TRAP 03</div><h3>Custom markup + sentinel dates</h3><p>&lt;hadeeth-N&gt;…&lt;hadeeth&gt;, &lt;s1&gt;/&lt;s2&gt;/&lt;s3&gt;/&lt;s0&gt; and inr://man-N links are not standard HTML. Death year 99999 means unknown (28.2% of books); negative values are pre-Hijri.</p></article><article class="trap"><div class="num">TRAP 04</div><h3>Diacritics and duplicates inflate cost</h3><p>Vocalized texts tokenize at ~1.27 chars/token vs 2.3–3.1 unvocalized; removing tashkeel cut tokens ~36% overall (up to ~75%). 219 edition groups = 486 books, 2.67 GB; keep one edition per work.</p></article>
+  </div>
+
+  <section class="panel">
+    <h2>Recommended defaults</h2>
+    <ol class="defaults">
+      <li><strong>Curate first:</strong> reviewed author/work allowlist; unreviewed excluded by default; exclude indexes/catalogues and most periodicals; separate reference collection if needed.</li>
+      <li><strong>Chunk by structure:</strong> hadith units + TOC sections; 350–500 normalized tokens, max 512, 10–15% sentence overlap; parent-child retrieval; never split isnad from matn or matn from commentary.</li>
+      <li><strong>Clean &amp; order:</strong> merge footnotes with body for embedding; sort by <span class="mono">shamela_page_id</span>; strip custom tags and base64 images; keep original text separately.</li>
+      <li><strong>Normalize Arabic for embedding</strong> (no tashkeel/tatweel, unify alef/ya); keep the vocalized original for display. Token savings: ~36% overall, up to ~75% on fully vocalized books.</li>
+      <li><strong>Embed &amp; search:</strong> <span class="mono">BAAI/bge-m3</span> dense + sparse/BM25, RRF, rerank top 30–50; evaluate on 100–300 Arabic queries.</li>
+      <li><strong>Quantize:</strong> binary 1-bit + rescore for lowest RAM; int8 or 4-bit TurboQuant when recall matters; float16 originals on disk; on-disk HNSW; lean payload.</li>
+    </ol>
+    <div class="files">
+      <span class="file">shamela4_investigation_report.md</span>
+      <span class="file">shamela4_books_catalogue.csv</span>
+      <span class="file">shamela4_categories_summary.csv</span>
+      <span class="file">shamela4_report.html</span>
+    </div>
+  </section>
+
+  <p class="foot">Method: all 8,589 metadata rows and manifests; 3.83M parsed TOC rows; 29-book / 39,597-page sample plus book 1009; token counts measured with bge-m3, multilingual-e5-base and Qwen3-Embedding-0.6B tokenizers. Full-corpus token/chunk counts are sampling-based estimates — re-measure on the approved subset. Source: huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB.</p>
+
+</div>
+</body>
+</html>

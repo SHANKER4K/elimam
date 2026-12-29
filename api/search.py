@@ -8,8 +8,9 @@ from retrieval import SearchRequest, retrieval
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/search", tags=["Search"])
 
-# ponytail: a fixed cap, not a rate limiter. Each request runs a cross-encoder
-# rerank; 100/500 is far above any real client and stops the amplification.
+# Fixed request caps. `rerank_pool` and the `rerank` query flag remain accepted
+# for old clients, but the curated corpus returns RRF hybrid order without a
+# second-stage reranker; they are ignored by Retrieval.retrieve.
 MAX_TOP_K = 100
 MAX_RERANK_POOL = 500
 
@@ -40,9 +41,7 @@ async def _run(
             rerank=rerank,
         )
     except Exception as exc:
-        # ponytail: the class raises; Qdrant/TEI failures are upstream, so answer
-        # 502 instead of the old 200-with-an-error-object-inside-the-list.
-        # The exception text can name internal hosts: log it, answer generically.
+        # The class raises; Qdrant/Mizan failures are upstream, so answer 502.
         logger.exception("search_failed", extra={"collection": request.collection})
         raise HTTPException(status_code=502, detail="Search is unavailable") from exc
 
@@ -54,7 +53,6 @@ async def dense_search_endpoint(request: SearchRequest) -> list:
 
 @router.post("/sparse_search")
 async def sparse_search_endpoint(request: SearchRequest, rerank: bool = True) -> list:
-    # ?rerank=false is the note editor's source picker: plain BM25 order.
     return await _run(request, "sparse", rerank)
 
 
