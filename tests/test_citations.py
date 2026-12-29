@@ -134,6 +134,20 @@ def test_book_card_keeps_the_cited_span_not_the_whole_chunk():
     assert cards[0]["match"] == "exact"
 
 
+def test_a_full_quote_resolves_to_the_whole_span_inside_one_tag():
+    quote = "الله لا إله إلا هو الحي القيوم ۚ لا تأخذه سنة ولا نوم"
+    text, cards = renderer().render(f'<quran id="2:255">{quote}</quran>')
+
+    assert cards[0]["match"] == "exact"
+    # the span runs through the last base letter (its trailing haraka is outside)
+    matched = VERSE[:-1]
+    assert cards[0]["text"] == matched
+    # the whole quote is the tag body; no quote text leaks outside the tag
+    assert text.startswith('<quran id="2:255" match="exact"')
+    assert text.endswith(f">{matched}</quran>")
+    assert text.count("<quran") == 1
+
+
 def test_stream_reassembles_a_tag_split_across_deltas():
     stream = CitationStream(renderer())
     pieces = ['الجواب: <qur', 'an id="2:255">لا تأ', "خذه سنة</qur", "an> والله أعلم."]

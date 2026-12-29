@@ -9,10 +9,14 @@ Examples:
     <study id="...">...</study>
 
 Ids are chunk ids as returned by the search tools (for quran: surah:ayah).
-The model writes the anchor words inside the tag; the renderer replaces them
-with the source text so it never has to transcribe Arabic itself. Unknown ids
-are dropped (keeping the anchor as prose), so a fabricated citation cannot
-create a card.
+The model wraps the whole quoted passage in one tag, copied from the retrieved
+record without diacritics; the renderer replaces that inner text with the
+source text (the whole record for hadith/athar/tafsir/studies, the matched span
+for Quran and books), so a diacritic-free or slightly misspelled quote lands on
+the right words with the source's own diacritics. The prompt forbids wrapping
+only a fragment of the quote, because untagged words outside the tag would be
+unverified prose. Unknown ids are dropped (keeping the words as prose), so a
+fabricated citation cannot create a card.
 
 The same pass exists twice on purpose:
 - `CitationStream` rewrites text as it streams, holding back a partial tag;
