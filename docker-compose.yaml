@@ -9,15 +9,16 @@ services:
     container_name: backend
     restart: unless-stopped
     depends_on:
-      - qdrant
-      - embedding
+      qdrant:
+        condition: service_healthy
+      embedding:
+        condition: service_healthy
     # ponytail: no published port - the Next.js proxy is the only entry point.
     # Reachable on the compose network as http://backend:8000 (nginx/bot).
 
     environment:
       # Curated Shamela4 retrieval: local Qdrant + local Mizan embeddings.
       - QDRANT_URL=http://qdrant:6333
-      - QDRANT_API_KEY=
       - EMBEDDING_URL=http://embedding:80
       - SHAMELA_DATA_DIR=/data/shamela
       - ENCRYPTION_MASTER_KEY=${ENCRYPTION_MASTER_KEY}
@@ -27,7 +28,7 @@ services:
       - DATABASE_USER=${DATABASE_USER}
       - DATABASE_NAME=${DATABASE_NAME}
       - DATABASE_PASSWORD=${DATABASE_PASSWORD}
-      - DATABASE_PORT=5432
+      - DATABASE_PORT=${DATABASE_PORT:-5432}
 
       # Tracing: Logfire cloud (primary, empty = local no-op). Opik stays
       # OTLP-driven below: the endpoint also gates OpikSpanProcessor in server.py.
@@ -69,6 +70,12 @@ services:
       - "127.0.0.1:6334:6334"
     volumes:
       - ./research/shamela4/shamela_rag/data/qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   embedding:
     build:
@@ -90,6 +97,12 @@ services:
       - ./models/mizan:/data:ro
     ports:
       - "127.0.0.1:8082:80"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
 
   telegram:
     build:
@@ -138,21 +151,7 @@ services:
       - ./certbot/www:/var/www/certbot:ro
       - ./certbot/conf:/etc/letsencrypt:ro
 
-  omniroute:
-    image: diegosouzapw/omniroute:latest
-    container_name: omniroute
-    restart: unless-stopped
-    stop_grace_period: 40s
-    ports:
-      - "127.0.0.1:20128:20128"
-    depends_on:
-      backend:
-        condition: service_healthy
-    volumes:
-      - omniroute-data:/app/data
-      - ./.omniroute:/app/.omniroute # Adjust '/app/.omniroute' if the destination path inside the container is different
 
 volumes:
-  pgdata:
   model_cache:
   omniroute-data:

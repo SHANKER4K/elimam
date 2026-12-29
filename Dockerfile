@@ -22,7 +22,8 @@ RUN pip install --prefix=/install --no-cache-dir \
 
 FROM python:3.12-slim
 
-RUN useradd --create-home --shell /bin/bash appuser
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
 WORKDIR /app
 

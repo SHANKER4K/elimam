@@ -1,6 +1,7 @@
 *.db
 *.pt
 *.env
+.env*
 .pi*
 shameladb
 Islam
@@ -13,7 +14,10 @@ __pycache__
 cli/whoosh_index
 *.lock
 .agents
-
+.claude
+.aider-desk
+.codegraph
+.superpowers
 
 elimam_telebot/
 data/
@@ -24,7 +28,6 @@ qdrant_storage/
 .worktrees/
 temp/
 ui/
-.superpowers/
 cli/
 .pytest_cache/
 docs/
@@ -39,3 +42,20 @@ web.py
 research/
 services/
 
+# Never bake repository metadata, operator configs, backups, TLS state or tests into the image.
+.git
+.gitignore
+.omniroute/
+omniroute/
+certbot/
+tests/
+scripts/
+diagrams/
+nginx/
+docker-compose.yaml
+Dockerfile
+.env.example
+README.md
+AGENTS.md
+CLAUDE.md
+heroku.yml
