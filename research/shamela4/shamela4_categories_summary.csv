@@ -1,0 +1,41 @@
+﻿category_id,category_name_ar,category_name_en,content_family,books,pages,toc_entries,pages_size_gb,median_pages_per_book
+1,العقيدة,Aqeedah / Creed,aqeedah_quran,807,267610,97001,0.669,160
+2,الفرق والردود,Sects & Refutations,aqeedah_quran,151,50445,18404,0.135,193
+3,التفسير,Tafsir / Quran Exegesis,aqeedah_quran,273,671070,416711,1.919,896
+4,علوم القرآن وأصول التفسير,Quranic Sciences & Usul al-Tafsir,aqeedah_quran,311,153640,82942,0.373,246
+5,التجويد والقراءات,Tajwid & Qira'at,aqeedah_quran,152,66814,42095,0.164,226.5
+6,كتب السنة,Hadith Collections (Kutub al-Sunnah),hadith_sciences,1241,1196946,338606,2.002,84
+7,شروح الحديث,Hadith Commentaries,hadith_sciences,265,626990,226581,1.850,994
+8,التخريج والأطراف,Takhrij & Hadith Atraf,hadith_sciences,129,266200,76691,0.498,514
+9,العلل والسؤلات الحديثية,Hadith Ilal & Questions,hadith_sciences,78,53526,24079,0.104,218.5
+10,علوم الحديث,Hadith Sciences (Mustalah),hadith_sciences,320,84390,29513,0.194,100.0
+11,أصول الفقه,Usul al-Fiqh,fiqh_usul_fatwa,252,161183,53164,0.411,347.5
+12,علوم الفقه والقواعد الفقهية,Fiqh Sciences & Legal Maxims,fiqh_usul_fatwa,58,37067,27579,0.113,378.5
+13,المنطق,Logic,language_literature_other,11,2149,555,0.006,225
+14,الفقه الحنفي,Hanafi Fiqh,fiqh_usul_fatwa,87,121851,34117,0.523,627
+15,الفقه المالكي,Maliki Fiqh,fiqh_usul_fatwa,89,170042,55497,0.560,1058
+16,الفقه الشافعي,Shafi'i Fiqh,fiqh_usul_fatwa,90,178728,50884,0.765,969.0
+17,الفقه الحنبلي,Hanbali Fiqh,fiqh_usul_fatwa,153,261871,122264,0.661,824
+18,الفقه العام,General / Comparative Fiqh,fiqh_usul_fatwa,208,247772,169622,0.638,248.5
+19,مسائل فقهية,Fiqh Issues & Monographs,fiqh_usul_fatwa,429,71463,35574,0.164,76
+20,السياسة الشرعية والقضاء,Sharia Policy & Judiciary,fiqh_usul_fatwa,100,34786,13492,0.091,204.0
+21,الفرائض والوصايا,Inheritance & Wills,fiqh_usul_fatwa,28,3464,1189,0.006,61.0
+22,الفتاوى,Fatwas,fiqh_usul_fatwa,65,243723,195722,0.623,445
+23,الرقائق والآداب والأذكار,"Riqaq, Adab & Adhkar",spirituality_history_bio,625,182970,73367,0.464,100
+24,السيرة النبوية,Prophetic Biography (Sirah),spirituality_history_bio,187,120645,55434,0.350,350
+25,التاريخ,History,spirituality_history_bio,206,299976,168630,0.841,490.0
+26,التراجم والطبقات,Biographies & Tabaqat,spirituality_history_bio,579,680421,676853,1.577,458
+27,الأنساب,Genealogy,spirituality_history_bio,52,57434,58707,0.134,244.0
+28,البلدان والرحلات,Lands & Travel,spirituality_history_bio,97,73779,73237,0.202,291
+29,كتب اللغة,Language Books,language_literature_other,79,21088,11058,0.044,187
+30,الغريب والمعاجم,Ghareeb & Dictionaries,language_literature_other,135,206904,282388,0.492,542
+31,النحو والصرف,Grammar & Morphology (Nahw/Sarf),language_literature_other,213,126107,36798,0.297,231
+32,الأدب,Literature / Adab,language_literature_other,406,283831,112242,0.685,242.0
+33,العروض والقوافي,Prosody & Rhyme,language_literature_other,9,894,426,0.002,95
+34,الشعر ودواوينه,Poetry & Diwans,language_literature_other,25,7907,2096,0.011,134
+35,البلاغة,Rhetoric (Balagha),language_literature_other,44,21643,6591,0.056,396.5
+36,الجوامع,Compilations / Jawami',compilations_reference_general,136,294179,137818,0.886,776.5
+37,فهارس الكتب والأدلة,Book Indexes & Catalogues,compilations_reference_general,102,174434,216964,0.210,204.5
+38,الطب,Medicine,language_literature_other,14,9962,2267,0.036,383.5
+39,كتب عامة,General Books,compilations_reference_general,357,72114,28535,0.181,85
+40,علوم أخرى,Other Sciences,language_literature_other,26,5168,4792,0.017,167.5

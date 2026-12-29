@@ -1,0 +1,68 @@
+c450v2: 25149 chunks, vectors matched
+c450v2: gold sizes {'q001': 'term:3', 'q002': 'term:1', 'q003': 'term:2', 'q004': 'term:3', 'q005': 'term:1', 'q006': 'term:3', 'q007': 'term:1', 'q008': 'term:4', 'q009': 'term:1', 'q010': 'term:14', 'q011': 'term:6', 'q012': 'term:3', 'q013': 'term:13', 'q014': 'term:4', 'q015': 'term:1', 'q016': 'term:1', 'q017': 'term:6', 'q018': 'term:1', 'q019': 'term:1', 'q020': 'term:1', 'q021': 'term:4', 'q022': 'term:1', 'q023': 'term:4', 'q024': 'term:2', 'q025': 'term:2', 'q026': 'term:1', 'q027': 'term:16', 'q028': 'term:2', 'q029': 'term:8', 'q030': 'term:1', 'q031': 'term:4', 'q032': 'term:1', 'q033': 'term:13', 'q034': 'term:1', 'q035': 'term:3', 'q036': 'term:6', 'q037': 'term:3', 'q038': 'term:2', 'q039': 'term:1', 'q040': 'term:2', 'q041': 'term:3', 'q042': 'term:1', 'q043': 'term:1', 'q044': 'term:1', 'q045': 'term:4', 'q046': 'term:1', 'q047': 'term:1', 'q048': 'term:3', 'q049': 'term:2', 'q050': 'term:1', 'q051': 'term:4', 'q052': 'term:1', 'q053': 'term:1', 'q054': 'term:1', 'q055': 'term:31', 'q056': 'term:6', 'q101': 'term:1', 'q102': 'term:1', 'q103': 'term:1', 'q104': 'term:1', 'q105': 'term:2', 'q106': 'term:1', 'q107': 'term:1', 'q108': 'term:1', 'q109': 'term:1', 'q110': 'term:1', 'q111': 'term:1', 'q112': 'term:1', 'q113': 'term:3', 'q114': 'term:1', 'q115': 'term:1', 'q116': 'term:1', 'q117': 'term:1', 'q118': 'term:1', 'q119': 'term:1', 'q120': 'term:1', 'q121': 'term:1', 'q122': 'term:1', 'q123': 'term:1', 'q124': 'term:2', 'q125': 'term:1', 'q126': 'term:1', 'q127': 'term:1', 'q128': 'term:1', 'q129': 'term:1', 'q130': 'term:1', 'q131': 'term:1', 'q132': 'term:1', 'q133': 'term:1', 'q134': 'term:1', 'q135': 'term:1', 'q136': 'term:1', 'q137': 'term:1', 'q138': 'term:1', 'q139': 'term:1', 'q140': 'term:2', 'q141': 'term:2', 'q142': 'term:1', 'q143': 'term:1', 'q144': 'term:2', 'q145': 'term:1', 'q146': 'term:1', 'q147': 'term:1', 'q148': 'term:1', 'q149': 'term:1', 'q150': 'term:1', 'q151': 'term:1', 'q152': 'term:1', 'q153': 'term:2', 'q154': 'term:1', 'q155': 'term:5', 'q156': 'term:2', 'q157': 'term:1', 'q158': 'term:2', 'q159': 'term:4', 'q160': 'term:1', 'q161': 'term:1', 'q162': 'term:1', 'q163': 'term:1', 'q164': 'term:1', 'q165': 'term:1', 'q166': 'term:1', 'q167': 'term:1', 'q168': 'term:1', 'q169': 'term:1', 'q170': 'term:1', 'q171': 'term:1', 'q172': 'term:1', 'q173': 'term:1', 'q174': 'term:1', 'q175': 'term:1', 'q176': 'term:1', 'q177': 'term:1', 'q178': 'term:7', 'q179': 'term:1', 'q180': 'term:1', 'q181': 'term:1', 'q182': 'term:2', 'q183': 'term:1', 'q184': 'term:1', 'q185': 'term:1', 'q186': 'term:2', 'q187': 'term:2', 'q188': 'term:1'}
+c450v2: BM25 sparse embeddings for 25149 docs in 18.7s (dim 167)
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/eval_pilot_qdrant.py:172: UserWarning: Local mode is not recommended for collections with more than 20,000 points. Current collection contains 20224 points. Consider using Qdrant in Docker or Qdrant Cloud for better performance with large datasets.
+  client.upsert(collection_name=coll, points=pts, wait=True)
+c450v2: upserted 25149 points in 42.7s
+{
+  "variant": "c450v2",
+  "summary": {
+    "dense": {
+      "hit@1": 0.4583,
+      "hit@5": 0.6111,
+      "hit@10": 0.7014,
+      "mrr": 0.5257,
+      "book_hit@1": 0.5625,
+      "book_hit@10": 0.7917
+    },
+    "sparse": {
+      "hit@1": 0.3889,
+      "hit@5": 0.6389,
+      "hit@10": 0.7569,
+      "mrr": 0.496,
+      "book_hit@1": 0.4444,
+      "book_hit@10": 0.8681
+    },
+    "hybrid": {
+      "hit@1": 0.5486,
+      "hit@5": 0.7778,
+      "hit@10": 0.875,
+      "mrr": 0.6517,
+      "book_hit@1": 0.5972,
+      "book_hit@10": 0.9583
+    }
+  }
+}
+c850v2: 13598 chunks, vectors matched
+c850v2: gold sizes {'q001': 'term:2', 'q002': 'term:1', 'q003': 'term:1', 'q004': 'term:3', 'q005': 'term:1', 'q006': 'term:2', 'q007': 'term:1', 'q008': 'term:4', 'q009': 'term:1', 'q010': 'term:9', 'q011': 'term:3', 'q012': 'term:2', 'q013': 'term:7', 'q014': 'term:2', 'q015': 'term:1', 'q016': 'term:1', 'q017': 'term:3', 'q018': 'term:1', 'q019': 'term:1', 'q020': 'term:1', 'q021': 'term:4', 'q022': 'term:1', 'q023': 'term:3', 'q024': 'term:1', 'q025': 'term:1', 'q026': 'term:1', 'q027': 'term:9', 'q028': 'term:1', 'q029': 'term:5', 'q030': 'term:1', 'q031': 'term:3', 'q032': 'term:1', 'q033': 'term:7', 'q034': 'term:1', 'q035': 'term:2', 'q036': 'term:3', 'q037': 'term:1', 'q038': 'term:1', 'q039': 'term:1', 'q040': 'term:2', 'q041': 'term:3', 'q042': 'term:1', 'q043': 'term:1', 'q044': 'term:1', 'q045': 'term:2', 'q046': 'term:1', 'q047': 'term:1', 'q048': 'term:2', 'q049': 'term:1', 'q050': 'term:1', 'q051': 'term:3', 'q052': 'term:1', 'q053': 'term:1', 'q054': 'term:1', 'q055': 'term:16', 'q056': 'term:3', 'q101': 'term:1', 'q102': 'term:1', 'q103': 'term:1', 'q104': 'term:1', 'q105': 'term:2', 'q106': 'term:1', 'q107': 'term:1', 'q108': 'term:1', 'q109': 'term:1', 'q110': 'term:1', 'q111': 'term:1', 'q112': 'term:1', 'q113': 'term:2', 'q114': 'term:1', 'q115': 'term:1', 'q116': 'term:1', 'q117': 'term:1', 'q118': 'term:1', 'q119': 'term:1', 'q120': 'term:1', 'q121': 'term:1', 'q122': 'term:1', 'q123': 'term:1', 'q124': 'term:1', 'q125': 'term:1', 'q126': 'term:1', 'q127': 'term:1', 'q128': 'term:1', 'q129': 'term:1', 'q130': 'term:1', 'q131': 'term:1', 'q132': 'term:1', 'q133': 'term:1', 'q134': 'term:1', 'q135': 'term:1', 'q136': 'term:1', 'q137': 'term:1', 'q138': 'term:1', 'q139': 'term:1', 'q140': 'term:1', 'q141': 'term:1', 'q142': 'term:1', 'q143': 'term:1', 'q144': 'term:1', 'q145': 'term:1', 'q146': 'term:1', 'q147': 'term:1', 'q148': 'term:1', 'q149': 'term:1', 'q150': 'term:1', 'q151': 'term:1', 'q152': 'term:1', 'q153': 'term:1', 'q154': 'term:1', 'q155': 'term:3', 'q156': 'term:2', 'q157': 'term:1', 'q158': 'term:2', 'q159': 'term:2', 'q160': 'term:1', 'q161': 'term:1', 'q162': 'term:1', 'q163': 'term:1', 'q164': 'term:1', 'q165': 'term:1', 'q166': 'term:1', 'q167': 'term:1', 'q168': 'term:1', 'q169': 'term:1', 'q170': 'term:1', 'q171': 'term:1', 'q172': 'term:1', 'q173': 'term:1', 'q174': 'term:1', 'q175': 'term:1', 'q176': 'term:1', 'q177': 'term:1', 'q178': 'term:6', 'q179': 'term:1', 'q180': 'term:1', 'q181': 'term:1', 'q182': 'term:2', 'q183': 'term:1', 'q184': 'term:1', 'q185': 'term:1', 'q186': 'term:2', 'q187': 'term:1', 'q188': 'term:2'}
+c850v2: BM25 sparse embeddings for 13598 docs in 17.9s (dim 307)
+c850v2: upserted 13598 points in 35.4s
+{
+  "variant": "c850v2",
+  "summary": {
+    "dense": {
+      "hit@1": 0.3194,
+      "hit@5": 0.5069,
+      "hit@10": 0.5764,
+      "mrr": 0.4025,
+      "book_hit@1": 0.4861,
+      "book_hit@10": 0.7639
+    },
+    "sparse": {
+      "hit@1": 0.3125,
+      "hit@5": 0.6181,
+      "hit@10": 0.6944,
+      "mrr": 0.4361,
+      "book_hit@1": 0.4306,
+      "book_hit@10": 0.8542
+    },
+    "hybrid": {
+      "hit@1": 0.4444,
+      "hit@5": 0.7153,
+      "hit@10": 0.7778,
+      "mrr": 0.551,
+      "book_hit@1": 0.5625,
+      "book_hit@10": 0.8958
+    }
+  }
+}

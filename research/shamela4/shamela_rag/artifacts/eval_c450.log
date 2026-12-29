@@ -1,0 +1,35 @@
+c450: 29415 chunks, vectors matched
+c450: gold sizes {'q001': 'term:2', 'q002': 'term:1', 'q003': 'term:2', 'q004': 'term:3', 'q005': 'term:1', 'q006': 'term:1', 'q007': 'term:1', 'q008': 'term:4', 'q009': 'term:1', 'q010': 'term:11', 'q011': 'term:1', 'q012': 'term:1'}
+c450: BM25 sparse embeddings for 29415 docs in 22.1s (dim 167)
+/home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/scripts/eval_pilot_qdrant.py:177: UserWarning: Local mode is not recommended for collections with more than 20,000 points. Current collection contains 20224 points. Consider using Qdrant in Docker or Qdrant Cloud for better performance with large datasets.
+  client.upsert(collection_name=coll, points=pts, wait=True)
+c450: upserted 29415 points in 48.7s
+{
+  "variant": "c450",
+  "summary": {
+    "dense": {
+      "hit@1": 0.5833,
+      "hit@5": 0.9167,
+      "hit@10": 0.9167,
+      "mrr": 0.6903,
+      "book_hit@1": 0.6667,
+      "book_hit@10": 0.9167
+    },
+    "sparse": {
+      "hit@1": 0.25,
+      "hit@5": 0.5,
+      "hit@10": 0.6667,
+      "mrr": 0.3758,
+      "book_hit@1": 0.3333,
+      "book_hit@10": 0.75
+    },
+    "hybrid": {
+      "hit@1": 0.25,
+      "hit@5": 0.9167,
+      "hit@10": 0.9167,
+      "mrr": 0.4917,
+      "book_hit@1": 0.4167,
+      "book_hit@10": 0.9167
+    }
+  }
+}

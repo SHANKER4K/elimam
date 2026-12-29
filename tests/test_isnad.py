@@ -393,3 +393,34 @@ def test_requests_at_the_same_time_do_not_mix():
         isnad._men.cache_clear()  # so that they all ask the database
         with ThreadPoolExecutor(16) as pool:
             assert list(pool.map(men, texts)) == alone
+
+
+def test_a_curated_fc450_chunk_is_read_from_its_own_text(monkeypatch):
+    """New corpus chunks have opaque `book_id:fc450:index` ids; isnad resolves the
+    collection from SQLite and reads the chain from the chunk text."""
+    from types import SimpleNamespace
+
+    payload = {
+        **UMAR,
+        "chunk_id": "2900:fc450:99999",
+        "ids": "2900:fc450:99999",
+        "collection": "athar",
+        "unit_type": "athar",
+        "author": "ابن أبي الدنيا",
+    }
+    fake = SimpleNamespace(
+        by_any_id=lambda ids: payload,
+        by_id=lambda collection, ids: payload,
+        with_words=lambda text, limit=30: [],
+    )
+    monkeypatch.setattr(isnad, "retrieval", fake)
+
+    drawing = isnad.draw("2900:fc450:99999")
+    assert drawing is not None
+    source, labels = drawing
+    assert source.startswith("flowchart TD")
+    assert labels["read"] == "text"
+
+    result = isnad.get_isnad("2900:fc450:99999")
+    assert isinstance(result, dict) and result["ids"] == "2900:fc450:99999"
+    assert result["chains"]

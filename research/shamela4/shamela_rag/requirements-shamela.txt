@@ -1,0 +1,19 @@
+# Core dependencies for research/shamela4/shamela_rag (Python >= 3.12).
+# Versions are those used for the full fc450 run (2026-12-28/29); lower bounds are
+# safe for the retrieval/ingestion path, except qdrant-client 1.21+ which is
+# required for dense `datatype: float16` and the Query API used here.
+qdrant-client>=1.21.0
+fastembed>=0.10.0
+pyarrow>=20.0.0
+numpy>=2.0
+pandas>=2.2
+requests>=2.32
+
+# Kaggle / local embedding scripts (kaggle_embed_mizan.py, embed_eval_queries.py)
+sentence-transformers>=5.0
+torch>=2.5
+transformers>=4.50
+huggingface-hub>=0.30
+
+# Only needed for classify_pilot.py / rerank_jev_pilot.py (Jev / System One)
+# pydantic-ai

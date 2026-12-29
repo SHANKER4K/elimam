@@ -1,0 +1,954 @@
+[
+  {
+    "query_id": "q001",
+    "query_ar": "حديث إنما الأعمال بالنيات",
+    "query_norm": "حديث إنما الأعمال بالنيات",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "الأعمال بالنيات"
+    ],
+    "bucket": "hadith_exact",
+    "notes": "أول حديث في صحيح البخاري؛ قد توجد متون مشابهة في كتب أخرى.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 2
+    }
+  },
+  {
+    "query_id": "q002",
+    "query_ar": "كم يمسح المقيم على خفيه؟",
+    "query_norm": "كم يمسح المقيم على خفيه؟",
+    "expected_book_ids": [
+      1680
+    ],
+    "gold_terms": [
+      "المقيم على خفيه"
+    ],
+    "bucket": "athar_paraphrase",
+    "notes": "سؤال فقهي من مسائل الإمام أحمد وإسحاق.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1680": 1
+    }
+  },
+  {
+    "query_id": "q003",
+    "query_ar": "ما حكم المسح على العمامة إذا خلعها؟",
+    "query_norm": "ما حكم المسح على العمامة إذا خلعها؟",
+    "expected_book_ids": [
+      2111
+    ],
+    "gold_terms": [
+      "عمامة"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "أثر من مسائل الإمام أحمد رواية عبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "2111": 2
+    }
+  },
+  {
+    "query_id": "q004",
+    "query_ar": "تفسير سورة الإخلاص",
+    "query_norm": "تفسير سورة الإخلاص",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة الإخلاص"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "بداية تفسير سورة الإخلاص عند البغوي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 3
+    }
+  },
+  {
+    "query_id": "q005",
+    "query_ar": "تفسير قوله تعالى قل هو الله أحد",
+    "query_norm": "تفسير قوله تعالى قل هو الله أحد",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "قل هو الله أحد"
+    ],
+    "bucket": "tafsir_verse",
+    "notes": "تفسير السعدي لسورة الإخلاص.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 1
+    }
+  },
+  {
+    "query_id": "q006",
+    "query_ar": "ما شروط الصلاة؟",
+    "query_norm": "ما شروط الصلاة؟",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "شروط الصلاة"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "باب شروط الصلاة من زاد المستقنع.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 3
+    }
+  },
+  {
+    "query_id": "q007",
+    "query_ar": "شرح الابتداء في ألفية ابن مالك",
+    "query_norm": "شرح الابتداء في ألفية ابن مالك",
+    "expected_book_ids": [
+      3016
+    ],
+    "gold_terms": [
+      "الابتداء"
+    ],
+    "bucket": "nahw_prose",
+    "notes": "أول باب في ألفية ابن مالك.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3016": 1
+    }
+  },
+  {
+    "query_id": "q008",
+    "query_ar": "سبب غزوة بدر الكبرى",
+    "query_norm": "سبب غزوة بدر الكبرى",
+    "expected_book_ids": [
+      3543
+    ],
+    "gold_terms": [
+      "غزوة بدر الكبرى"
+    ],
+    "bucket": "sirah_prose",
+    "notes": "قسم غزوة بدر الكبرى من الرحيق المختوم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3543": 4
+    }
+  },
+  {
+    "query_id": "q009",
+    "query_ar": "من أول من تكلم في القدر؟",
+    "query_norm": "من أول من تكلم في القدر؟",
+    "expected_book_ids": [
+      995
+    ],
+    "gold_terms": [
+      "أول من تكلم في القدر"
+    ],
+    "bucket": "athar_creed",
+    "notes": "باب ذكر أول من تكلم في القدر من السنة للخلال.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "995": 1
+    }
+  },
+  {
+    "query_id": "q010",
+    "query_ar": "القول بأن القرآن كلام الله غير مخلوق",
+    "query_norm": "القول بأن القرآن كلام الله غير مخلوق",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "القرآن كلام الله"
+    ],
+    "bucket": "athar_creed",
+    "notes": "أبواب في الشريعة للآجري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 15
+    }
+  },
+  {
+    "query_id": "q011",
+    "query_ar": "ما حكم البناء على القبور؟",
+    "query_norm": "ما حكم البناء على القبور؟",
+    "expected_book_ids": [
+      1
+    ],
+    "gold_terms": [
+      "البناء على القبور"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "المسألة الثالثة من الفواكه العذاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1": 6
+    }
+  },
+  {
+    "query_id": "q012",
+    "query_ar": "باب بيان أن تخيير امرأته لا يكون طلاقا إلا بالنية",
+    "query_norm": "باب بيان أن تخيير امرأته لا يكون طلاقا إلا بالنية",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "تخيير امرأته"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "عنوان باب وحديث من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 3
+    }
+  },
+  {
+    "query_id": "q013",
+    "query_ar": "كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم؟",
+    "query_norm": "كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم؟",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "بدء الوحي"
+    ],
+    "bucket": "hadith_exact",
+    "notes": "أول أبواب صحيح البخاري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 14
+    }
+  },
+  {
+    "query_id": "q014",
+    "query_ar": "حديث بني الإسلام على خمس",
+    "query_norm": "حديث بني الإسلام على خمس",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "بني الإسلام على خمس"
+    ],
+    "bucket": "hadith_exact",
+    "notes": "باب الإيمان من صحيح البخاري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 3
+    }
+  },
+  {
+    "query_id": "q015",
+    "query_ar": "باب من الإيمان أن يحب لأخيه ما يحب لنفسه",
+    "query_norm": "باب من الإيمان أن يحب لأخيه ما يحب لنفسه",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "يحب لأخيه ما يحب لنفسه"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الإيمان في صحيح البخاري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 1
+    }
+  },
+  {
+    "query_id": "q016",
+    "query_ar": "باب بدء الأذان",
+    "query_norm": "باب بدء الأذان",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "بدء الأذان"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "كتاب الصلاة من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 1
+    }
+  },
+  {
+    "query_id": "q017",
+    "query_ar": "باب بر الوالدين وأنهما أحق به",
+    "query_norm": "باب بر الوالدين وأنهما أحق به",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "بر الوالدين"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "كتاب البر والصلة من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 7
+    }
+  },
+  {
+    "query_id": "q018",
+    "query_ar": "باب بطلان بيع الحصاة",
+    "query_norm": "باب بطلان بيع الحصاة",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "بيع الحصاة"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "كتاب البيوع من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 1
+    }
+  },
+  {
+    "query_id": "q019",
+    "query_ar": "باب ما جاء لا تقبل صلاة بغير طهور",
+    "query_norm": "باب ما جاء لا تقبل صلاة بغير طهور",
+    "expected_book_ids": [
+      1220
+    ],
+    "gold_terms": [
+      "لا تقبل صلاة بغير طهور"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الطهارة من سنن الترمذي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1220": 1
+    }
+  },
+  {
+    "query_id": "q020",
+    "query_ar": "باب ما جاء في فضل الوتر",
+    "query_norm": "باب ما جاء في فضل الوتر",
+    "expected_book_ids": [
+      1220
+    ],
+    "gold_terms": [
+      "فضل الوتر"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الوتر من سنن الترمذي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1220": 1
+    }
+  },
+  {
+    "query_id": "q021",
+    "query_ar": "باب كل مسكر حرام",
+    "query_norm": "باب كل مسكر حرام",
+    "expected_book_ids": [
+      1220
+    ],
+    "gold_terms": [
+      "كل مسكر حرام"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الأشربة من سنن الترمذي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1220": 5
+    }
+  },
+  {
+    "query_id": "q022",
+    "query_ar": "موطأ مالك: ما جاء في دلوك الشمس وغسق الليل",
+    "query_norm": "موطأ مالك: ما جاء في دلوك الشمس وغسق الليل",
+    "expected_book_ids": [
+      6494
+    ],
+    "gold_terms": [
+      "دلوك الشمس"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب أوقات الصلاة في الموطأ.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "6494": 1
+    }
+  },
+  {
+    "query_id": "q023",
+    "query_ar": "موطأ مالك: في من أدرك ركعة من الصلاة",
+    "query_norm": "موطأ مالك: في من أدرك ركعة من الصلاة",
+    "expected_book_ids": [
+      6494
+    ],
+    "gold_terms": [
+      "أدرك ركعة من الصلاة"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الصلاة في الموطأ.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "6494": 4
+    }
+  },
+  {
+    "query_id": "q024",
+    "query_ar": "بلوغ المرام: حديث الماء طهور لا ينجسه شيء",
+    "query_norm": "بلوغ المرام: حديث الماء طهور لا ينجسه شيء",
+    "expected_book_ids": [
+      3264
+    ],
+    "gold_terms": [
+      "الماء طهور لا ينجسه شيء"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "باب المياه من بلوغ المرام.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3264": 2
+    }
+  },
+  {
+    "query_id": "q025",
+    "query_ar": "بلوغ المرام: طهارة الهرة وسؤرها",
+    "query_norm": "بلوغ المرام: طهارة الهرة وسؤرها",
+    "expected_book_ids": [
+      3264
+    ],
+    "gold_terms": [
+      "الهرة"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "باب المياه من بلوغ المرام.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3264": 2
+    }
+  },
+  {
+    "query_id": "q026",
+    "query_ar": "بلوغ المرام: تخليل الأصابع والمضمضة والاستنشاق",
+    "query_norm": "بلوغ المرام: تخليل الأصابع والمضمضة والاستنشاق",
+    "expected_book_ids": [
+      3264
+    ],
+    "gold_terms": [
+      "تخليل الأصابع"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الوضوء من بلوغ المرام.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3264": 1
+    }
+  },
+  {
+    "query_id": "q027",
+    "query_ar": "السنة لعبد الله بن أحمد: قول العلماء في القرآن",
+    "query_norm": "السنة لعبد الله بن أحمد: قول العلماء في القرآن",
+    "expected_book_ids": [
+      305
+    ],
+    "gold_terms": [
+      "قول العلماء في القرآن"
+    ],
+    "bucket": "athar_creed",
+    "notes": "أقوال العلماء في القرآن من السنة لعبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "305": 15
+    }
+  },
+  {
+    "query_id": "q028",
+    "query_ar": "السنة لعبد الله: سئل عمن قال لفظي بالقرآن مخلوق",
+    "query_norm": "السنة لعبد الله: سئل عمن قال لفظي بالقرآن مخلوق",
+    "expected_book_ids": [
+      305
+    ],
+    "gold_terms": [
+      "لفظي بالقرآن مخلوق"
+    ],
+    "bucket": "athar_creed",
+    "notes": "مسألة اللفظ بالقرآن.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "305": 2
+    }
+  },
+  {
+    "query_id": "q029",
+    "query_ar": "السنة للخلال: ذكر بشر المريسي",
+    "query_norm": "السنة للخلال: ذكر بشر المريسي",
+    "expected_book_ids": [
+      995
+    ],
+    "gold_terms": [
+      "ذكر بشر المريسي"
+    ],
+    "bucket": "athar_creed",
+    "notes": "ترجمة/ذكر بشر المريسي من السنة للخلال.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "995": 8
+    }
+  },
+  {
+    "query_id": "q030",
+    "query_ar": "السنة للخلال: باب الصلاة خلف المرجئة",
+    "query_norm": "السنة للخلال: باب الصلاة خلف المرجئة",
+    "expected_book_ids": [
+      995
+    ],
+    "gold_terms": [
+      "الصلاة خلف المرجئة"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "باب الصلاة خلف المرجئة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "995": 1
+    }
+  },
+  {
+    "query_id": "q031",
+    "query_ar": "الشريعة للآجري: باب افتراق الأمم",
+    "query_norm": "الشريعة للآجري: باب افتراق الأمم",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "افتراق الأمم"
+    ],
+    "bucket": "athar_creed",
+    "notes": "باب افتراق الأمم وافتراق هذه الأمة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 4
+    }
+  },
+  {
+    "query_id": "q032",
+    "query_ar": "الشريعة للآجري: ذم الخوارج",
+    "query_norm": "الشريعة للآجري: ذم الخوارج",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "ذم الخوارج"
+    ],
+    "bucket": "athar_creed",
+    "notes": "أبواب الخوارج من الشريعة للآجري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 1
+    }
+  },
+  {
+    "query_id": "q033",
+    "query_ar": "الشريعة للآجري: التحذير من الجدال والخصومات في الدين",
+    "query_norm": "الشريعة للآجري: التحذير من الجدال والخصومات في الدين",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "الجدال والخصومات"
+    ],
+    "bucket": "athar_creed",
+    "notes": "باب ذم الجدال والخصومات.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 13
+    }
+  },
+  {
+    "query_id": "q034",
+    "query_ar": "مسائل الإمام أحمد رواية ابنه عبد الله: باب الماء يتغير بالنجاسة",
+    "query_norm": "مسائل الإمام أحمد رواية ابنه عبد الله: باب الماء يتغير بالنجاسة",
+    "expected_book_ids": [
+      2111
+    ],
+    "gold_terms": [
+      "الماء يتغير بالنجاسة"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "أبواب الطهارة من مسائل عبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "2111": 1
+    }
+  },
+  {
+    "query_id": "q035",
+    "query_ar": "مسائل الإمام أحمد: باب نواقض الوضوء",
+    "query_norm": "مسائل الإمام أحمد: باب نواقض الوضوء",
+    "expected_book_ids": [
+      2111
+    ],
+    "gold_terms": [
+      "نواقض الوضوء"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "أبواب الوضوء من مسائل عبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "2111": 3
+    }
+  },
+  {
+    "query_id": "q036",
+    "query_ar": "مسائل الإمام أحمد وإسحاق: محنة القول بخلق القرآن",
+    "query_norm": "مسائل الإمام أحمد وإسحاق: محنة القول بخلق القرآن",
+    "expected_book_ids": [
+      1680
+    ],
+    "gold_terms": [
+      "محنة القول بخلق القرآن"
+    ],
+    "bucket": "athar_history",
+    "notes": "مقدمة الكتاب: محنة الإمام أحمد.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1680": 6
+    }
+  },
+  {
+    "query_id": "q037",
+    "query_ar": "شرح أصول اعتقاد اللالكائي: ما كان عليه السلف الصالح",
+    "query_norm": "شرح أصول اعتقاد اللالكائي: ما كان عليه السلف الصالح",
+    "expected_book_ids": [
+      3276
+    ],
+    "gold_terms": [
+      "ما كان عليه السلف الصالح"
+    ],
+    "bucket": "athar_creed",
+    "notes": "فصل في عقيدة السلف.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3276": 2
+    }
+  },
+  {
+    "query_id": "q038",
+    "query_ar": "شرح أصول اعتقاد اللالكائي: فضل أصحاب الحديث",
+    "query_norm": "شرح أصول اعتقاد اللالكائي: فضل أصحاب الحديث",
+    "expected_book_ids": [
+      3276
+    ],
+    "gold_terms": [
+      "فضل أصحاب الحديث"
+    ],
+    "bucket": "athar_creed",
+    "notes": "فضل أصحاب الحديث وانتسابهم إلى السنة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3276": 2
+    }
+  },
+  {
+    "query_id": "q039",
+    "query_ar": "تفسير سورة الكوثر",
+    "query_norm": "تفسير سورة الكوثر",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "سورة الكوثر"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير السعدي لسورة الكوثر.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 2
+    }
+  },
+  {
+    "query_id": "q040",
+    "query_ar": "تفسير سورة الفلق",
+    "query_norm": "تفسير سورة الفلق",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة الفلق"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير البغوي لسورة الفلق.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 2
+    }
+  },
+  {
+    "query_id": "q041",
+    "query_ar": "تفسير سورة الناس",
+    "query_norm": "تفسير سورة الناس",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة الناس"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير البغوي لسورة الناس.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 3
+    }
+  },
+  {
+    "query_id": "q042",
+    "query_ar": "تفسير سورة العصر",
+    "query_norm": "تفسير سورة العصر",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة العصر"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير البغوي لسورة العصر.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 1
+    }
+  },
+  {
+    "query_id": "q043",
+    "query_ar": "تفسير سورة الفاتحة",
+    "query_norm": "تفسير سورة الفاتحة",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "سورة الفاتحة"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير السعدي لسورة الفاتحة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 1
+    }
+  },
+  {
+    "query_id": "q044",
+    "query_ar": "تفسير قوله تعالى الله نور السماوات والأرض",
+    "query_norm": "تفسير قوله تعالى الله نور السماوات والأرض",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "الله نور السماوات والأرض"
+    ],
+    "bucket": "tafsir_verse",
+    "notes": "تفسير آية النور عند السعدي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 1
+    }
+  },
+  {
+    "query_id": "q045",
+    "query_ar": "شرح العقيدة الطحاوية: قوله قديم بلا ابتداء دائم بلا انتهاء",
+    "query_norm": "شرح العقيدة الطحاوية: قوله قديم بلا ابتداء دائم بلا انتهاء",
+    "expected_book_ids": [
+      1009
+    ],
+    "gold_terms": [
+      "قديم بلا ابتداء"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "شرح العبارة من الطحاوية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1009": 4
+    }
+  },
+  {
+    "query_id": "q046",
+    "query_ar": "شرح العقيدة الطحاوية: قوله لا تبلغه الأوهام ولا تدركه الأفهام",
+    "query_norm": "شرح العقيدة الطحاوية: قوله لا تبلغه الأوهام ولا تدركه الأفهام",
+    "expected_book_ids": [
+      1009
+    ],
+    "gold_terms": [
+      "لا تبلغه الأوهام"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "شرح العبارة من الطحاوية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1009": 1
+    }
+  },
+  {
+    "query_id": "q047",
+    "query_ar": "زاد المستقنع: باب الآنية",
+    "query_norm": "زاد المستقنع: باب الآنية",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "باب الآنية"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "أول أبواب الطهارة من زاد المستقنع.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 1
+    }
+  },
+  {
+    "query_id": "q048",
+    "query_ar": "زاد المستقنع: باب صلاة الجماعة",
+    "query_norm": "زاد المستقنع: باب صلاة الجماعة",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "صلاة الجماعة"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "باب صلاة الجماعة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 3
+    }
+  },
+  {
+    "query_id": "q049",
+    "query_ar": "زاد المستقنع: باب صلاة أهل الأعذار",
+    "query_norm": "زاد المستقنع: باب صلاة أهل الأعذار",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "صلاة أهل الأعذار"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "باب صلاة أهل الأعذار.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 2
+    }
+  },
+  {
+    "query_id": "q050",
+    "query_ar": "بداية المجتهد: كتاب الوضوء",
+    "query_norm": "بداية المجتهد: كتاب الوضوء",
+    "expected_book_ids": [
+      5841
+    ],
+    "gold_terms": [
+      "كتاب الوضوء"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "كتاب الوضوء من بداية المجتهد.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "5841": 1
+    }
+  },
+  {
+    "query_id": "q051",
+    "query_ar": "بداية المجتهد: معرفة نصاب الزكاة",
+    "query_norm": "بداية المجتهد: معرفة نصاب الزكاة",
+    "expected_book_ids": [
+      5841
+    ],
+    "gold_terms": [
+      "نصاب الزكاة"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "الجملة الثالثة في معرفة نصاب الزكاة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "5841": 5
+    }
+  },
+  {
+    "query_id": "q052",
+    "query_ar": "ألفية ابن مالك: باب كان وأخواتها",
+    "query_norm": "ألفية ابن مالك: باب كان وأخواتها",
+    "expected_book_ids": [
+      3016
+    ],
+    "gold_terms": [
+      "كان وأخواتها"
+    ],
+    "bucket": "nahw_prose",
+    "notes": "باب كان وأخواتها من الألفية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3016": 1
+    }
+  },
+  {
+    "query_id": "q053",
+    "query_ar": "ألفية ابن مالك: باب إن وأخواتها",
+    "query_norm": "ألفية ابن مالك: باب إن وأخواتها",
+    "expected_book_ids": [
+      3016
+    ],
+    "gold_terms": [
+      "إن وأخواتها"
+    ],
+    "bucket": "nahw_prose",
+    "notes": "باب إن وأخواتها من الألفية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3016": 1
+    }
+  },
+  {
+    "query_id": "q054",
+    "query_ar": "الرحيق المختوم: رئاسة قصي ودار الندوة",
+    "query_norm": "الرحيق المختوم: رئاسة قصي ودار الندوة",
+    "expected_book_ids": [
+      3543
+    ],
+    "gold_terms": [
+      "رئاسة قصي"
+    ],
+    "bucket": "sirah_prose",
+    "notes": "رئاسة قصي بن كلاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3543": 1
+    }
+  },
+  {
+    "query_id": "q055",
+    "query_ar": "الفواكه العذاب: المسألة الأولى فيمن دعا نبيا أو وليا",
+    "query_norm": "الفواكه العذاب: المسألة الأولى فيمن دعا نبيا أو وليا",
+    "expected_book_ids": [
+      1
+    ],
+    "gold_terms": [
+      "دعا نبيا أو وليا"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "المسألة الأولى من الفواكه العذاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1": 30
+    }
+  },
+  {
+    "query_id": "q056",
+    "query_ar": "الفواكه العذاب: حكم البناء على القبور",
+    "query_norm": "الفواكه العذاب: حكم البناء على القبور",
+    "expected_book_ids": [
+      1
+    ],
+    "gold_terms": [
+      "البناء على القبور"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "المسألة الثالثة من الفواكه العذاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1": 6
+    }
+  }
+]

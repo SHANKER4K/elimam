@@ -1,0 +1,179 @@
+{
+  "note": "56-query expanded draft eval; hit metrics are chunk-level against term+heading gold; c850 v1 run had q025 missing gold; rerank metrics from rerank_jev_c450v2_dense_v2ctx.json",
+  "v1_chunks": {
+    "c450_dense": {
+      "hit@1": 0.5357,
+      "hit@5": 0.875,
+      "hit@10": 0.9286,
+      "mrr": 0.6722,
+      "book_hit@1": 0.6607,
+      "book_hit@10": 0.9643
+    },
+    "c450_hybrid": {
+      "hit@1": 0.4643,
+      "hit@5": 0.8393,
+      "hit@10": 0.9286,
+      "mrr": 0.6084,
+      "book_hit@1": 0.6071,
+      "book_hit@10": 0.9821
+    },
+    "c450_sparse": {
+      "hit@1": 0.3036,
+      "hit@5": 0.5714,
+      "hit@10": 0.6786,
+      "mrr": 0.4212,
+      "book_hit@1": 0.3571,
+      "book_hit@10": 0.8393
+    },
+    "c850_dense": {
+      "hit@1": 0.4821,
+      "hit@5": 0.7857,
+      "hit@10": 0.8214,
+      "mrr": 0.5963,
+      "book_hit@1": 0.6429,
+      "book_hit@10": 0.9464
+    },
+    "c850_hybrid": {
+      "hit@1": 0.5536,
+      "hit@5": 0.7679,
+      "hit@10": 0.875,
+      "mrr": 0.6377,
+      "book_hit@1": 0.6429,
+      "book_hit@10": 0.9643
+    }
+  },
+  "v2_nocontext": {
+    "c450v2": {
+      "dense": {
+        "hit@1": 0.4286,
+        "hit@5": 0.6786,
+        "hit@10": 0.8393,
+        "mrr": 0.5634,
+        "book_hit@1": 0.6071,
+        "book_hit@10": 0.9464
+      },
+      "sparse": {
+        "hit@1": 0.3571,
+        "hit@5": 0.5357,
+        "hit@10": 0.6964,
+        "mrr": 0.4391,
+        "book_hit@1": 0.3571,
+        "book_hit@10": 0.8393
+      },
+      "hybrid": {
+        "hit@1": 0.4286,
+        "hit@5": 0.7679,
+        "hit@10": 0.8214,
+        "mrr": 0.5585,
+        "book_hit@1": 0.5714,
+        "book_hit@10": 0.9464
+      }
+    },
+    "c850v2": {
+      "dense": {
+        "hit@1": 0.3393,
+        "hit@5": 0.6607,
+        "hit@10": 0.7679,
+        "mrr": 0.4746,
+        "book_hit@1": 0.5,
+        "book_hit@10": 0.9107
+      },
+      "sparse": {
+        "hit@1": 0.2679,
+        "hit@5": 0.6071,
+        "hit@10": 0.6607,
+        "mrr": 0.3883,
+        "book_hit@1": 0.3393,
+        "book_hit@10": 0.8571
+      },
+      "hybrid": {
+        "hit@1": 0.4286,
+        "hit@5": 0.7143,
+        "hit@10": 0.8214,
+        "mrr": 0.5405,
+        "book_hit@1": 0.5357,
+        "book_hit@10": 0.8929
+      }
+    }
+  },
+  "v2_context": {
+    "c450v2": {
+      "dense": {
+        "hit@1": 0.7143,
+        "hit@5": 0.8214,
+        "hit@10": 0.8929,
+        "mrr": 0.7648,
+        "book_hit@1": 0.8036,
+        "book_hit@10": 0.9464
+      },
+      "sparse": {
+        "hit@1": 0.3571,
+        "hit@5": 0.5357,
+        "hit@10": 0.6964,
+        "mrr": 0.4391,
+        "book_hit@1": 0.3571,
+        "book_hit@10": 0.8393
+      },
+      "hybrid": {
+        "hit@1": 0.6964,
+        "hit@5": 0.8571,
+        "hit@10": 0.9286,
+        "mrr": 0.7713,
+        "book_hit@1": 0.7143,
+        "book_hit@10": 1.0
+      }
+    },
+    "c850v2": {
+      "dense": {
+        "hit@1": 0.5714,
+        "hit@5": 0.75,
+        "hit@10": 0.8036,
+        "mrr": 0.6546,
+        "book_hit@1": 0.7321,
+        "book_hit@10": 0.9286
+      },
+      "sparse": {
+        "hit@1": 0.2679,
+        "hit@5": 0.6071,
+        "hit@10": 0.6607,
+        "mrr": 0.3883,
+        "book_hit@1": 0.3393,
+        "book_hit@10": 0.8571
+      },
+      "hybrid": {
+        "hit@1": 0.5357,
+        "hit@5": 0.875,
+        "hit@10": 0.8929,
+        "mrr": 0.6553,
+        "book_hit@1": 0.6964,
+        "book_hit@10": 0.9643
+      }
+    }
+  },
+  "v2_context_jev_rerank_dense_c450v2": {
+    "dense_base": {
+      "hit@1": 0.7143,
+      "hit@5": 0.8214,
+      "hit@10": 0.8929,
+      "mrr": 0.7648
+    },
+    "jev_score": {
+      "hit@1": 0.3929,
+      "hit@5": 0.7857,
+      "hit@10": 0.8929,
+      "mrr": 0.5576
+    },
+    "jev_score_plus_noul": {
+      "hit@1": 0.375,
+      "hit@5": 0.8036,
+      "hit@10": 0.8929,
+      "mrr": 0.535
+    },
+    "jev_noul": {
+      "hit@1": 0.375,
+      "hit@5": 0.8036,
+      "hit@10": 0.8929,
+      "mrr": 0.5469
+    }
+  }
+}

@@ -1,46 +1,68 @@
 # Elimam — Islamic scholar app (monorepo)
 
-FastAPI backend + Qdrant vector search + Postgres + aiogram Telegram bot. The Next.js app lives in `ui/` (out of scope; it has its own AGENTS.md).
+FastAPI backend + local Qdrant search over the curated Shamela4 corpus + Postgres + aiogram Telegram bot.
 
-## Stack layout
+## Stack
 
-- FastAPI app is `server.py` at the **repo root** (not `backend/server`); routers in `api/` (chat, users, sessions, keys, messages, providers). Run: `uvicorn server:app --reload`.
-- Qdrant on `:6333`; the `retrieval/` package is the only search layer (dense GATE-AraBert-v1 + BM25 sparse + RRF hybrid + cross-encoder rerank). `retrieval/retrieve.py` is the `Retrieval` class (the mechanism), `retrieval/tools.py` the agent-facing tools (`search`, `get_*`), `retrieval/schemas.py` the pydantic filters/requests, `retrieval/books.py` the static title lists. The 5 collections (`quran`, `hadith`, `tafsir`, `books`, `sunnah`) live in gitignored `qdrant_storage/`, populated via `notebooks/update_db.ipynb`.
-- Postgres on `:5432`; backend uses raw psycopg2 SQL in `api/*.py`. Schema source of truth is **`../frontend/src/db/schema.ts`** (Drizzle) with migrations in `../frontend/drizzle/`. This service has no schema of its own and no migration step: `api/*.py` uses raw psycopg2 SQL against the same database, and any schema change must be mirrored here **by hand** in the same change.
-- Telegram bot in `telegram_bot/` (own venv/pyproject). It only talks to the backend over HTTP, never the DB.
+- FastAPI app is `server.py` at the **repo root**; routers in `api/` (chat, agui, search, users, sessions, keys, messages, providers, me_providers). Run `uvicorn server:app` from the repo root.
+- Search is the `retrieval/` package only:
+  - collections: `quran`, `hadith`, `athar`, `tafsir`, `hadith_studies`, `books`; query aliases `approved_<collection>_v1`.
+  - dense: `ALJIACHI/Mizan-Embeddings-0.1B` (768-d) via `EMBEDDING_URL` (`/embed`, compose service `embedding` at `:8082`).
+  - sparse: FastEmbed `Qdrant/bm25`, `language=arabic`, IDF modifier.
+  - hybrid: dense + sparse RRF; **no reranker** (Jev/TEI rerank removed).
+  - text: SQLite `fc450_chunks.sqlite` + book metadata `shamela_pilot.sqlite`, mounted read-only at `/data/shamela` and joined by `chunk_id`; Qdrant payload has metadata only.
+  - normalization: `retrieval/normalize.py::normalize_arabic` — must match indexed `fc450` text; no alef folding.
+- Qdrant 1.21 runs locally in compose service `qdrant` (`127.0.0.1:6333`), storage `research/shamela4/shamela_rag/data/qdrant_storage/`; no Qdrant Cloud.
+- Mizan embedding service is `services/mizan/` in compose service `embedding` (`127.0.0.1:8082`), model cache mounted from `models/mizan`.
+- Postgres is external (`DATABASE_*` in `.env`, currently Supabase); raw psycopg2 SQL in `api/*.py`; no DDL/migrations here. Schema source of truth is the external frontend repo.
+- Telegram bot in `telegram_bot/`; HTTP-only to backend. nginx proxies `api.elimam.com`; omniroute runs on `127.0.0.1:20128`.
 
-## The big gotcha: import-time side effects
+## Retrieval code map
 
-Importing `server`, `api.chat`, or `db.connection` requires the whole stack and the models:
-
-- `retrieval/retrieve.py` creates its Qdrant client, embedding/reranker clients, and the fastembed BM25 model lazily on first call (`cached_property`), so `import retrieval` is free — but calling `retrieval.retrieve(...)` needs Qdrant and the TEI services.
-- `api/chat.py` calls `retrieval.setup_indexes()` and reads `./skills/turath-index-skill.md` (relative path — run from repo root).
-- `api/providers.py` loads the provider catalog from the `providers` table (the `models` jsonb column) on first use and caches it in-process; importing it needs Postgres, not a config file.
-- `db/connection.py` builds a psycopg2 pool from `DATABASE_*` env at import; needs `.env` + running Postgres.
-
-So unit tests that avoid importing these modules fail fast; anything touching the search/chat layer needs `docker compose up` first.
+- `retrieval/retrieve.py` — `Retrieval` class: lazy Qdrant client, Mizan HTTP client, BM25, filter builder, dense/sparse/hybrid query, SQLite enrichment, quran lookup, `by_book`.
+- `retrieval/store.py` — read-only SQLite access (`ChunkStore`), book metadata, fuzzy title/category lookup.
+- `retrieval/normalize.py` — index-compatible normalization.
+- `retrieval/schemas.py` — `SearchRequest`, `QuranFilters`, `ShamelaFilters`, `QuranId`.
+- `retrieval/tools.py` — agent tools: `search`, `get_chunk`, `get_quran`, `find_book`, `find_category`.
+- `retrieval/citations.py` + `passage.py` — citation tags `<quran>`, `<hadith>`, `<athar>`, `<tafsir>`, `<book>`, `<study>`, `<isnad>` resolved by `ids` (chunk_id; surah:ayah for quran).
+- `retrieval/isnad.py` + `isnad_men.py` + `isnad_reader.py` + `isnad.sqlite`/`isnad_links.csv` — isnad drawings (`draw`, `get_isnad`): legacy hadith-kg chains for old ids and text-reader extraction for any narration (new fc450 chunk ids, athar, tafsir, books, hadith_studies). Public route `api/isnad.py` (`/isnad?ids=&of=`), tool `get_isnad` in chat/MCP; data/scripts rebuilt by `scripts/build_isnad_db.py`, `match_isnads.py`, `check_isnad_men.py`.
+- `research/shamela4/` — research reports, pipeline scripts, SQLite, Qdrant storage, embeddings (large files ignored by git).
+- `services/mizan/` — FastAPI `/embed`, `/health` wrapper for Mizan.
 
 ## Running
 
-- `docker compose up` = backend (`:8000`) + telegram bot + nginx + omniroute. Qdrant and Postgres are **external**: `QDRANT_URL` and the `DATABASE_*` vars come from `.env`. Needs `.env` secrets (`TELEGRAM_BOT_TOKEN`, `BOT_SHARED_SECRET`, `ENCRYPTION_MASTER_KEY`).
-- DB migrations are applied from the frontend (`cd ../frontend && bun run db:generate && bun run db:migrate`); this service never runs DDL. `db/` contains exactly one file, `connection.py` (the psycopg2 pool) — do not add Drizzle artifacts here.
-- Tests: `tests/` needs no Qdrant, TEI or models. Standalone (no services at all): `test_retrieval`, `test_citations`, `test_books_fuzzy`, `test_tool_presenter`, `test_seed_text`, `test_agui_events`, `test_agui_route`, `test_providers_config`. `tests/test_chat_*.py` and `test_session_rows.py` need a Postgres with the frontend's schema: they drive the real `api.chat.stream()` with pydantic-ai's `TestModel`/`FunctionModel` and a local fake LLM server (`tests/fake_llm_server.py`); `tests/chat_harness.py` stubs the Qdrant index setup before importing `api.chat`. `scripts/check_logfire_config.py` is a runnable check for the Logfire wiring. Anything that actually calls `retrieval.retrieve(...)` needs `docker compose up` and a populated Qdrant. `tests/test_dahl_*.py` are ad-hoc debug scripts, not pytest tests.
+```bash
+docker compose up -d                 # backend + qdrant + embedding + bot + nginx + omniroute
+docker compose up -d --build backend # after code changes
+docker compose logs -f backend
+curl -H 'Host: api.elimam.com' http://127.0.0.1/chat/health
+```
 
-## Dependency manifests have drifted
+`backend` gets env explicitly from compose (`QDRANT_URL=http://qdrant:6333`, `EMBEDDING_URL=http://embedding:80`, `SHAMELA_DATA_DIR=/data/shamela`); `.env` also mounts read-only. For host `uvicorn`, `.env` points to `127.0.0.1:6333` / `127.0.0.1:8082`.
 
-Two root manifests disagree: `pyproject.toml` (uv, `uv.lock`, requires-python >=3.13) and `requirements.txt` (used by the dockerfiles, Python 3.12). Code imports `pydantic_ai_harness` (only in `requirements.txt`); the pyproject entry `pydantic-harness` is stale. Edit the manifest the target environment actually uses.
+## Tests
 
-## Auth model
+Use the backend image (has all deps + pytest), mounting the repo:
 
-- Backend endpoints take `X-Bot-Secret` (must equal `BOT_SHARED_SECRET`, shared with the bot) and `X-Telegram-Id` headers. Never accept user identity in the request body.
-- API keys are stored per (user, provider) in `user_providers.encrypted_key`; `api_keys` is frozen (rollback snapshot for the custom-providers migration) and must not be read or written. `encrypt()`/`decrypt()` in `api/keys.py` are **not** identity functions — they use Fernet with `os.environ["ENCRYPTION_MASTER_KEY"]`. Never log or return keys.
+```bash
+docker run --rm -v "$PWD:/app" -w /app elimam:latest python -m pytest -q
+```
 
-## Agent wiring
+No services needed for: `test_retrieval`, `test_store`, `test_citations`, `test_isnad`, `test_match_isnads`, `test_tool_presenter`, `test_agui_events`, `test_agui_route`, `test_bot_client_calls`, `test_bot_states`, `test_identity`, `test_me_providers`, `test_provider_url_safety`, `test_providers_guard`, `test_route_coverage`, `test_no_blocking_db_in_async_routes`.
+`test_chat_*`, `test_session_rows`, `test_small_cleanups` need a disposable Postgres; never point them at production. Live retrieval needs compose services + corpus data.
 
-- `skills/turath-index-skill.md` is the LLM system prompt and documents collections, filters, and known gaps (e.g. no Sahih Muslim; `get_book` numbering is unverifiable). The chat agent's tools are wired in `api/chat.py`.
-- `POST /chat` returns SSE; conversation history is persisted as pydantic-ai messages in `sessions.pydantic_message` (jsonb).
-- `POST /chat/agui` is the same agent over AG-UI (`api/agui.py` = route, `api/agui_events.py` = event stream, importable without Postgres/Qdrant so `tests/test_agui_events.py` runs anywhere). Server owns history: the client sends only its new message, and the route logs the user turn plus `result.new_messages()` (not `all_messages()`, which would duplicate the whole thread).
+## Import-time and auth gotchas
 
-## Legacy — don't extend
+- Importing `retrieval` is free; Qdrant client, FastEmbed BM25, Mizan HTTP client and SQLite store are lazy (`cached_property`). Calling `retrieve`/tools needs Qdrant + Mizan + SQLite.
+- `api/chat.py` reads `./skills/turath-index-skill.md` relative to cwd — run from repo root.
+- `api/chat.py` builds the toolset `[get_quran, get_chunk, get_isnad, find_book, find_category, search]`; `server_mcp.py` exposes the same tools.
+- Auth: protected routes use `identity_middleware`; trusted callers are Next.js proxy (HMAC `X-User-*`) or bot (`X-Bot-Secret` + `X-Telegram-Id`). Public: `/chat`, `/chat/health`, `/providers`, `/isnad`, `/docs`, `/openapi.json`, `/redoc`. Never accept identity from request body. API provider keys in Postgres are encrypted with `ENCRYPTION_MASTER_KEY`.
+- `POST /chat` and `/chat/web` stream SSE; `CitationStream` resolves tags live and `render_citations` canonicalizes persisted answers. `POST /search/*` routes accept `rerank_pool`/`?rerank=` for old clients but ignore them.
+- `api/agui.py` serves AG-UI; server owns history; only new messages persisted.
 
-`cli/` (old chromadb stack) and `get_books.py`/`get_headers.py` (JPype/shameladb ingestion) are not part of the active stack.
+## Config/docs
+
+- `README.md` — runbook, API reference, env vars.
+- `.env.example` — env keys (no secrets).
+- `skills/turath-index-skill.md` — LLM system prompt, collection/filter/citation rules.
+- `research/shamela4/README.md` — corpus selection, data layout, rebuild steps, eval notes.

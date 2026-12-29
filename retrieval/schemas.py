@@ -1,38 +1,32 @@
+"""Request and filter models for the curated Shamela4 corpus."""
+
+from __future__ import annotations
+
 from typing import Annotated, Literal, TypeAlias
 
 from pydantic import (
-    AliasChoices,
     BaseModel,
     ConfigDict,
     Field,
+    StrictBool,
     StrictInt,
     StrictStr,
     conlist,
     model_validator,
 )
 
+CollectionName = Literal[
+    "quran",
+    "hadith",
+    "athar",
+    "tafsir",
+    "hadith_studies",
+    "books",
+]
+
+
 class QuranId(BaseModel):
-    ids: str = Field(description="In that format 1:1")
-
-
-class TafsirId(BaseModel):
-    book: Literal["saadi", "katheer", "moyassar", "tabary", "baghawy"]
-    ids: str = Field(description="In that format 1:1")
-
-
-class HadithId(BaseModel):
-    book: Literal[
-        "abudawud",
-        "bukhari",
-        "dehlawi",
-        "ibnmajah",
-        "malik",
-        "nasai",
-        "nawawi",
-        "qudsi",
-        "tirmidhi",
-    ]
-    hadith_number: float
+    ids: str = Field(description="Surah:ayah id, e.g. 2:255")
 
 
 class IntRangeFilter(BaseModel):
@@ -57,102 +51,44 @@ StrFilter: TypeAlias = StrictStr | conlist(StrictStr, min_length=1)
 
 class QuranFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    surah_number: IntFilter | None = None
-    surah: StrFilter | None = None
 
-
-class HadithFilters(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    book: StrFilter | None = None
-    grade: StrFilter | None = None
-
-
-class TafsirFilters(BaseModel):
-    model_config = ConfigDict(extra="forbid")
     surah_number: IntFilter | None = None
     surah: StrFilter | None = None
     ayah_number: IntFilter | None = None
 
 
-class BooksFilters(BaseModel):
+class ShamelaFilters(BaseModel):
+    """Filters shared by all Shamela collections (payload fields are indexed)."""
+
     model_config = ConfigDict(extra="forbid")
+
     book_id: IntFilter | None = None
-    book_name: StrFilter | None = None
-    category_name: StrFilter | None = None
-    # The payload field is `authors`; `all_authors` (the old, never-populated
-    # name) is still accepted so a model that learned it doesn't fail validation.
-    authors: StrFilter | None = Field(
-        default=None, validation_alias=AliasChoices("authors", "all_authors")
-    )
-    author_death: IntFilter | None = None
-    book_date: IntFilter | None = None
+    author: StrFilter | None = None
+    category: StrFilter | None = None
+    book_type_label: StrFilter | None = None
+    has_footnotes: StrictBool | None = None
 
 
-class SunnahFilters(BaseModel):
+class SearchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    book_id: IntFilter | None = None
-    book_name: StrFilter | None = None
-    category_name: StrFilter | None = None
-    # The payload field is `authors`; `all_authors` (the old, never-populated
-    # name) is still accepted so a model that learned it doesn't fail validation.
-    authors: StrFilter | None = Field(
-        default=None, validation_alias=AliasChoices("authors", "all_authors")
-    )
-    author_death: IntFilter | None = None
-    book_date: IntFilter | None = None
-    athar_number: IntFilter | None = None
 
-
-class QuranSearchRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    collection: Literal["quran"]
+    collection: CollectionName
     query_text: StrictStr = Field(min_length=1)
     top_k: StrictInt = Field(default=10, ge=1)
-    filters: QuranFilters | None = None
+    filters: QuranFilters | ShamelaFilters | None = None
+    # Kept in the schema so existing clients can send it; reranking was removed
+    # (RRF hybrid retrieval is the final ordering in the curated corpus).
     rerank_pool: StrictInt = Field(default=50, ge=1)
 
-
-class HadithSearchRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    collection: Literal["hadith"]
-    query_text: StrictStr = Field(min_length=1)
-    top_k: StrictInt = Field(default=10, ge=1)
-    filters: HadithFilters | None = None
-    rerank_pool: StrictInt = Field(default=50, ge=1)
-
-
-class TafsirSearchRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    collection: Literal["tafsir"]
-    query_text: StrictStr = Field(min_length=1)
-    top_k: StrictInt = Field(default=10, ge=1)
-    filters: TafsirFilters | None = None
-    rerank_pool: StrictInt = Field(default=50, ge=1)
-
-
-class BooksSearchRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    collection: Literal["books"]
-    query_text: StrictStr = Field(min_length=1)
-    top_k: StrictInt = Field(default=10, ge=1)
-    filters: BooksFilters | None = None
-    rerank_pool: StrictInt = Field(default=50, ge=1)
-
-
-class SunnahSearchRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    collection: Literal["sunnah"]
-    query_text: StrictStr = Field(min_length=1)
-    top_k: StrictInt = Field(default=10, ge=1)
-    filters: SunnahFilters | None = None
-    rerank_pool: StrictInt = Field(default=50, ge=1)
-
-
-SearchRequest: TypeAlias = Annotated[
-    QuranSearchRequest
-    | HadithSearchRequest
-    | TafsirSearchRequest
-    | BooksSearchRequest
-    | SunnahSearchRequest,
-    Field(discriminator="collection"),
-]
+    @model_validator(mode="after")
+    def validate_filter_kind(self):
+        if self.filters is not None and not self.filters.model_fields_set:
+            self.filters = None
+        if self.collection == "quran":
+            if isinstance(self.filters, ShamelaFilters):
+                raise ValueError("quran search accepts only surah/surah_number/ayah_number filters")
+        elif isinstance(self.filters, QuranFilters):
+            raise ValueError(
+                "Shamela collections accept only book_id/author/category/book_type_label/has_footnotes filters"
+            )
+        return self

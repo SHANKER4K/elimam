@@ -1,0 +1,56 @@
+scoring 560 candidate pairs (variant=c450v2, mode=dense, top=10)
+  20/560 scored (2.2s)
+  40/560 scored (4.1s)
+  60/560 scored (6.0s)
+  80/560 scored (7.8s)
+  100/560 scored (9.9s)
+  120/560 scored (11.8s)
+  140/560 scored (13.9s)
+  160/560 scored (16.0s)
+  180/560 scored (17.9s)
+  200/560 scored (19.9s)
+  220/560 scored (23.4s)
+  240/560 scored (24.4s)
+  260/560 scored (26.2s)
+  280/560 scored (28.2s)
+  300/560 scored (30.1s)
+  320/560 scored (32.4s)
+  340/560 scored (34.2s)
+  360/560 scored (36.2s)
+  380/560 scored (38.1s)
+  400/560 scored (40.6s)
+  420/560 scored (42.5s)
+  440/560 scored (44.3s)
+  460/560 scored (46.1s)
+  480/560 scored (48.2s)
+  500/560 scored (50.2s)
+  520/560 scored (51.9s)
+  540/560 scored (53.9s)
+  560/560 scored (55.7s)
+{
+  "dense_base": {
+    "hit@1": 0.7143,
+    "hit@5": 0.8214,
+    "hit@10": 0.8929,
+    "mrr": 0.7648
+  },
+  "jev_score": {
+    "hit@1": 0.3929,
+    "hit@5": 0.7857,
+    "hit@10": 0.8929,
+    "mrr": 0.5576
+  },
+  "jev_score_plus_noul": {
+    "hit@1": 0.375,
+    "hit@5": 0.8036,
+    "hit@10": 0.8929,
+    "mrr": 0.535
+  },
+  "jev_noul": {
+    "hit@1": 0.375,
+    "hit@5": 0.8036,
+    "hit@10": 0.8929,
+    "mrr": 0.5469
+  }
+}
+saved /home/deploy/.t3/scratch/2026-12-27-i-want-you-to-invastigate-170df6a4/shamela_rag/artifacts/eval/rerank_jev_c450v2_dense_v2ctx.json

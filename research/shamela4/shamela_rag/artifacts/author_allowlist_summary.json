@@ -1,0 +1,53 @@
+{
+  "rule": "معيار المستخدم: سلفي/أثري فقط؛ استبعاد الأشاعرة والماتريدية ومن لم يثبت اتباعه لعقيدة السلف",
+  "tiers": {
+    "seed_user": {
+      "authors": 54,
+      "books": 441,
+      "pages": 523763,
+      "gb": 0.855
+    },
+    "proposed_salafi": {
+      "authors": 94,
+      "books": 1892,
+      "pages": 1286106,
+      "gb": 2.96
+    },
+    "proposed_salaf_early": {
+      "authors": 50,
+      "books": 105,
+      "pages": 95963,
+      "gb": 0.169
+    },
+    "total_allowlist": {
+      "authors": 198,
+      "books": 2438,
+      "pages": 1905832,
+      "gb": 3.983
+    }
+  },
+  "corpus": {
+    "books": 8589,
+    "pages": 7611186,
+    "gb": 18.955
+  },
+  "coverage_percent": {
+    "books": 28.4,
+    "pages": 25.0
+  },
+  "counts": {
+    "seed_author_books": 441,
+    "proposed_author_books": 1892
+  },
+  "pilot_books_outside_allowlist": [
+    36,
+    3016,
+    3264,
+    5841
+  ],
+  "notes": [
+    "proposed_salafi مسودة بذل معرفة عامة قابلة للتعديل/الحذف",
+    "لم يُعتمد أي مؤلف من الطبقة المقترحة نهائيًا",
+    "الكتب مجهولة المؤلف/مجموعة من المؤلفين/الجهات تحتاج مراجعة على مستوى الكتاب"
+  ]
+}

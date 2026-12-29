@@ -1,0 +1,57 @@
+    1 s0 prose          conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 1, 'mixed': 0, 'reference': 0}
+    1 s1 prose          conf=0.99 probs={'hadith_primary': 0.01, 'athar_primary': 0, 'tafsir': 0, 'prose': 0.99, 'mixed': 0, 'reference': 0}
+  -> 1 proposed prose (avg probs {'hadith_primary': 0.01, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 0.99, 'mixed': 0.0, 'reference': 0.0})
+   36 s0 tafsir         conf=0.93 probs={'hadith_primary': 0, 'athar_primary': 0.06, 'tafsir': 0.94, 'prose': 0, 'mixed': 0, 'reference': 0}
+   36 s1 tafsir         conf=0.94 probs={'hadith_primary': 0, 'athar_primary': 0.05, 'tafsir': 0.95, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 36 proposed tafsir (avg probs {'hadith_primary': 0.0, 'athar_primary': 0.06, 'tafsir': 0.94, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+   37 s0 tafsir         conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 1, 'prose': 0, 'mixed': 0, 'reference': 0}
+   37 s1 tafsir         conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 1, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 37 proposed tafsir (avg probs {'hadith_primary': 0.0, 'athar_primary': 0.0, 'tafsir': 1.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+  305 s0 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  305 s1 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 305 proposed athar_primary (avg probs {'hadith_primary': 0.0, 'athar_primary': 1.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+  683 s0 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  683 s1 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 683 proposed hadith_primary (avg probs {'hadith_primary': 1.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+  706 s0 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  706 s1 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 706 proposed hadith_primary (avg probs {'hadith_primary': 1.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+  995 s0 athar_primary  conf=0.99 probs={'hadith_primary': 0.01, 'athar_primary': 0.99, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  995 s1 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 995 proposed athar_primary (avg probs {'hadith_primary': 0.01, 'athar_primary': 0.99, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+ 1009 s0 prose          conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 1, 'mixed': 0, 'reference': 0}
+ 1009 s1 prose          conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 1, 'mixed': 0, 'reference': 0}
+  -> 1009 proposed prose (avg probs {'hadith_primary': 0.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 1.0, 'mixed': 0.0, 'reference': 0.0})
+ 1220 s0 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+ 1220 s1 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 1220 proposed hadith_primary (avg probs {'hadith_primary': 1.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+ 1680 s0 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+ 1680 s1 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 1680 proposed athar_primary (avg probs {'hadith_primary': 0.0, 'athar_primary': 1.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+ 2111 s0 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+ 2111 s1 athar_primary  conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 1, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 2111 proposed athar_primary (avg probs {'hadith_primary': 0.0, 'athar_primary': 1.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+ 3016 s0 prose          conf=0.96 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 0.97, 'mixed': 0, 'reference': 0.03}
+ 3016 s1 prose          conf=0.98 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 0.98, 'mixed': 0, 'reference': 0.02}
+  -> 3016 proposed prose (avg probs {'hadith_primary': 0.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 0.97, 'mixed': 0.0, 'reference': 0.03})
+ 3264 s0 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+ 3264 s1 hadith_primary conf=1.00 probs={'hadith_primary': 1, 'athar_primary': 0, 'tafsir': 0, 'prose': 0, 'mixed': 0, 'reference': 0}
+  -> 3264 proposed hadith_primary (avg probs {'hadith_primary': 1.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.0, 'reference': 0.0})
+ 3276 s0 athar_primary  conf=0.66 probs={'hadith_primary': 0.2, 'athar_primary': 0.72, 'tafsir': 0, 'prose': 0.05, 'mixed': 0.03, 'reference': 0}
+ 3276 s1 athar_primary  conf=0.81 probs={'hadith_primary': 0.1, 'athar_primary': 0.84, 'tafsir': 0, 'prose': 0.04, 'mixed': 0.02, 'reference': 0}
+  -> 3276 proposed athar_primary (avg probs {'hadith_primary': 0.15, 'athar_primary': 0.78, 'tafsir': 0.0, 'prose': 0.04, 'mixed': 0.03, 'reference': 0.0})
+ 3543 s0 prose          conf=0.99 probs={'hadith_primary': 0, 'athar_primary': 0.01, 'tafsir': 0, 'prose': 0.99, 'mixed': 0, 'reference': 0}
+ 3543 s1 prose          conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 1, 'mixed': 0, 'reference': 0}
+  -> 3543 proposed prose (avg probs {'hadith_primary': 0.0, 'athar_primary': 0.01, 'tafsir': 0.0, 'prose': 0.99, 'mixed': 0.0, 'reference': 0.0})
+ 4122 s0 prose          conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 1, 'mixed': 0, 'reference': 0}
+ 4122 s1 prose          conf=1.00 probs={'hadith_primary': 0, 'athar_primary': 0, 'tafsir': 0, 'prose': 1, 'mixed': 0, 'reference': 0}
+  -> 4122 proposed prose (avg probs {'hadith_primary': 0.0, 'athar_primary': 0.0, 'tafsir': 0.0, 'prose': 1.0, 'mixed': 0.0, 'reference': 0.0})
+ 4791 s0 athar_primary  conf=0.96 probs={'hadith_primary': 0.02, 'athar_primary': 0.97, 'tafsir': 0, 'prose': 0.01, 'mixed': 0, 'reference': 0}
+ 4791 s1 athar_primary  conf=0.98 probs={'hadith_primary': 0.01, 'athar_primary': 0.98, 'tafsir': 0, 'prose': 0.01, 'mixed': 0, 'reference': 0}
+  -> 4791 proposed athar_primary (avg probs {'hadith_primary': 0.01, 'athar_primary': 0.97, 'tafsir': 0.0, 'prose': 0.01, 'mixed': 0.0, 'reference': 0.0})
+ 5841 s0 prose          conf=0.96 probs={'hadith_primary': 0.03, 'athar_primary': 0, 'tafsir': 0, 'prose': 0.97, 'mixed': 0, 'reference': 0}
+ 5841 s1 prose          conf=0.94 probs={'hadith_primary': 0.04, 'athar_primary': 0.01, 'tafsir': 0, 'prose': 0.95, 'mixed': 0, 'reference': 0}
+  -> 5841 proposed prose (avg probs {'hadith_primary': 0.04, 'athar_primary': 0.01, 'tafsir': 0.0, 'prose': 0.96, 'mixed': 0.0, 'reference': 0.0})
+ 6494 s0 hadith_primary conf=0.93 probs={'hadith_primary': 0.94, 'athar_primary': 0.05, 'tafsir': 0, 'prose': 0, 'mixed': 0.01, 'reference': 0}
+ 6494 s1 hadith_primary conf=0.71 probs={'hadith_primary': 0.76, 'athar_primary': 0.2, 'tafsir': 0, 'prose': 0, 'mixed': 0.03, 'reference': 0.01}
+  -> 6494 proposed hadith_primary (avg probs {'hadith_primary': 0.85, 'athar_primary': 0.12, 'tafsir': 0.0, 'prose': 0.0, 'mixed': 0.02, 'reference': 0.01})

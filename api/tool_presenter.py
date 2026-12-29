@@ -15,9 +15,10 @@ from typing import Any, Callable
 COLLECTION_LABELS = {
     "quran": "القرآن",
     "hadith": "الحديث",
+    "athar": "الآثار",
     "tafsir": "التفسير",
+    "hadith_studies": "علوم الحديث",
     "books": "الكتب",
-    "sunnah": "الآثار",
 }
 
 PREVIEW_ROWS = 3
@@ -28,11 +29,11 @@ def _no_args(args: dict) -> str:
     return ""
 
 
-def _ids_of(args: dict) -> str:
-    """Tools with one pydantic model arg arrive as {"req": {"ids": ...}}."""
+def _quran_subtitle(args: dict) -> str:
+    """get_quran arrives as {"req": {"ids": ...}}."""
     req = args.get("req")
     if isinstance(req, dict):
-        return str(req.get("ids") or req.get("hadith_number") or "")
+        return str(req.get("ids") or "")
     return ""
 
 
@@ -49,30 +50,23 @@ def _search_subtitle(args: dict) -> str:
     return " · ".join(parts)
 
 
-def _list_subtitle(args: dict) -> str:
-    return ""
-
-
 def _find_subtitle(args: dict) -> str:
     return str(args.get("name") or "")
 
 
-def _hadith_subtitle(args: dict) -> str:
-    req = args.get("req") or {}
-    number = req.get("hadith_number")
-    if isinstance(number, float) and number.is_integer():
-        number = int(number)
-    return " · ".join(
-        str(part) for part in (req.get("book"), number) if part is not None
-    )
-
-
 def _chunk_subtitle(args: dict) -> str:
-    return ":".join(
-        str(args[key])
-        for key in ("category", "book_id", "chunk_index")
-        if args.get(key) is not None
-    )
+    collection = COLLECTION_LABELS.get(args.get("collection", ""), "")
+    ids = str(args.get("ids") or "")
+    return " · ".join(p for p in (collection, ids) if p)
+
+
+def _isnad_summary(result: Any) -> str:
+    if isinstance(result, dict) and "other_ways" in result:  # read from its text
+        ways = result["chains"] + [c for w in result["other_ways"] for c in w["chains"]]
+        return f"{len(ways)} طريقًا"
+    if isinstance(result, dict) and "chains_known" in result:
+        return f"{result['chains_known']} طريقًا"
+    return "الأسانيد"
 
 
 def _count_summary(result: Any) -> str:
@@ -81,13 +75,6 @@ def _count_summary(result: Any) -> str:
     if isinstance(result, dict):
         return "مقتطف واحد"
     return "تم"
-
-
-def _isnad_summary(result: Any) -> str:
-    if "other_ways" in result:  # read from its text
-        ways = result["chains"] + [c for w in result["other_ways"] for c in w["chains"]]
-        return f"{len(ways)} طريقًا"
-    return f"{result['chains_known']} طريقًا"
 
 
 def _is_error(result: Any) -> bool:
@@ -105,7 +92,7 @@ def _preview(result: Any) -> list[dict]:
         rows = [row for row in result if isinstance(row, dict)][:PREVIEW_ROWS]
         return [
             {
-                "ids": row.get("ids") or _ids_of({"req": row}),
+                "ids": row.get("ids"),
                 "text": str(row.get("preview") or row.get("text") or "")[
                     :PREVIEW_CHARS
                 ],
@@ -115,7 +102,7 @@ def _preview(result: Any) -> list[dict]:
     if isinstance(result, dict):
         return [
             {
-                "ids": result.get("ids"),
+                "ids": result.get("ids") or result.get("chunk_id"),
                 "text": str(result.get("text") or "")[:PREVIEW_CHARS],
             }
         ]
@@ -132,18 +119,11 @@ class ToolPresenter:
 
 PRESENTERS: dict[str, ToolPresenter] = {
     "search": ToolPresenter("بحث في المصادر", "search", _search_subtitle),
-    "get_quran": ToolPresenter("آية قرآنية", "quran", _ids_of),
-    "get_tafsir": ToolPresenter("تفسير آية", "tafsir", _ids_of),
-    "get_hadith": ToolPresenter("حديث", "hadith", _hadith_subtitle),
+    "get_quran": ToolPresenter("آية قرآنية", "quran", _quran_subtitle),
     "get_isnad": ToolPresenter(
         "أسانيد الرواية", "hadith", lambda a: str(a.get("ids") or ""), _isnad_summary
     ),
-    "get_book": ToolPresenter("مقتطف من كتاب", "book", _chunk_subtitle),
-    "get_sunnah": ToolPresenter("أثر", "athar", _chunk_subtitle),
-    "get_chunk": ToolPresenter("قراءة مقتطف", "book", lambda a: str(a.get("ids") or "")),
-    "get_books_books": ToolPresenter("قائمة الكتب", "list"),
-    "get_books_sunnah": ToolPresenter("قائمة كتب الآثار", "list"),
-    "get_books_categories": ToolPresenter("قائمة التصنيفات", "list"),
+    "get_chunk": ToolPresenter("قراءة مقتطف", "book", _chunk_subtitle),
     "find_book": ToolPresenter("مطابقة اسم كتاب", "list", _find_subtitle),
     "find_category": ToolPresenter("مطابقة تصنيف", "list", _find_subtitle),
 }

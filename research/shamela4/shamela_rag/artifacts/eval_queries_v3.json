@@ -1,0 +1,2594 @@
+[
+  {
+    "query_id": "q001",
+    "query_ar": "حديث إنما الأعمال بالنيات",
+    "query_norm": "حديث إنما الأعمال بالنيات",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "الأعمال بالنيات"
+    ],
+    "bucket": "hadith_exact",
+    "notes": "أول حديث في صحيح البخاري؛ قد توجد متون مشابهة في كتب أخرى.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q002",
+    "query_ar": "كم يمسح المقيم على خفيه؟",
+    "query_norm": "كم يمسح المقيم على خفيه؟",
+    "expected_book_ids": [
+      1680
+    ],
+    "gold_terms": [
+      "المقيم على خفيه"
+    ],
+    "bucket": "athar_paraphrase",
+    "notes": "سؤال فقهي من مسائل الإمام أحمد وإسحاق.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1680": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q003",
+    "query_ar": "ما حكم المسح على العمامة إذا خلعها؟",
+    "query_norm": "ما حكم المسح على العمامة إذا خلعها؟",
+    "expected_book_ids": [
+      2111
+    ],
+    "gold_terms": [
+      "عمامة"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "أثر من مسائل الإمام أحمد رواية عبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "2111": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q004",
+    "query_ar": "تفسير سورة الإخلاص",
+    "query_norm": "تفسير سورة الإخلاص",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة الإخلاص"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "بداية تفسير سورة الإخلاص عند البغوي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q005",
+    "query_ar": "تفسير قوله تعالى قل هو الله أحد",
+    "query_norm": "تفسير قوله تعالى قل هو الله أحد",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "قل هو الله أحد"
+    ],
+    "bucket": "tafsir_verse",
+    "notes": "تفسير السعدي لسورة الإخلاص.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q006",
+    "query_ar": "ما شروط الصلاة؟",
+    "query_norm": "ما شروط الصلاة؟",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "شروط الصلاة"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "باب شروط الصلاة من زاد المستقنع.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q007",
+    "query_ar": "شرح الابتداء في ألفية ابن مالك",
+    "query_norm": "شرح الابتداء في ألفية ابن مالك",
+    "expected_book_ids": [
+      3016
+    ],
+    "gold_terms": [
+      "الابتداء"
+    ],
+    "bucket": "nahw_prose",
+    "notes": "أول باب في ألفية ابن مالك.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3016": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q008",
+    "query_ar": "سبب غزوة بدر الكبرى",
+    "query_norm": "سبب غزوة بدر الكبرى",
+    "expected_book_ids": [
+      3543
+    ],
+    "gold_terms": [
+      "غزوة بدر الكبرى"
+    ],
+    "bucket": "sirah_prose",
+    "notes": "قسم غزوة بدر الكبرى من الرحيق المختوم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3543": 4
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q009",
+    "query_ar": "من أول من تكلم في القدر؟",
+    "query_norm": "من أول من تكلم في القدر؟",
+    "expected_book_ids": [
+      995
+    ],
+    "gold_terms": [
+      "أول من تكلم في القدر"
+    ],
+    "bucket": "athar_creed",
+    "notes": "باب ذكر أول من تكلم في القدر من السنة للخلال.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "995": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q010",
+    "query_ar": "القول بأن القرآن كلام الله غير مخلوق",
+    "query_norm": "القول بأن القرآن كلام الله غير مخلوق",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "القرآن كلام الله"
+    ],
+    "bucket": "athar_creed",
+    "notes": "أبواب في الشريعة للآجري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 15
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q011",
+    "query_ar": "ما حكم البناء على القبور؟",
+    "query_norm": "ما حكم البناء على القبور؟",
+    "expected_book_ids": [
+      1
+    ],
+    "gold_terms": [
+      "البناء على القبور"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "المسألة الثالثة من الفواكه العذاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1": 6
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q012",
+    "query_ar": "باب بيان أن تخيير امرأته لا يكون طلاقا إلا بالنية",
+    "query_norm": "باب بيان أن تخيير امرأته لا يكون طلاقا إلا بالنية",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "تخيير امرأته"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "عنوان باب وحديث من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q013",
+    "query_ar": "كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم؟",
+    "query_norm": "كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم؟",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "بدء الوحي"
+    ],
+    "bucket": "hadith_exact",
+    "notes": "أول أبواب صحيح البخاري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 14
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q014",
+    "query_ar": "حديث بني الإسلام على خمس",
+    "query_norm": "حديث بني الإسلام على خمس",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "بني الإسلام على خمس"
+    ],
+    "bucket": "hadith_exact",
+    "notes": "باب الإيمان من صحيح البخاري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q015",
+    "query_ar": "باب من الإيمان أن يحب لأخيه ما يحب لنفسه",
+    "query_norm": "باب من الإيمان أن يحب لأخيه ما يحب لنفسه",
+    "expected_book_ids": [
+      706
+    ],
+    "gold_terms": [
+      "يحب لأخيه ما يحب لنفسه"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الإيمان في صحيح البخاري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "706": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q016",
+    "query_ar": "باب بدء الأذان",
+    "query_norm": "باب بدء الأذان",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "بدء الأذان"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "كتاب الصلاة من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q017",
+    "query_ar": "باب بر الوالدين وأنهما أحق به",
+    "query_norm": "باب بر الوالدين وأنهما أحق به",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "بر الوالدين"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "كتاب البر والصلة من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 7
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q018",
+    "query_ar": "باب بطلان بيع الحصاة",
+    "query_norm": "باب بطلان بيع الحصاة",
+    "expected_book_ids": [
+      683
+    ],
+    "gold_terms": [
+      "بيع الحصاة"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "كتاب البيوع من صحيح مسلم.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "683": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q019",
+    "query_ar": "باب ما جاء لا تقبل صلاة بغير طهور",
+    "query_norm": "باب ما جاء لا تقبل صلاة بغير طهور",
+    "expected_book_ids": [
+      1220
+    ],
+    "gold_terms": [
+      "لا تقبل صلاة بغير طهور"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الطهارة من سنن الترمذي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1220": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q020",
+    "query_ar": "باب ما جاء في فضل الوتر",
+    "query_norm": "باب ما جاء في فضل الوتر",
+    "expected_book_ids": [
+      1220
+    ],
+    "gold_terms": [
+      "فضل الوتر"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الوتر من سنن الترمذي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1220": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q021",
+    "query_ar": "باب كل مسكر حرام",
+    "query_norm": "باب كل مسكر حرام",
+    "expected_book_ids": [
+      1220
+    ],
+    "gold_terms": [
+      "كل مسكر حرام"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الأشربة من سنن الترمذي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1220": 5
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q022",
+    "query_ar": "موطأ مالك: ما جاء في دلوك الشمس وغسق الليل",
+    "query_norm": "موطأ مالك: ما جاء في دلوك الشمس وغسق الليل",
+    "expected_book_ids": [
+      6494
+    ],
+    "gold_terms": [
+      "دلوك الشمس"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب أوقات الصلاة في الموطأ.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "6494": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q023",
+    "query_ar": "موطأ مالك: في من أدرك ركعة من الصلاة",
+    "query_norm": "موطأ مالك: في من أدرك ركعة من الصلاة",
+    "expected_book_ids": [
+      6494
+    ],
+    "gold_terms": [
+      "أدرك ركعة من الصلاة"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الصلاة في الموطأ.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "6494": 4
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q024",
+    "query_ar": "بلوغ المرام: حديث الماء طهور لا ينجسه شيء",
+    "query_norm": "بلوغ المرام: حديث الماء طهور لا ينجسه شيء",
+    "expected_book_ids": [
+      3264
+    ],
+    "gold_terms": [
+      "الماء طهور لا ينجسه شيء"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "باب المياه من بلوغ المرام.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3264": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q025",
+    "query_ar": "بلوغ المرام: طهارة الهرة وسؤرها",
+    "query_norm": "بلوغ المرام: طهارة الهرة وسؤرها",
+    "expected_book_ids": [
+      3264
+    ],
+    "gold_terms": [
+      "الهرة"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "باب المياه من بلوغ المرام.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3264": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q026",
+    "query_ar": "بلوغ المرام: تخليل الأصابع والمضمضة والاستنشاق",
+    "query_norm": "بلوغ المرام: تخليل الأصابع والمضمضة والاستنشاق",
+    "expected_book_ids": [
+      3264
+    ],
+    "gold_terms": [
+      "تخليل الأصابع"
+    ],
+    "bucket": "hadith_bab",
+    "notes": "أبواب الوضوء من بلوغ المرام.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3264": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q027",
+    "query_ar": "السنة لعبد الله بن أحمد: قول العلماء في القرآن",
+    "query_norm": "السنة لعبد الله بن أحمد: قول العلماء في القرآن",
+    "expected_book_ids": [
+      305
+    ],
+    "gold_terms": [
+      "قول العلماء في القرآن"
+    ],
+    "bucket": "athar_creed",
+    "notes": "أقوال العلماء في القرآن من السنة لعبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "305": 15
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q028",
+    "query_ar": "السنة لعبد الله: سئل عمن قال لفظي بالقرآن مخلوق",
+    "query_norm": "السنة لعبد الله: سئل عمن قال لفظي بالقرآن مخلوق",
+    "expected_book_ids": [
+      305
+    ],
+    "gold_terms": [
+      "لفظي بالقرآن مخلوق"
+    ],
+    "bucket": "athar_creed",
+    "notes": "مسألة اللفظ بالقرآن.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "305": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q029",
+    "query_ar": "السنة للخلال: ذكر بشر المريسي",
+    "query_norm": "السنة للخلال: ذكر بشر المريسي",
+    "expected_book_ids": [
+      995
+    ],
+    "gold_terms": [
+      "ذكر بشر المريسي"
+    ],
+    "bucket": "athar_creed",
+    "notes": "ترجمة/ذكر بشر المريسي من السنة للخلال.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "995": 8
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q030",
+    "query_ar": "السنة للخلال: باب الصلاة خلف المرجئة",
+    "query_norm": "السنة للخلال: باب الصلاة خلف المرجئة",
+    "expected_book_ids": [
+      995
+    ],
+    "gold_terms": [
+      "الصلاة خلف المرجئة"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "باب الصلاة خلف المرجئة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "995": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q031",
+    "query_ar": "الشريعة للآجري: باب افتراق الأمم",
+    "query_norm": "الشريعة للآجري: باب افتراق الأمم",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "افتراق الأمم"
+    ],
+    "bucket": "athar_creed",
+    "notes": "باب افتراق الأمم وافتراق هذه الأمة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 4
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q032",
+    "query_ar": "الشريعة للآجري: ذم الخوارج",
+    "query_norm": "الشريعة للآجري: ذم الخوارج",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "ذم الخوارج"
+    ],
+    "bucket": "athar_creed",
+    "notes": "أبواب الخوارج من الشريعة للآجري.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q033",
+    "query_ar": "الشريعة للآجري: التحذير من الجدال والخصومات في الدين",
+    "query_norm": "الشريعة للآجري: التحذير من الجدال والخصومات في الدين",
+    "expected_book_ids": [
+      4791
+    ],
+    "gold_terms": [
+      "الجدال والخصومات"
+    ],
+    "bucket": "athar_creed",
+    "notes": "باب ذم الجدال والخصومات.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4791": 13
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q034",
+    "query_ar": "مسائل الإمام أحمد رواية ابنه عبد الله: باب الماء يتغير بالنجاسة",
+    "query_norm": "مسائل الإمام أحمد رواية ابنه عبد الله: باب الماء يتغير بالنجاسة",
+    "expected_book_ids": [
+      2111
+    ],
+    "gold_terms": [
+      "الماء يتغير بالنجاسة"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "أبواب الطهارة من مسائل عبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "2111": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q035",
+    "query_ar": "مسائل الإمام أحمد: باب نواقض الوضوء",
+    "query_norm": "مسائل الإمام أحمد: باب نواقض الوضوء",
+    "expected_book_ids": [
+      2111
+    ],
+    "gold_terms": [
+      "نواقض الوضوء"
+    ],
+    "bucket": "athar_fiqh",
+    "notes": "أبواب الوضوء من مسائل عبد الله.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "2111": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q036",
+    "query_ar": "مسائل الإمام أحمد وإسحاق: محنة القول بخلق القرآن",
+    "query_norm": "مسائل الإمام أحمد وإسحاق: محنة القول بخلق القرآن",
+    "expected_book_ids": [
+      1680
+    ],
+    "gold_terms": [
+      "محنة القول بخلق القرآن"
+    ],
+    "bucket": "athar_history",
+    "notes": "مقدمة الكتاب: محنة الإمام أحمد.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1680": 6
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q037",
+    "query_ar": "شرح أصول اعتقاد اللالكائي: ما كان عليه السلف الصالح",
+    "query_norm": "شرح أصول اعتقاد اللالكائي: ما كان عليه السلف الصالح",
+    "expected_book_ids": [
+      3276
+    ],
+    "gold_terms": [
+      "ما كان عليه السلف الصالح"
+    ],
+    "bucket": "athar_creed",
+    "notes": "فصل في عقيدة السلف.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3276": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q038",
+    "query_ar": "شرح أصول اعتقاد اللالكائي: فضل أصحاب الحديث",
+    "query_norm": "شرح أصول اعتقاد اللالكائي: فضل أصحاب الحديث",
+    "expected_book_ids": [
+      3276
+    ],
+    "gold_terms": [
+      "فضل أصحاب الحديث"
+    ],
+    "bucket": "athar_creed",
+    "notes": "فضل أصحاب الحديث وانتسابهم إلى السنة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3276": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q039",
+    "query_ar": "تفسير سورة الكوثر",
+    "query_norm": "تفسير سورة الكوثر",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "سورة الكوثر"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير السعدي لسورة الكوثر.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q040",
+    "query_ar": "تفسير سورة الفلق",
+    "query_norm": "تفسير سورة الفلق",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة الفلق"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير البغوي لسورة الفلق.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q041",
+    "query_ar": "تفسير سورة الناس",
+    "query_norm": "تفسير سورة الناس",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة الناس"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير البغوي لسورة الناس.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q042",
+    "query_ar": "تفسير سورة العصر",
+    "query_norm": "تفسير سورة العصر",
+    "expected_book_ids": [
+      36
+    ],
+    "gold_terms": [
+      "سورة العصر"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير البغوي لسورة العصر.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "36": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q043",
+    "query_ar": "تفسير سورة الفاتحة",
+    "query_norm": "تفسير سورة الفاتحة",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "سورة الفاتحة"
+    ],
+    "bucket": "tafsir_surah",
+    "notes": "تفسير السعدي لسورة الفاتحة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q044",
+    "query_ar": "تفسير قوله تعالى الله نور السماوات والأرض",
+    "query_norm": "تفسير قوله تعالى الله نور السماوات والأرض",
+    "expected_book_ids": [
+      37
+    ],
+    "gold_terms": [
+      "الله نور السماوات والأرض"
+    ],
+    "bucket": "tafsir_verse",
+    "notes": "تفسير آية النور عند السعدي.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "37": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q045",
+    "query_ar": "شرح العقيدة الطحاوية: قوله قديم بلا ابتداء دائم بلا انتهاء",
+    "query_norm": "شرح العقيدة الطحاوية: قوله قديم بلا ابتداء دائم بلا انتهاء",
+    "expected_book_ids": [
+      1009
+    ],
+    "gold_terms": [
+      "قديم بلا ابتداء"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "شرح العبارة من الطحاوية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1009": 4
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q046",
+    "query_ar": "شرح العقيدة الطحاوية: قوله لا تبلغه الأوهام ولا تدركه الأفهام",
+    "query_norm": "شرح العقيدة الطحاوية: قوله لا تبلغه الأوهام ولا تدركه الأفهام",
+    "expected_book_ids": [
+      1009
+    ],
+    "gold_terms": [
+      "لا تبلغه الأوهام"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "شرح العبارة من الطحاوية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1009": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q047",
+    "query_ar": "زاد المستقنع: باب الآنية",
+    "query_norm": "زاد المستقنع: باب الآنية",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "باب الآنية"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "أول أبواب الطهارة من زاد المستقنع.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q048",
+    "query_ar": "زاد المستقنع: باب صلاة الجماعة",
+    "query_norm": "زاد المستقنع: باب صلاة الجماعة",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "صلاة الجماعة"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "باب صلاة الجماعة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 3
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q049",
+    "query_ar": "زاد المستقنع: باب صلاة أهل الأعذار",
+    "query_norm": "زاد المستقنع: باب صلاة أهل الأعذار",
+    "expected_book_ids": [
+      4122
+    ],
+    "gold_terms": [
+      "صلاة أهل الأعذار"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "باب صلاة أهل الأعذار.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "4122": 2
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q050",
+    "query_ar": "بداية المجتهد: كتاب الوضوء",
+    "query_norm": "بداية المجتهد: كتاب الوضوء",
+    "expected_book_ids": [
+      5841
+    ],
+    "gold_terms": [
+      "كتاب الوضوء"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "كتاب الوضوء من بداية المجتهد.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "5841": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q051",
+    "query_ar": "بداية المجتهد: معرفة نصاب الزكاة",
+    "query_norm": "بداية المجتهد: معرفة نصاب الزكاة",
+    "expected_book_ids": [
+      5841
+    ],
+    "gold_terms": [
+      "نصاب الزكاة"
+    ],
+    "bucket": "fiqh_prose",
+    "notes": "الجملة الثالثة في معرفة نصاب الزكاة.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "5841": 5
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q052",
+    "query_ar": "ألفية ابن مالك: باب كان وأخواتها",
+    "query_norm": "ألفية ابن مالك: باب كان وأخواتها",
+    "expected_book_ids": [
+      3016
+    ],
+    "gold_terms": [
+      "كان وأخواتها"
+    ],
+    "bucket": "nahw_prose",
+    "notes": "باب كان وأخواتها من الألفية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3016": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q053",
+    "query_ar": "ألفية ابن مالك: باب إن وأخواتها",
+    "query_norm": "ألفية ابن مالك: باب إن وأخواتها",
+    "expected_book_ids": [
+      3016
+    ],
+    "gold_terms": [
+      "إن وأخواتها"
+    ],
+    "bucket": "nahw_prose",
+    "notes": "باب إن وأخواتها من الألفية.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3016": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q054",
+    "query_ar": "الرحيق المختوم: رئاسة قصي ودار الندوة",
+    "query_norm": "الرحيق المختوم: رئاسة قصي ودار الندوة",
+    "expected_book_ids": [
+      3543
+    ],
+    "gold_terms": [
+      "رئاسة قصي"
+    ],
+    "bucket": "sirah_prose",
+    "notes": "رئاسة قصي بن كلاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "3543": 1
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q055",
+    "query_ar": "الفواكه العذاب: المسألة الأولى فيمن دعا نبيا أو وليا",
+    "query_norm": "الفواكه العذاب: المسألة الأولى فيمن دعا نبيا أو وليا",
+    "expected_book_ids": [
+      1
+    ],
+    "gold_terms": [
+      "دعا نبيا أو وليا"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "المسألة الأولى من الفواكه العذاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1": 30
+    },
+    "style": "authored"
+  },
+  {
+    "query_id": "q056",
+    "query_ar": "الفواكه العذاب: حكم البناء على القبور",
+    "query_norm": "الفواكه العذاب: حكم البناء على القبور",
+    "expected_book_ids": [
+      1
+    ],
+    "gold_terms": [
+      "البناء على القبور"
+    ],
+    "bucket": "aqeedah_prose",
+    "notes": "المسألة الثالثة من الفواكه العذاب.",
+    "status": "draft_v2",
+    "gold_count_c450_v1": {
+      "1": 6
+    },
+    "style": "authored"
+  },
+  {
+    "source_chunk_id": "1009:c450v2:00001",
+    "source_book_id": 1009,
+    "expected_book_ids": [
+      1009
+    ],
+    "query_ar": "لماذا كانت حاجة العباد إلى العلم بالله وأسمائه وصفاته وأفعاله فوق كل حاجة؟",
+    "answer_span": "لأنه لا حياة للقلوب ولا نعيم ولا طمأنينة ولا سعادة إلا بأن تعرف ربها وخالقها",
+    "gold_terms": [
+      "لأنه لا حياة للقلوب ولا نعيم ولا طمأنينة ولا سعادة إلا بأن تعرف ربها وخالقها"
+    ],
+    "style": "factual",
+    "expected_page": 1,
+    "heading": "مقدمة",
+    "status": "draft_v3_generated",
+    "query_norm": "لماذا كانت حاجة العباد إلى العلم بالله وأسمائه وصفاته وأفعاله فوق كل حاجة؟",
+    "query_id": "q101"
+  },
+  {
+    "source_chunk_id": "1009:c450v2:00163",
+    "source_book_id": 1009,
+    "expected_book_ids": [
+      1009
+    ],
+    "query_ar": "ما موقف الأشاعرة من القرآن الموجود في المصاحف؟",
+    "answer_span": "أما هذا الموجود في المصاحف فليس كلام الله بالحقيقة وإنما كلام الله مجازا",
+    "gold_terms": [
+      "أما هذا الموجود في المصاحف فليس كلام الله بالحقيقة وإنما كلام الله مجازا"
+    ],
+    "style": "factual",
+    "expected_page": 104,
+    "heading": "قوله: وأيقنوا أنه كلام الله -تعالى- بالحقيقة",
+    "status": "draft_v3_generated",
+    "query_norm": "ما موقف الأشاعرة من القرآن الموجود في المصاحف؟",
+    "query_id": "q102"
+  },
+  {
+    "source_chunk_id": "1009:c450v2:00313",
+    "source_book_id": 1009,
+    "expected_book_ids": [
+      1009
+    ],
+    "query_ar": "كيف يُجاب عن اعتراض من يقول إن وضع المصلي جبهته على الأرض يستلزم أن يكون الله في جهة الأرض؟",
+    "answer_span": "واضع الجبهة إنما قصده الخضوع لمن فوقه بالذل له والخشوع",
+    "gold_terms": [
+      "واضع الجبهة إنما قصده الخضوع لمن فوقه بالذل له والخشوع"
+    ],
+    "style": "paraphrase",
+    "expected_page": 205,
+    "heading": "قوله: والعرش والكرسي حق، وهو مستغن عن العرش وما دونه محيط بكل شيء وفوقه وقد أعجز عن الإحاطة خلقه",
+    "status": "draft_v3_generated",
+    "query_norm": "كيف يجاب عن اعتراض من يقول إن وضع المصلي جبهته على الأرض يستلزم أن يكون الله في جهة الأرض؟",
+    "query_id": "q103"
+  },
+  {
+    "source_chunk_id": "1009:c450v2:00464",
+    "source_book_id": 1009,
+    "expected_book_ids": [
+      1009
+    ],
+    "query_ar": "ما المقصود بالحساب اصطلاحًا في سياق الحديث عن جزاء الأعمال؟",
+    "answer_span": "تعريف الله الخلائق مقادير الجزاء على أعمالهم، وتذكيره إياهم ما قد نسوه",
+    "gold_terms": [
+      "تعريف الله الخلائق مقادير الجزاء على أعمالهم، وتذكيره إياهم ما قد نسوه"
+    ],
+    "style": "factual",
+    "expected_page": 309,
+    "heading": "قوله: ونؤمن بالبعث، وجزاء الأعمال يوم القيامة، والعرض، والحساب، وقراءة الكتاب، والثواب، والعقاب، والصراط، والميزان",
+    "status": "draft_v3_generated",
+    "query_norm": "ما المقصود بالحساب اصطلاحا في سياق الحديث عن جزاء الأعمال؟",
+    "query_id": "q104"
+  },
+  {
+    "source_chunk_id": "1220:c450v2:00000",
+    "source_book_id": 1220,
+    "expected_book_ids": [
+      1220
+    ],
+    "query_ar": "ماذا قال الإمام أبو حنيفة عن أهمية السنة في فهم القرآن؟",
+    "answer_span": "لولا السنة ما فهم أحد منا القرآن.",
+    "gold_terms": [
+      "لولا السنة ما فهم أحد منا القرآن."
+    ],
+    "style": "factual",
+    "expected_page": 5,
+    "heading": "مقدمة التحقيق",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا قال الإمام أبو حنيفة عن أهمية السنة في فهم القرآن؟",
+    "query_id": "q105"
+  },
+  {
+    "source_chunk_id": "1220:c450v2:00889",
+    "source_book_id": 1220,
+    "expected_book_ids": [
+      1220
+    ],
+    "query_ar": "كيف ردّت عائشة على من قال إن الميت يعذب ببكاء الحي؟",
+    "answer_span": "غفر الله لأبي عبد الرحمن، أما إنه لم يكذب، ولكنه نسي أو أخطأ",
+    "gold_terms": [
+      "غفر الله لأبي عبد الرحمن، أما إنه لم يكذب، ولكنه نسي أو أخطأ"
+    ],
+    "style": "paraphrase",
+    "expected_page": 490,
+    "heading": "٢٥ - باب ما جاء في الرخصة في البكاء على الميت",
+    "status": "draft_v3_generated",
+    "query_norm": "كيف ردت عائشة على من قال إن الميت يعذب ببكاء الحي؟",
+    "query_id": "q106"
+  },
+  {
+    "source_chunk_id": "1220:c450v2:01335",
+    "source_book_id": 1220,
+    "expected_book_ids": [
+      1220
+    ],
+    "query_ar": "من هم الثلاثة الذين أخبر النبي أن عونهم حق على الله؟",
+    "answer_span": "ثلاثة حق على الله عونهم: المجاهد في سبيل الله، والمكاتب الذي يريد الأداء، والناكح الذي يريد العفاف",
+    "gold_terms": [
+      "ثلاثة حق على الله عونهم: المجاهد في سبيل الله، والمكاتب الذي يريد الأداء، والناكح الذي يريد العفاف"
+    ],
+    "style": "paraphrase",
+    "expected_page": 462,
+    "heading": "٢٠ - باب ما جاء في المجاهد والمكاتب والناكح وعون الله إياهم",
+    "status": "draft_v3_generated",
+    "query_norm": "من هم الثلاثة الذين أخبر النبي أن عونهم حق على الله؟",
+    "query_id": "q107"
+  },
+  {
+    "source_chunk_id": "1220:c450v2:01766",
+    "source_book_id": 1220,
+    "expected_book_ids": [
+      1220
+    ],
+    "query_ar": "ما نوع الخبز الذي كان أكثر ما يأكله أهل بيت النبي؟",
+    "answer_span": "كان أكثر خبزهم خبز الشعير",
+    "gold_terms": [
+      "كان أكثر خبزهم خبز الشعير"
+    ],
+    "style": "factual",
+    "expected_page": 379,
+    "heading": "٢٨ - باب ما جاء في معيشة النبي ﷺ وأهله",
+    "status": "draft_v3_generated",
+    "query_norm": "ما نوع الخبز الذي كان أكثر ما يأكله أهل بيت النبي؟",
+    "query_id": "q108"
+  },
+  {
+    "source_chunk_id": "1220:c450v2:02239",
+    "source_book_id": 1220,
+    "expected_book_ids": [
+      1220
+    ],
+    "query_ar": "ما معنى ورود الناس النار كما ورد في حديث عبد الله بن مسعود؟",
+    "answer_span": "يرد الناس النار، ثم يصدرون عنها بأعمالهم",
+    "gold_terms": [
+      "يرد الناس النار، ثم يصدرون عنها بأعمالهم"
+    ],
+    "style": "paraphrase",
+    "expected_page": 379,
+    "heading": "٢٠ - ومن سورة مريم",
+    "status": "draft_v3_generated",
+    "query_norm": "ما معنى ورود الناس النار كما ورد في حديث عبد الله بن مسعود؟",
+    "query_id": "q109"
+  },
+  {
+    "source_chunk_id": "1680:c450v2:00002",
+    "source_book_id": 1680,
+    "expected_book_ids": [
+      1680
+    ],
+    "query_ar": "لماذا تُركت الإحالات إلى مصادر كانت مخطوطة ثم صارت مطبوعة من دون تعديل؟",
+    "answer_span": "أبقيت كما كانت عليه لسهولة الاهتداء إلى مواضعها بعد الطباعة",
+    "gold_terms": [
+      "أبقيت كما كانت عليه لسهولة الاهتداء إلى مواضعها بعد الطباعة"
+    ],
+    "style": "paraphrase",
+    "expected_page": 10,
+    "heading": "المقدمة",
+    "status": "draft_v3_generated",
+    "query_norm": "لماذا تركت الإحالات إلى مصادر كانت مخطوطة ثم صارت مطبوعة من دون تعديل؟",
+    "query_id": "q110"
+  },
+  {
+    "source_chunk_id": "1680:c450v2:00860",
+    "source_book_id": 1680,
+    "expected_book_ids": [
+      1680
+    ],
+    "query_ar": "هل يجوز للمعتكف شراء ما يحتاجه إذا لم يوجد من يشتريه له؟",
+    "answer_span": "لا بأس أن يشتري الشيء إذا لم يكن له من يشتري له، ولا يصيرها تجارة",
+    "gold_terms": [
+      "لا بأس أن يشتري الشيء إذا لم يكن له من يشتري له، ولا يصيرها تجارة"
+    ],
+    "style": "factual",
+    "expected_page": 1350,
+    "heading": "[٧٨٧-١] قلت: سئل سفيان عن المعتكف٢ يشتري ويبيع؟.",
+    "status": "draft_v3_generated",
+    "query_norm": "هل يجوز للمعتكف شراء ما يحتاجه إذا لم يوجد من يشتريه له؟",
+    "query_id": "q111"
+  },
+  {
+    "source_chunk_id": "1680:c450v2:01650",
+    "source_book_id": 1680,
+    "expected_book_ids": [
+      1680
+    ],
+    "query_ar": "إذا حلف شخص ألا يأكل طعامًا معينًا ولا يلبس ثوبًا معينًا ولا يدخل بيتًا معينًا، فكم كفارة تلزمه؟",
+    "answer_span": "كل هذا كفارة واحدة، لأنه في شيء واحد نسقا واحدا.",
+    "gold_terms": [
+      "كل هذا كفارة واحدة، لأنه في شيء واحد نسقا واحدا."
+    ],
+    "style": "factual",
+    "expected_page": 2467,
+    "heading": "[١٧٦٧-] (قلت: رجل قال) :٤ والله لا آكل هذا الطعام، ولا ألبس هذا الثوب، ولا أدخل",
+    "status": "draft_v3_generated",
+    "query_norm": "إذا حلف شخص ألا يأكل طعاما معينا ولا يلبس ثوبا معينا ولا يدخل بيتا معينا، فكم كفارة تلزمه؟",
+    "query_id": "q112"
+  },
+  {
+    "source_chunk_id": "1680:c450v2:02460",
+    "source_book_id": 1680,
+    "expected_book_ids": [
+      1680
+    ],
+    "query_ar": "هل تكون المحاربة بالكوفة عند سفيان؟",
+    "answer_span": "لا تكون المحاربة بالكوفة",
+    "gold_terms": [
+      "لا تكون المحاربة بالكوفة"
+    ],
+    "style": "factual",
+    "expected_page": 3698,
+    "heading": "[٢٦٩٩-] قلت: قال سفيان: لا تكون المحاربة بالكوفة، تكون خارجا ٢ عنها.",
+    "status": "draft_v3_generated",
+    "query_norm": "هل تكون المحاربة بالكوفة عند سفيان؟",
+    "query_id": "q113"
+  },
+  {
+    "source_chunk_id": "1:c450v2:00000",
+    "source_book_id": 1,
+    "expected_book_ids": [
+      1
+    ],
+    "query_ar": "ما سبب إرسال الإمام عبد العزيز بن سعود لعالم من لديه إلى مكة؟",
+    "answer_span": "يطلب منه أن يرسل إليه من العلماء لديه من يناظر علماء الحرم",
+    "gold_terms": [
+      "يطلب منه أن يرسل إليه من العلماء لديه من يناظر علماء الحرم"
+    ],
+    "style": "factual",
+    "expected_page": 3,
+    "heading": "تقريظ الشيخ العلامة الجليل صالح بن إبراهيم البليهي",
+    "status": "draft_v3_generated",
+    "query_norm": "ما سبب إرسال الإمام عبد العزيز بن سعود لعالم من لديه إلى مكة؟",
+    "query_id": "q114"
+  },
+  {
+    "source_chunk_id": "1:c450v2:00016",
+    "source_book_id": 1,
+    "expected_book_ids": [
+      1
+    ],
+    "query_ar": "ما الذي شرعه الله ورسوله ﷺ عند زيارة القبور؟",
+    "answer_span": "تذكرة الآخرة، والإحسان إلى الميت بالدعاء له، والترحم عليه، والإستغفار له، وسؤال العافية",
+    "gold_terms": [
+      "تذكرة الآخرة، والإحسان إلى الميت بالدعاء له، والترحم عليه، والإستغفار له، وسؤال العافية"
+    ],
+    "style": "factual",
+    "expected_page": 31,
+    "heading": "المسألة الأولى [ما قولكم فيمن دعا نبيا أو وليا واستغاث بهم في تفريج الكربات",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي شرعه الله ورسوله ﷺ عند زيارة القبور؟",
+    "query_id": "q115"
+  },
+  {
+    "source_chunk_id": "1:c450v2:00031",
+    "source_book_id": 1,
+    "expected_book_ids": [
+      1
+    ],
+    "query_ar": "ما الذي كان يقصده المشركون من عبادة من عبدوهم، بحسب ما ورد في النص؟",
+    "answer_span": "ما أرادوا ممن عبدوا إلا التقرب إلى الله وطلب شفاعتهم عند الله",
+    "gold_terms": [
+      "ما أرادوا ممن عبدوا إلا التقرب إلى الله وطلب شفاعتهم عند الله"
+    ],
+    "style": "factual",
+    "expected_page": 46,
+    "heading": "المسألة الأولى [ما قولكم فيمن دعا نبيا أو وليا واستغاث بهم في تفريج الكربات",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي كان يقصده المشركون من عبادة من عبدوهم، بحسب ما ورد في النص؟",
+    "query_id": "q116"
+  },
+  {
+    "source_chunk_id": "1:c450v2:00053",
+    "source_book_id": 1,
+    "expected_book_ids": [
+      1
+    ],
+    "query_ar": "لماذا لا يُكتفى بقول «لا إله إلا الله» في عصمة غير مشركي العرب ممن يقرّون بالتوحيد؟",
+    "answer_span": "إذا كان يقولها في كفره وهي من اعتقاده",
+    "gold_terms": [
+      "إذا كان يقولها في كفره وهي من اعتقاده"
+    ],
+    "style": "factual",
+    "expected_page": 72,
+    "heading": "المسألة الثانية [من قال لا إله إلا الله، محمد رسول الله، ولم يصل، ولم يزك هل يكون مؤمنا]",
+    "status": "draft_v3_generated",
+    "query_norm": "لماذا لا يكتفى بقول «لا إله إلا الله» في عصمة غير مشركي العرب ممن يقرون بالتوحيد؟",
+    "query_id": "q117"
+  },
+  {
+    "source_chunk_id": "2111:c450v2:00000",
+    "source_book_id": 2111,
+    "expected_book_ids": [
+      2111
+    ],
+    "query_ar": "إذا تغيّرت رائحة الماء بسبب ميتة أو طير وقع فيه فهل يجوز الوضوء منه؟",
+    "answer_span": "فلا يعجبني أن يتوضأ منه",
+    "gold_terms": [
+      "فلا يعجبني أن يتوضأ منه"
+    ],
+    "style": "paraphrase",
+    "expected_page": 3,
+    "heading": "باب ماء الوضوء يصيب الثوب",
+    "status": "draft_v3_generated",
+    "query_norm": "إذا تغيرت رائحة الماء بسبب ميتة أو طير وقع فيه فهل يجوز الوضوء منه؟",
+    "query_id": "q118"
+  },
+  {
+    "source_chunk_id": "2111:c450v2:00065",
+    "source_book_id": 2111,
+    "expected_book_ids": [
+      2111
+    ],
+    "query_ar": "ماذا يُفعل بمن يموت في البحر إذا لم يتيسر الوصول إلى أرض لدفنه؟",
+    "answer_span": "يغسل ويحنط ويكفن ويجعل في رجله شيء ثقيل ويصلى عليه ويطرح في الماء",
+    "gold_terms": [
+      "يغسل ويحنط ويكفن ويجعل في رجله شيء ثقيل ويصلى عليه ويطرح في الماء"
+    ],
+    "style": "factual",
+    "expected_page": 134,
+    "heading": "كتاب الجنائز",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا يفعل بمن يموت في البحر إذا لم يتيسر الوصول إلى أرض لدفنه؟",
+    "query_id": "q119"
+  },
+  {
+    "source_chunk_id": "2111:c450v2:00115",
+    "source_book_id": 2111,
+    "expected_book_ids": [
+      2111
+    ],
+    "query_ar": "عندي أرض أستغلّها كل سنة بما يكفيني، فهل أبيعها وأحج بثمنها؟",
+    "answer_span": "فأما ان يكون قوته فلا اراه",
+    "gold_terms": [
+      "فأما ان يكون قوته فلا اراه"
+    ],
+    "style": "paraphrase",
+    "expected_page": 231,
+    "heading": "سئل عمن له ما يقوم بقوته كل سنة هل يبيعه ويحج به",
+    "status": "draft_v3_generated",
+    "query_norm": "عندي أرض أستغلها كل سنة بما يكفيني، فهل أبيعها وأحج بثمنها؟",
+    "query_id": "q120"
+  },
+  {
+    "source_chunk_id": "2111:c450v2:00170",
+    "source_book_id": 2111,
+    "expected_book_ids": [
+      2111
+    ],
+    "query_ar": "إذا اشترى رجل جارية وابنتها، ثم وطئ الابنة وأعتقها، فهل يجوز له أن يطأ الأم بعد إعتاق البنت؟",
+    "answer_span": "فقال لا وكرهه ولم يرخص فيه",
+    "gold_terms": [
+      "فقال لا وكرهه ولم يرخص فيه"
+    ],
+    "style": "factual",
+    "expected_page": 349,
+    "heading": "باب الجمع بين امرأة الرجل وابنته من غيرها",
+    "status": "draft_v3_generated",
+    "query_norm": "إذا اشترى رجل جارية وابنتها، ثم وطئ الابنة وأعتقها، فهل يجوز له أن يطأ الأم بعد إعتاق البنت؟",
+    "query_id": "q121"
+  },
+  {
+    "source_chunk_id": "3016:c450v2:00022",
+    "source_book_id": 3016,
+    "expected_book_ids": [
+      3016
+    ],
+    "query_ar": "متى يجوز حذف ما يُتعجَّب منه في أسلوب التعجب؟",
+    "answer_span": "إن كان عند الحذف معناه يضح",
+    "gold_terms": [
+      "إن كان عند الحذف معناه يضح"
+    ],
+    "style": "factual",
+    "expected_page": 42,
+    "heading": "التعجب",
+    "status": "draft_v3_generated",
+    "query_norm": "متى يجوز حذف ما يتعجب منه في أسلوب التعجب؟",
+    "query_id": "q122"
+  },
+  {
+    "source_chunk_id": "3016:c450v2:00033",
+    "source_book_id": 3016,
+    "expected_book_ids": [
+      3016
+    ],
+    "query_ar": "ما علامة التأنيث؟",
+    "answer_span": "علامة التأنيث تاء أو ألف",
+    "gold_terms": [
+      "علامة التأنيث تاء أو ألف"
+    ],
+    "style": "factual",
+    "expected_page": 62,
+    "heading": "التأنيث",
+    "status": "draft_v3_generated",
+    "query_norm": "ما علامة التأنيث؟",
+    "query_id": "q123"
+  },
+  {
+    "source_chunk_id": "305:c450v2:00000",
+    "source_book_id": 305,
+    "expected_book_ids": [
+      305
+    ],
+    "query_ar": "ما حكم من قال إن القرآن مخلوق بحسب ما ورد في النص؟",
+    "answer_span": "من قال: القرآن مخلوق فهو عندنا كافر",
+    "gold_terms": [
+      "من قال: القرآن مخلوق فهو عندنا كافر"
+    ],
+    "style": "factual",
+    "expected_page": 101,
+    "heading": "السنة لعبد الله بن أحمد",
+    "status": "draft_v3_generated",
+    "query_norm": "ما حكم من قال إن القرآن مخلوق بحسب ما ورد في النص؟",
+    "query_id": "q124"
+  },
+  {
+    "source_chunk_id": "305:c450v2:00072",
+    "source_book_id": 305,
+    "expected_book_ids": [
+      305
+    ],
+    "query_ar": "ماذا يحدث لأهل الجنة بعد أن يجلسوا على الكثيب يوم الجمعة؟",
+    "answer_span": "فيتجلى لهم ربهم ﷿ حتى ينظروا إلى وجهه ﷿",
+    "gold_terms": [
+      "فيتجلى لهم ربهم ﷿ حتى ينظروا إلى وجهه ﷿"
+    ],
+    "style": "factual",
+    "expected_page": 250,
+    "heading": "سئل عما جحدت الجهمية الضلال من رؤية الرب تعالى يوم القيامة \" رأيت أبي ﵀ يصحح الأحاديث التي تروى عن النبي ﷺ في الرؤية ويذهب إليها وجمعها أبي ﵀ في كتاب وحدثنا بها \"",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا يحدث لأهل الجنة بعد أن يجلسوا على الكثيب يوم الجمعة؟",
+    "query_id": "q125"
+  },
+  {
+    "source_chunk_id": "305:c450v2:00148",
+    "source_book_id": 305,
+    "expected_book_ids": [
+      305
+    ],
+    "query_ar": "ماذا قال طاوس للرجلين اللذين وجدهما يتجادلان في القدر؟",
+    "answer_span": "يرحمكما الله، تجادلان في حكم الله ﷿؟",
+    "gold_terms": [
+      "يرحمكما الله، تجادلان في حكم الله ﷿؟"
+    ],
+    "style": "factual",
+    "expected_page": 414,
+    "heading": "سئل عن القدرية والصلاة خلفهم وما جاء فيهم سمعت أبي ﵀ يقول: \" لا يصلى خلف القدرية والمعتزلة والجهمية \" سألت أبي مرة أخرى عن الصلاة، خلف القدري فقال: \" إن كان ممن يخاصم فيه ويدعو إليه فلا نصلي خلفه \" سمعت أبي ﵀، وسأله علي بن الجهم عن من",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا قال طاوس للرجلين اللذين وجدهما يتجادلان في القدر؟",
+    "query_id": "q126"
+  },
+  {
+    "source_chunk_id": "305:c450v2:00220",
+    "source_book_id": 305,
+    "expected_book_ids": [
+      305
+    ],
+    "query_ar": "كم بابًا للقصر الذي وُصف بأنه درة مجوفة؟",
+    "answer_span": "فيها سبعون بابا",
+    "gold_terms": [
+      "فيها سبعون بابا"
+    ],
+    "style": "factual",
+    "expected_page": 520,
+    "heading": "الآيات التي يحتج بها على الجهمية من القرآن وجدت في كتاب أبي بخط يده مما يحتج به على الجهمية من القرآن الكريم في سورة البقرة إن الذين يكتمون ما أنزل الله من الكتاب ويشترون به ثمنا قليلا أولئك ما يأكلون في بطونهم إلا النار ولا يكلمهم الله يوم القيامة ولا",
+    "status": "draft_v3_generated",
+    "query_norm": "كم بابا للقصر الذي وصف بأنه درة مجوفة؟",
+    "query_id": "q127"
+  },
+  {
+    "source_chunk_id": "3264:c450v2:00000",
+    "source_book_id": 3264,
+    "expected_book_ids": [
+      3264
+    ],
+    "query_ar": "عندما يشير النص إلى «السبعة»، فمن المقصود بهم؟",
+    "answer_span": "أحمد والبخاري ومسلم وأبو داود والترمذي والنسائي وابن ماجة",
+    "gold_terms": [
+      "أحمد والبخاري ومسلم وأبو داود والترمذي والنسائي وابن ماجة"
+    ],
+    "style": "paraphrase",
+    "expected_page": null,
+    "heading": "مقدمة المؤلف",
+    "status": "draft_v3_generated",
+    "query_norm": "عندما يشير النص إلى «السبعة»، فمن المقصود بهم؟",
+    "query_id": "q128"
+  },
+  {
+    "source_chunk_id": "3264:c450v2:00102",
+    "source_book_id": 3264,
+    "expected_book_ids": [
+      3264
+    ],
+    "query_ar": "بحسب ما ذكره الكاتب، أين يمكن أن يكون الخطأ في هذا الإسناد؟",
+    "answer_span": "إما من الناسخ أو من الطابع وذلك بسقوط الجعفي، وإما من شيخ الطحاوي",
+    "gold_terms": [
+      "إما من الناسخ أو من الطابع وذلك بسقوط الجعفي، وإما من شيخ الطحاوي"
+    ],
+    "style": "paraphrase",
+    "expected_page": 100,
+    "heading": "محل سجود السهو بعد السلام",
+    "status": "draft_v3_generated",
+    "query_norm": "بحسب ما ذكره الكاتب، أين يمكن أن يكون الخطأ في هذا الإسناد؟",
+    "query_id": "q129"
+  },
+  {
+    "source_chunk_id": "3264:c450v2:00206",
+    "source_book_id": 3264,
+    "expected_book_ids": [
+      3264
+    ],
+    "query_ar": "ماذا قال النبي ﷺ عن بعض الناس الذين صاموا بعد أن شرب في السفر؟",
+    "answer_span": "أولئك العصاة, أولئك العصاة",
+    "gold_terms": [
+      "أولئك العصاة, أولئك العصاة"
+    ],
+    "style": "factual",
+    "expected_page": 195,
+    "heading": "حكم المسافر الصائم",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا قال النبي ﷺ عن بعض الناس الذين صاموا بعد أن شرب في السفر؟",
+    "query_id": "q130"
+  },
+  {
+    "source_chunk_id": "3264:c450v2:00406",
+    "source_book_id": 3264,
+    "expected_book_ids": [
+      3264
+    ],
+    "query_ar": "ما الحكم الذي ورد بشأن تغريم السارق إذا أُقيم عليه الحد؟",
+    "answer_span": "لا يغرم السارق إذا أقيم عليه الحد",
+    "gold_terms": [
+      "لا يغرم السارق إذا أقيم عليه الحد"
+    ],
+    "style": "factual",
+    "expected_page": 378,
+    "heading": "اعتراف السارق",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الحكم الذي ورد بشأن تغريم السارق إذا أقيم عليه الحد؟",
+    "query_id": "q131"
+  },
+  {
+    "source_chunk_id": "3276:c450v2:00001",
+    "source_book_id": 3276,
+    "expected_book_ids": [
+      3276
+    ],
+    "query_ar": "ماذا يتحقق لمن أخذ بمحجة الشريعة وداوم عليها؟",
+    "answer_span": "أمن في دينه التبعة في العاجلة والآجلة",
+    "gold_terms": [
+      "أمن في دينه التبعة في العاجلة والآجلة"
+    ],
+    "style": "factual",
+    "expected_page": 7,
+    "heading": "نجاة المتبعين وهلاك المعرضين",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا يتحقق لمن أخذ بمحجة الشريعة وداوم عليها؟",
+    "query_id": "q132"
+  },
+  {
+    "source_chunk_id": "3276:c450v2:00215",
+    "source_book_id": 3276,
+    "expected_book_ids": [
+      3276
+    ],
+    "query_ar": "ماذا يقول الله سبحانه عندما ينزل إلى سماء الدنيا في حديث جبير بن مطعم عن النبي ﷺ؟",
+    "answer_span": "هل من سائل فأعطيه؟ هل من مستغفر فأغفر له؟",
+    "gold_terms": [
+      "هل من سائل فأعطيه؟ هل من مستغفر فأغفر له؟"
+    ],
+    "style": "factual",
+    "expected_page": 490,
+    "heading": "جبير بن مطعم",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا يقول الله سبحانه عندما ينزل إلى سماء الدنيا في حديث جبير بن مطعم عن النبي ﷺ؟",
+    "query_id": "q133"
+  },
+  {
+    "source_chunk_id": "3276:c450v2:00411",
+    "source_book_id": 3276,
+    "expected_book_ids": [
+      3276
+    ],
+    "query_ar": "كم سنة قضى النبي ﷺ يتبع الحاج في مواسمهم داعيًا إلى الله قبل أن يجد من ينصره من أهل يثرب؟",
+    "answer_span": "مكث عشر سنين يتبع الحاج في منازلهم في الموسم بمجنة، وعكاظ ومنازلهم بمنى",
+    "gold_terms": [
+      "مكث عشر سنين يتبع الحاج في منازلهم في الموسم بمجنة، وعكاظ ومنازلهم بمنى"
+    ],
+    "style": "factual",
+    "expected_page": 841,
+    "heading": "سياق ما روى النبي ﷺ في ابتداء الوحي، وصفته، وأنه بعث وأنزل إليه وله أربعون سنة",
+    "status": "draft_v3_generated",
+    "query_norm": "كم سنة قضى النبي ﷺ يتبع الحاج في مواسمهم داعيا إلى الله قبل أن يجد من ينصره من أهل يثرب؟",
+    "query_id": "q134"
+  },
+  {
+    "source_chunk_id": "3276:c450v2:00619",
+    "source_book_id": 3276,
+    "expected_book_ids": [
+      3276
+    ],
+    "query_ar": "ماذا وجدوا في قبر صاحبهم حين عادوا لنبشه؟",
+    "answer_span": "فوجدناه قد جمع عنقه ويداه ورجلاه في حلقة الفأس",
+    "gold_terms": [
+      "فوجدناه قد جمع عنقه ويداه ورجلاه في حلقة الفأس"
+    ],
+    "style": "factual",
+    "expected_page": 1216,
+    "heading": "سياق ما روي بما أرى الله أو أسمع من عذاب القبر في الصحابة والتابعين، ومن بعدهم؛ ليزدادوا إيمانا وعلى ربهم يتوكلون",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا وجدوا في قبر صاحبهم حين عادوا لنبشه؟",
+    "query_id": "q135"
+  },
+  {
+    "source_chunk_id": "3543:c450v2:00000",
+    "source_book_id": 3543,
+    "expected_book_ids": [
+      3543
+    ],
+    "query_ar": "كم كان مقدار الجوائز المالية التي أعلنت عنها الرابطة في المؤتمر الإسلامي الأول للسيرة النبوية؟",
+    "answer_span": "مائة وخمسون ألف ريال سعودي",
+    "gold_terms": [
+      "مائة وخمسون ألف ريال سعودي"
+    ],
+    "style": "factual",
+    "expected_page": 1,
+    "heading": "كلمة معالي الشيخ محمد علي الحركان الأمين العام لرابطة العالم الإسلامي",
+    "status": "draft_v3_generated",
+    "query_norm": "كم كان مقدار الجوائز المالية التي أعلنت عنها الرابطة في المؤتمر الإسلامي الأول للسيرة النبوية؟",
+    "query_id": "q136"
+  },
+  {
+    "source_chunk_id": "3543:c450v2:00124",
+    "source_book_id": 3543,
+    "expected_book_ids": [
+      3543
+    ],
+    "query_ar": "كم يومًا أقام النبي صلى الله عليه وسلم بين أهل الطائف؟",
+    "answer_span": "وأقام رسول الله ﷺ بين أهل الطائف عشرة أيام",
+    "gold_terms": [
+      "وأقام رسول الله ﷺ بين أهل الطائف عشرة أيام"
+    ],
+    "style": "factual",
+    "expected_page": 113,
+    "heading": "المرحلة الثالثة دعوة الإسلام خارج مكة",
+    "status": "draft_v3_generated",
+    "query_norm": "كم يوما أقام النبي صلى الله عليه وسلم بين أهل الطائف؟",
+    "query_id": "q137"
+  },
+  {
+    "source_chunk_id": "3543:c450v2:00248",
+    "source_book_id": 3543,
+    "expected_book_ids": [
+      3543
+    ],
+    "query_ar": "في أي يوم عسكر جيش مكة قريبًا من جبل أحد؟",
+    "answer_span": "فعسكر هناك يوم الجمعة السادس من شهر شوال سنة ثلاث من الهجرة.",
+    "gold_terms": [
+      "فعسكر هناك يوم الجمعة السادس من شهر شوال سنة ثلاث من الهجرة."
+    ],
+    "style": "factual",
+    "expected_page": 226,
+    "heading": "استعداد المسلمين للطوارئ: / الجيش المكي إلى أسوار المدينة:",
+    "status": "draft_v3_generated",
+    "query_norm": "في أي يوم عسكر جيش مكة قريبا من جبل أحد؟",
+    "query_id": "q138"
+  },
+  {
+    "source_chunk_id": "3543:c450v2:00381",
+    "source_book_id": 3543,
+    "expected_book_ids": [
+      3543
+    ],
+    "query_ar": "كم بلغ عدد قتلى اليهود في معارك خيبر؟",
+    "answer_span": "فعددهم ثلاثة وتسعون قتيلا",
+    "gold_terms": [
+      "فعددهم ثلاثة وتسعون قتيلا"
+    ],
+    "style": "factual",
+    "expected_page": 345,
+    "heading": "قتلى الفريقين في معارك خيبر",
+    "status": "draft_v3_generated",
+    "query_norm": "كم بلغ عدد قتلى اليهود في معارك خيبر؟",
+    "query_id": "q139"
+  },
+  {
+    "source_chunk_id": "36:c450v2:00000",
+    "source_book_id": 36,
+    "expected_book_ids": [
+      36
+    ],
+    "query_ar": "ما الخطر الذي تحمله الدعاوى المطالبة بنشر العامية تكلّمًا وكتابةً؟",
+    "answer_span": "أن تقطع صلة الأمة بكتاب ربها",
+    "gold_terms": [
+      "أن تقطع صلة الأمة بكتاب ربها"
+    ],
+    "style": "paraphrase",
+    "expected_page": 5,
+    "heading": "مقدمة التحقيق",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الخطر الذي تحمله الدعاوى المطالبة بنشر العامية تكلما وكتابة؟",
+    "query_id": "q140"
+  },
+  {
+    "source_chunk_id": "36:c450v2:00302",
+    "source_book_id": 36,
+    "expected_book_ids": [
+      36
+    ],
+    "query_ar": "ما الذي يترتب على من فاته الوقوف بعرفة حتى طلع فجر يوم النحر؟",
+    "answer_span": "يتحلل بعمل العمرة، وعليه القضاء من قابل والفدية",
+    "gold_terms": [
+      "يتحلل بعمل العمرة، وعليه القضاء من قابل والفدية"
+    ],
+    "style": "factual",
+    "expected_page": 225,
+    "heading": "١٩٦",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي يترتب على من فاته الوقوف بعرفة حتى طلع فجر يوم النحر؟",
+    "query_id": "q141"
+  },
+  {
+    "source_chunk_id": "36:c450v2:00480",
+    "source_book_id": 36,
+    "expected_book_ids": [
+      36
+    ],
+    "query_ar": "ما العلة التي اعتبرها الشافعي في القول الجديد لإثبات الربا؟",
+    "answer_span": "يثبت فيها الربا بوصف الطعم",
+    "gold_terms": [
+      "يثبت فيها الربا بوصف الطعم"
+    ],
+    "style": "factual",
+    "expected_page": 342,
+    "heading": "٢٧٥",
+    "status": "draft_v3_generated",
+    "query_norm": "ما العلة التي اعتبرها الشافعي في القول الجديد لإثبات الربا؟",
+    "query_id": "q142"
+  },
+  {
+    "source_chunk_id": "36:c450v2:00935",
+    "source_book_id": 36,
+    "expected_book_ids": [
+      36
+    ],
+    "query_ar": "كيف تُفسَّر حالة المنافقين المترددين بين الكفر والإيمان؟",
+    "answer_span": "أي: مترددين متحيرين بين الكفر والإيمان",
+    "gold_terms": [
+      "أي: مترددين متحيرين بين الكفر والإيمان"
+    ],
+    "style": "paraphrase",
+    "expected_page": 302,
+    "heading": "١٤٢",
+    "status": "draft_v3_generated",
+    "query_norm": "كيف تفسر حالة المنافقين المترددين بين الكفر والإيمان؟",
+    "query_id": "q143"
+  },
+  {
+    "source_chunk_id": "36:c450v2:01369",
+    "source_book_id": 36,
+    "expected_book_ids": [
+      36
+    ],
+    "query_ar": "بأي اسم سمّى آدم وحواء ولدهما عندما خوّفهما الشيطان من موته؟",
+    "answer_span": "فسمياه عبد الحارث",
+    "gold_terms": [
+      "فسمياه عبد الحارث"
+    ],
+    "style": "factual",
+    "expected_page": 312,
+    "heading": "١٨٩",
+    "status": "draft_v3_generated",
+    "query_norm": "بأي اسم سمى آدم وحواء ولدهما عندما خوفهما الشيطان من موته؟",
+    "query_id": "q144"
+  },
+  {
+    "source_chunk_id": "37:c450v2:00000",
+    "source_book_id": 37,
+    "expected_book_ids": [
+      37
+    ],
+    "query_ar": "ما سبب اعتماد أبناء المؤلف للطبعة التي حققها عبد الرحمن بن معلا اللويحق؟",
+    "answer_span": "أن هذا العمل قد سلم من عوار الأعمال السابقة",
+    "gold_terms": [
+      "أن هذا العمل قد سلم من عوار الأعمال السابقة"
+    ],
+    "style": "factual",
+    "expected_page": 5,
+    "heading": "مقدمة أبناء المؤلف",
+    "status": "draft_v3_generated",
+    "query_norm": "ما سبب اعتماد أبناء المؤلف للطبعة التي حققها عبد الرحمن بن معلا اللويحق؟",
+    "query_id": "q145"
+  },
+  {
+    "source_chunk_id": "37:c450v2:00153",
+    "source_book_id": 37,
+    "expected_book_ids": [
+      37
+    ],
+    "query_ar": "بماذا اكتفى المشركون حين أمروا باتباع ما أنزل الله؟",
+    "answer_span": "اكتفوا بتقليد الآباء",
+    "gold_terms": [
+      "اكتفوا بتقليد الآباء"
+    ],
+    "style": "factual",
+    "expected_page": 81,
+    "heading": "١٧٠",
+    "status": "draft_v3_generated",
+    "query_norm": "بماذا اكتفى المشركون حين أمروا باتباع ما أنزل الله؟",
+    "query_id": "q146"
+  },
+  {
+    "source_chunk_id": "37:c450v2:00237",
+    "source_book_id": 37,
+    "expected_book_ids": [
+      37
+    ],
+    "query_ar": "ما الذي تُبنى عليه مضاعفة الله للمنفقين في سبيله؟",
+    "answer_span": "بحسب حال المنفق وإخلاصه وصدقه وبحسب حال النفقة وحلها ونفعها ووقوعها موقعها",
+    "gold_terms": [
+      "بحسب حال المنفق وإخلاصه وصدقه وبحسب حال النفقة وحلها ونفعها ووقوعها موقعها"
+    ],
+    "style": "factual",
+    "expected_page": 112,
+    "heading": "٢٦١",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي تبنى عليه مضاعفة الله للمنفقين في سبيله؟",
+    "query_id": "q147"
+  },
+  {
+    "source_chunk_id": "37:c450v2:00464",
+    "source_book_id": 37,
+    "expected_book_ids": [
+      37
+    ],
+    "query_ar": "ما الشرطان اللذان ذكرهما النص ليشترطا في الحاكم؟",
+    "answer_span": "يشترط في الحاكم (١) العلم والعدل",
+    "gold_terms": [
+      "يشترط في الحاكم (١) العلم والعدل"
+    ],
+    "style": "factual",
+    "expected_page": 199,
+    "heading": "١٠٥",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الشرطان اللذان ذكرهما النص ليشترطا في الحاكم؟",
+    "query_id": "q148"
+  },
+  {
+    "source_chunk_id": "37:c450v2:00671",
+    "source_book_id": 37,
+    "expected_book_ids": [
+      37
+    ],
+    "query_ar": "هل الدم الذي يبقى في اللحم والعروق بعد الذبح حلال؟",
+    "answer_span": "الدم الذي يبقى في اللحم والعروق بعد الذبح، أنه حلال طاهر",
+    "gold_terms": [
+      "الدم الذي يبقى في اللحم والعروق بعد الذبح، أنه حلال طاهر"
+    ],
+    "style": "factual",
+    "expected_page": 277,
+    "heading": "١٤٥",
+    "status": "draft_v3_generated",
+    "query_norm": "هل الدم الذي يبقى في اللحم والعروق بعد الذبح حلال؟",
+    "query_id": "q149"
+  },
+  {
+    "source_chunk_id": "37:c450v2:01014",
+    "source_book_id": 37,
+    "expected_book_ids": [
+      37
+    ],
+    "query_ar": "ماذا كان يقصد يوسف بقوله «توفني مسلما»، وهل كان يستعجل الموت؟",
+    "answer_span": "أي: أدم علي الإسلام وثبتني عليه حتى توفاني عليه، ولم يكن هذا دعاء باستعجال الموت",
+    "gold_terms": [
+      "أي: أدم علي الإسلام وثبتني عليه حتى توفاني عليه، ولم يكن هذا دعاء باستعجال الموت"
+    ],
+    "style": "paraphrase",
+    "expected_page": 406,
+    "heading": "١٠٢",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا كان يقصد يوسف بقوله «توفني مسلما»، وهل كان يستعجل الموت؟",
+    "query_id": "q150"
+  },
+  {
+    "source_chunk_id": "4122:c450v2:00032",
+    "source_book_id": 4122,
+    "expected_book_ids": [
+      4122
+    ],
+    "query_ar": "من يُقصد بالرقاب ضمن مستحقي الزكاة؟",
+    "answer_span": "وهم المكاتبون ويفك منها الأسير المسلم",
+    "gold_terms": [
+      "وهم المكاتبون ويفك منها الأسير المسلم"
+    ],
+    "style": "factual",
+    "expected_page": 78,
+    "heading": "باب أهل الزكاة",
+    "status": "draft_v3_generated",
+    "query_norm": "من يقصد بالرقاب ضمن مستحقي الزكاة؟",
+    "query_id": "q151"
+  },
+  {
+    "source_chunk_id": "4122:c450v2:00055",
+    "source_book_id": 4122,
+    "expected_book_ids": [
+      4122
+    ],
+    "query_ar": "ما الشرط الذي لا يلزم به الرهن إلا به؟",
+    "answer_span": "ولا يلزم الرهن إلا بالقبض واستدامته شرط",
+    "gold_terms": [
+      "ولا يلزم الرهن إلا بالقبض واستدامته شرط"
+    ],
+    "style": "factual",
+    "expected_page": 113,
+    "heading": "باب الرهن",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الشرط الذي لا يلزم به الرهن إلا به؟",
+    "query_id": "q152"
+  },
+  {
+    "source_chunk_id": "4122:c450v2:00084",
+    "source_book_id": 4122,
+    "expected_book_ids": [
+      4122
+    ],
+    "query_ar": "ما صفات الشهود الذين لا يصح النكاح إلا بهم؟",
+    "answer_span": "شاهدين عدلين ذكرين مكلفين سميعين ناطقين",
+    "gold_terms": [
+      "شاهدين عدلين ذكرين مكلفين سميعين ناطقين"
+    ],
+    "style": "factual",
+    "expected_page": 161,
+    "heading": "مدخل",
+    "status": "draft_v3_generated",
+    "query_norm": "ما صفات الشهود الذين لا يصح النكاح إلا بهم؟",
+    "query_id": "q153"
+  },
+  {
+    "source_chunk_id": "4122:c450v2:00110",
+    "source_book_id": 4122,
+    "expected_book_ids": [
+      4122
+    ],
+    "query_ar": "متى يُعدّ القتل عمدًا؟",
+    "answer_span": "أن يقصد من يعلمه آدميا معصوما فيقتله بما يغلب على الظن موته به",
+    "gold_terms": [
+      "أن يقصد من يعلمه آدميا معصوما فيقتله بما يغلب على الظن موته به"
+    ],
+    "style": "factual",
+    "expected_page": 207,
+    "heading": "مدخل",
+    "status": "draft_v3_generated",
+    "query_norm": "متى يعد القتل عمدا؟",
+    "query_id": "q154"
+  },
+  {
+    "source_chunk_id": "4791:c450v2:00001",
+    "source_book_id": 4791,
+    "expected_book_ids": [
+      4791
+    ],
+    "query_ar": "ما السبب الذي ذُكر لهلاك أهل الكتابين اليهود والنصارى؟",
+    "answer_span": "أنهم إنما هلكوا لما افترقوا في دينهم",
+    "gold_terms": [
+      "أنهم إنما هلكوا لما افترقوا في دينهم"
+    ],
+    "style": "factual",
+    "expected_page": 268,
+    "heading": "باب ذكر الأمر بلزوم الجماعة والنهي عن الفرقة بل الاتباع وترك الابتداع قال محمد بن الحسين ﵀: إن الله ﷿ بمنه وفضله أخبرنا في كتابه عمن تقدم من أهل الكتابين اليهود والنصارى أنهم إنما هلكوا لما افترقوا في دينهم، وأعلمنا مولانا الكريم أن الذي",
+    "status": "draft_v3_generated",
+    "query_norm": "ما السبب الذي ذكر لهلاك أهل الكتابين اليهود والنصارى؟",
+    "query_id": "q155"
+  },
+  {
+    "source_chunk_id": "4791:c450v2:00180",
+    "source_book_id": 4791,
+    "expected_book_ids": [
+      4791
+    ],
+    "query_ar": "ماذا قال آدم عندما علم أن عمر داود ستون سنة؟",
+    "answer_span": "فزده يا رب من عمري أربعين سنة",
+    "gold_terms": [
+      "فزده يا رب من عمري أربعين سنة"
+    ],
+    "style": "factual",
+    "expected_page": 855,
+    "heading": "باب ذكر ما تأدى إلينا عن أبي بكر وعمر ﵄ من ردهما على القدرية , وإنكارهما عليهم",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا قال آدم عندما علم أن عمر داود ستون سنة؟",
+    "query_id": "q156"
+  },
+  {
+    "source_chunk_id": "4791:c450v2:00339",
+    "source_book_id": 4791,
+    "expected_book_ids": [
+      4791
+    ],
+    "query_ar": "ما أثقل شيء في ميزان المؤمن؟",
+    "answer_span": "ما من شيء أثقل في ميزان المؤمن من الخلق الحسن",
+    "gold_terms": [
+      "ما من شيء أثقل في ميزان المؤمن من الخلق الحسن"
+    ],
+    "style": "factual",
+    "expected_page": 1329,
+    "heading": "كتاب الإيمان بالميزان: أنه حق توزن به الحسنات والسيئات",
+    "status": "draft_v3_generated",
+    "query_norm": "ما أثقل شيء في ميزان المؤمن؟",
+    "query_id": "q157"
+  },
+  {
+    "source_chunk_id": "4791:c450v2:00500",
+    "source_book_id": 4791,
+    "expected_book_ids": [
+      4791
+    ],
+    "query_ar": "ما الذي جعل عليًا وأصحابه يرضون بتولية أبي بكر على المسلمين؟",
+    "answer_span": "فرضينا لدنيانا من رضي رسول الله ﷺ لديننا",
+    "gold_terms": [
+      "فرضينا لدنيانا من رضي رسول الله ﷺ لديننا"
+    ],
+    "style": "factual",
+    "expected_page": 1712,
+    "heading": "باب بيان خلافة أبي بكر الصديق ﵁ بعد رسول الله ﷺ قال محمد بن الحسين ﵀: اعلموا رحمنا الله وإياكم أنه لم يختلف من شمله الإسلام وأذاقه الله الكريم طعم الإيمان أنه لم يكن خليفة بعد رسول الله ﷺ , إلا أبو",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي جعل عليا وأصحابه يرضون بتولية أبي بكر على المسلمين؟",
+    "query_id": "q158"
+  },
+  {
+    "source_chunk_id": "4791:c450v2:00676",
+    "source_book_id": 4791,
+    "expected_book_ids": [
+      4791
+    ],
+    "query_ar": "بم وصف رسول الله ﷺ الحسن والحسين؟",
+    "answer_span": "الحسن والحسين سيدا شباب أهل الجنة",
+    "gold_terms": [
+      "الحسن والحسين سيدا شباب أهل الجنة"
+    ],
+    "style": "factual",
+    "expected_page": 2141,
+    "heading": "باب ذكر قول النبي ﷺ: \" الحسن والحسين سيدا شباب أهل الجنة \"",
+    "status": "draft_v3_generated",
+    "query_norm": "بم وصف رسول الله ﷺ الحسن والحسين؟",
+    "query_id": "q159"
+  },
+  {
+    "source_chunk_id": "5841:c450v2:00000",
+    "source_book_id": 5841,
+    "expected_book_ids": [
+      5841
+    ],
+    "query_ar": "ما هي الطرق التي تُتلقى بها الأحكام عن النبي؟",
+    "answer_span": "إما لفظ، وإما فعل، وإما إقرار.",
+    "gold_terms": [
+      "إما لفظ، وإما فعل، وإما إقرار."
+    ],
+    "style": "factual",
+    "expected_page": 9,
+    "heading": "مقدمة المؤلف",
+    "status": "draft_v3_generated",
+    "query_norm": "ما هي الطرق التي تتلقى بها الأحكام عن النبي؟",
+    "query_id": "q160"
+  },
+  {
+    "source_chunk_id": "5841:c450v2:00220",
+    "source_book_id": 5841,
+    "expected_book_ids": [
+      5841
+    ],
+    "query_ar": "كم كان مالك يكبّر في الركعتين الأولى والثانية في صلاة العيدين؟",
+    "answer_span": "سبع مع تكبيرة الإحرام قبل القراءة، وفي الثانية: ست مع تكبيرة القيام من السجود",
+    "gold_terms": [
+      "سبع مع تكبيرة الإحرام قبل القراءة، وفي الثانية: ست مع تكبيرة القيام من السجود"
+    ],
+    "style": "factual",
+    "expected_page": 227,
+    "heading": "الباب الثامن في صلاة العيدين",
+    "status": "draft_v3_generated",
+    "query_norm": "كم كان مالك يكبر في الركعتين الأولى والثانية في صلاة العيدين؟",
+    "query_id": "q161"
+  },
+  {
+    "source_chunk_id": "5841:c450v2:00491",
+    "source_book_id": 5841,
+    "expected_book_ids": [
+      5841
+    ],
+    "query_ar": "عند تعارض أثر ثابت نصًّا مع القياس، أيّهما يجب تغليبه؟",
+    "answer_span": "الأثر إذا كان نصا ثابتا فالواجب أن يغلب على القياس",
+    "gold_terms": [
+      "الأثر إذا كان نصا ثابتا فالواجب أن يغلب على القياس"
+    ],
+    "style": "factual",
+    "expected_page": 25,
+    "heading": "الجملة الأولى المحرمات في حال الاختيار",
+    "status": "draft_v3_generated",
+    "query_norm": "عند تعارض أثر ثابت نصا مع القياس، أيهما يجب تغليبه؟",
+    "query_id": "q162"
+  },
+  {
+    "source_chunk_id": "5841:c450v2:00748",
+    "source_book_id": 5841,
+    "expected_book_ids": [
+      5841
+    ],
+    "query_ar": "هل يضمن الصانع المشترك عند مالك سواء عمل بأجر أم بغير أجر؟",
+    "answer_span": "الصانع المشترك يضمن، وسواء عمل بأجر أو بغير أجر",
+    "gold_terms": [
+      "الصانع المشترك يضمن، وسواء عمل بأجر أو بغير أجر"
+    ],
+    "style": "factual",
+    "expected_page": 17,
+    "heading": "الجزء الثاني من هذا الكتاب وهو النظر في أحكام الإجارات",
+    "status": "draft_v3_generated",
+    "query_norm": "هل يضمن الصانع المشترك عند مالك سواء عمل بأجر أم بغير أجر؟",
+    "query_id": "q163"
+  },
+  {
+    "source_chunk_id": "6494:c450v2:00000",
+    "source_book_id": 6494,
+    "expected_book_ids": [
+      6494
+    ],
+    "query_ar": "كم عدد الأجزاء في الطبعة الأولى من هذه النسخة؟",
+    "answer_span": "عدد الأجزاء: ٨ (آخر ٣ فهارس)",
+    "gold_terms": [
+      "عدد الأجزاء: ٨ (آخر ٣ فهارس)"
+    ],
+    "style": "factual",
+    "expected_page": 1,
+    "heading": "موطأ مالك - رواية يحيى - ت الأعظمي",
+    "status": "draft_v3_generated",
+    "query_norm": "كم عدد الأجزاء في الطبعة الأولى من هذه النسخة؟",
+    "query_id": "q164"
+  },
+  {
+    "source_chunk_id": "6494:c450v2:00216",
+    "source_book_id": 6494,
+    "expected_book_ids": [
+      6494
+    ],
+    "query_ar": "من هو آخر راوٍ ذُكر ضمن من بقي من الرواة في دراسة الأسانيد؟",
+    "answer_span": "أبو محمد عبد الله بن عبد الرحمن الديباجي الإسكندراني",
+    "gold_terms": [
+      "أبو محمد عبد الله بن عبد الرحمن الديباجي الإسكندراني"
+    ],
+    "style": "factual",
+    "expected_page": 333,
+    "heading": "دراسة أسانيد نسخة ق",
+    "status": "draft_v3_generated",
+    "query_norm": "من هو آخر راو ذكر ضمن من بقي من الرواة في دراسة الأسانيد؟",
+    "query_id": "q165"
+  },
+  {
+    "source_chunk_id": "6494:c450v2:00497",
+    "source_book_id": 6494,
+    "expected_book_ids": [
+      6494
+    ],
+    "query_ar": "ماذا فعل النبي ﷺ عندما رأى بصاقًا على جدار القبلة؟",
+    "answer_span": "رأى بصاقا في جدار القبلة، فحكه",
+    "gold_terms": [
+      "رأى بصاقا في جدار القبلة، فحكه"
+    ],
+    "style": "factual",
+    "expected_page": 272,
+    "heading": "النهي عن البصاق في القبلة",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا فعل النبي ﷺ عندما رأى بصاقا على جدار القبلة؟",
+    "query_id": "q166"
+  },
+  {
+    "source_chunk_id": "6494:c450v2:00797",
+    "source_book_id": 6494,
+    "expected_book_ids": [
+      6494
+    ],
+    "query_ar": "لماذا يكون الشيطان يوم عرفة أصغر وأحقر وأغيظ؟",
+    "answer_span": "لما رأى من تنزل الرحمة، وتجاوز الله عن الذنوب العظام",
+    "gold_terms": [
+      "لما رأى من تنزل الرحمة، وتجاوز الله عن الذنوب العظام"
+    ],
+    "style": "factual",
+    "expected_page": 620,
+    "heading": "جامع الحج",
+    "status": "draft_v3_generated",
+    "query_norm": "لماذا يكون الشيطان يوم عرفة أصغر وأحقر وأغيظ؟",
+    "query_id": "q167"
+  },
+  {
+    "source_chunk_id": "6494:c450v2:01115",
+    "source_book_id": 6494,
+    "expected_book_ids": [
+      6494
+    ],
+    "query_ar": "ماذا يُقصد بعبارة «لا خلابة» في سياق البيوع؟",
+    "answer_span": "لا خديعة في الدين",
+    "gold_terms": [
+      "لا خديعة في الدين"
+    ],
+    "style": "factual",
+    "expected_page": 988,
+    "heading": "جامع البيوع",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا يقصد بعبارة «لا خلابة» في سياق البيوع؟",
+    "query_id": "q168"
+  },
+  {
+    "source_chunk_id": "6494:c450v2:01430",
+    "source_book_id": 6494,
+    "expected_book_ids": [
+      6494
+    ],
+    "query_ar": "ما المقصود بالنصيحة التي وجّهها عمر بن الخطاب بشأن اللحم؟",
+    "answer_span": "اجتنبوا الإكثار من أكله",
+    "gold_terms": [
+      "اجتنبوا الإكثار من أكله"
+    ],
+    "style": "paraphrase",
+    "expected_page": 1369,
+    "heading": "[ما جاء في أكل اللحم]",
+    "status": "draft_v3_generated",
+    "query_norm": "ما المقصود بالنصيحة التي وجهها عمر بن الخطاب بشأن اللحم؟",
+    "query_id": "q169"
+  },
+  {
+    "source_chunk_id": "683:c450v2:00000",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "ما الذي يُعدّ أيسر على المرء من معالجة الكثير من هذا الشأن؟",
+    "answer_span": "ضبط القليل من هذا الشأن وإتقانه أيسر على المرء من معالجة الكثير منه",
+    "gold_terms": [
+      "ضبط القليل من هذا الشأن وإتقانه أيسر على المرء من معالجة الكثير منه"
+    ],
+    "style": "factual",
+    "expected_page": 2,
+    "heading": "مقدمة",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي يعد أيسر على المرء من معالجة الكثير من هذا الشأن؟",
+    "query_id": "q170"
+  },
+  {
+    "source_chunk_id": "683:c450v2:00254",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "ماذا علّم النبي ﷺ أصحابه أن يقولوا عندما سألوه كيف يصلون عليه؟",
+    "answer_span": "اللهم صل على محمد وعلى آل محمد كما صليت على آل إبراهيم إنك حميد مجيد",
+    "gold_terms": [
+      "اللهم صل على محمد وعلى آل محمد كما صليت على آل إبراهيم إنك حميد مجيد"
+    ],
+    "style": "paraphrase",
+    "expected_page": 16,
+    "heading": "باب الصلاة على النبي ﷺ بعد التشهد",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا علم النبي ﷺ أصحابه أن يقولوا عندما سألوه كيف يصلون عليه؟",
+    "query_id": "q171"
+  },
+  {
+    "source_chunk_id": "683:c450v2:00529",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "ما التصحيح الذي ذكرته عائشة لقصة ابن عمر عن تعذيب الميت ببكاء أهله؟",
+    "answer_span": "إنما مرت على رسول الله ﷺ جنازة يهودي، وهم يبكون عليه، فقال: أنتم تبكون وإنه ليعذب",
+    "gold_terms": [
+      "إنما مرت على رسول الله ﷺ جنازة يهودي، وهم يبكون عليه، فقال: أنتم تبكون وإنه ليعذب"
+    ],
+    "style": "paraphrase",
+    "expected_page": 43,
+    "heading": "باب الميت يعذب ببكاء أهله عليه",
+    "status": "draft_v3_generated",
+    "query_norm": "ما التصحيح الذي ذكرته عائشة لقصة ابن عمر عن تعذيب الميت ببكاء أهله؟",
+    "query_id": "q172"
+  },
+  {
+    "source_chunk_id": "683:c450v2:00774",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "كيف كان يسير رسول الله ﷺ حين أفاض من عرفة؟",
+    "answer_span": "كان يسير العنق، فإذا وجد فجوة نص",
+    "gold_terms": [
+      "كان يسير العنق، فإذا وجد فجوة نص"
+    ],
+    "style": "factual",
+    "expected_page": 73,
+    "heading": "باب الإفاضة من عرفات إلى المزدلفة",
+    "status": "draft_v3_generated",
+    "query_norm": "كيف كان يسير رسول الله ﷺ حين أفاض من عرفة؟",
+    "query_id": "q173"
+  },
+  {
+    "source_chunk_id": "683:c450v2:01063",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "كيف اقتص النبي ﷺ من اليهودي الذي قتل الجارية بحجر؟",
+    "answer_span": "فقتله رسول الله ﷺ بين حجرين",
+    "gold_terms": [
+      "فقتله رسول الله ﷺ بين حجرين"
+    ],
+    "style": "factual",
+    "expected_page": 103,
+    "heading": "باب ثبوت القصاص في القتل بالحجر وغيره من المحددات والمثقلات وقتل الرجل بالمرأة",
+    "status": "draft_v3_generated",
+    "query_norm": "كيف اقتص النبي ﷺ من اليهودي الذي قتل الجارية بحجر؟",
+    "query_id": "q174"
+  },
+  {
+    "source_chunk_id": "683:c450v2:01344",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "ما الذي جرى للرجل الذي كان يتبختر في مشيه وقد أعجبته نفسه وثيابه؟",
+    "answer_span": "فخسف الله به الأرض، فهو يتجلجل فيها إلى يوم القيامة",
+    "gold_terms": [
+      "فخسف الله به الأرض، فهو يتجلجل فيها إلى يوم القيامة"
+    ],
+    "style": "paraphrase",
+    "expected_page": 148,
+    "heading": "باب تحريم التبختر في المشي مع إعجابه بثيابه",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الذي جرى للرجل الذي كان يتبختر في مشيه وقد أعجبته نفسه وثيابه؟",
+    "query_id": "q175"
+  },
+  {
+    "source_chunk_id": "683:c450v2:01623",
+    "source_book_id": 683,
+    "expected_book_ids": [
+      683
+    ],
+    "query_ar": "ماذا قال النبي ﷺ عن مصاحبة ناقة عليها لعنة؟",
+    "answer_span": "لا تصاحبنا ناقة عليها لعنة",
+    "gold_terms": [
+      "لا تصاحبنا ناقة عليها لعنة"
+    ],
+    "style": "factual",
+    "expected_page": 23,
+    "heading": "باب النهي عن لعن الدواب وغيرها",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا قال النبي ﷺ عن مصاحبة ناقة عليها لعنة؟",
+    "query_id": "q176"
+  },
+  {
+    "source_chunk_id": "706:c450v2:00000",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "ما منزلة السنة في التشريع كما يرد في النص؟",
+    "answer_span": "هي المصدر التشريعي الثاني - من المصادر المتفق عليها لدى المسلمين - بعد كتاب الله",
+    "gold_terms": [
+      "هي المصدر التشريعي الثاني - من المصادر المتفق عليها لدى المسلمين - بعد كتاب الله"
+    ],
+    "style": "factual",
+    "expected_page": 1,
+    "heading": "مقدمة الشارح",
+    "status": "draft_v3_generated",
+    "query_norm": "ما منزلة السنة في التشريع كما يرد في النص؟",
+    "query_id": "q177"
+  },
+  {
+    "source_chunk_id": "706:c450v2:00400",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "بمَ وصف رسول الله ﷺ أمة الإسلام يوم القيامة؟",
+    "answer_span": "نحن الآخرون السابقون يوم القيامة",
+    "gold_terms": [
+      "نحن الآخرون السابقون يوم القيامة"
+    ],
+    "style": "paraphrase",
+    "expected_page": 299,
+    "heading": "١ - باب: فرض الجمعة",
+    "status": "draft_v3_generated",
+    "query_norm": "بم وصف رسول الله ﷺ أمة الإسلام يوم القيامة؟",
+    "query_id": "q178"
+  },
+  {
+    "source_chunk_id": "706:c450v2:00790",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "ما الخيارات التي جاءت لمن كان به أذى في رأسه ويحتاج إلى الحلق؟",
+    "answer_span": "احلق رأسك، وصم ثلاثة أيام، أو أطعم ستة مساكين، أو انسك بشاة",
+    "gold_terms": [
+      "احلق رأسك، وصم ثلاثة أيام، أو أطعم ستة مساكين، أو انسك بشاة"
+    ],
+    "style": "paraphrase",
+    "expected_page": 644,
+    "heading": "٦ - باب: قول الله تعالى: ﴿فمن كان منكم مريضا أو به أذى من رأسه ففدية من صيام أو صدقة أو نسك﴾ /البقرة: ١٩٦/",
+    "status": "draft_v3_generated",
+    "query_norm": "ما الخيارات التي جاءت لمن كان به أذى في رأسه ويحتاج إلى الحلق؟",
+    "query_id": "q179"
+  },
+  {
+    "source_chunk_id": "706:c450v2:01190",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "بماذا قضى رسول الله ﷺ بخصوص المائة شاة والوليدة اللتين دفعهما الأعرابي فداءً لابنه؟",
+    "answer_span": "الوليدة والغنم رد، وعلى ابنك جلد مائة وتغريب عام",
+    "gold_terms": [
+      "الوليدة والغنم رد، وعلى ابنك جلد مائة وتغريب عام"
+    ],
+    "style": "factual",
+    "expected_page": 971,
+    "heading": "٩ - باب: الشروط التي لا تحل في الحدود",
+    "status": "draft_v3_generated",
+    "query_norm": "بماذا قضى رسول الله ﷺ بخصوص المائة شاة والوليدة اللتين دفعهما الأعرابي فداء لابنه؟",
+    "query_id": "q180"
+  },
+  {
+    "source_chunk_id": "706:c450v2:01718",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "بم دعا النبي صلى الله عليه وسلم حين سألته الأنصار أن يجعل أتباعهم منهم؟",
+    "answer_span": "اللهم اجعل أتباعهم منهم",
+    "gold_terms": [
+      "اللهم اجعل أتباعهم منهم"
+    ],
+    "style": "paraphrase",
+    "expected_page": 1379,
+    "heading": "٣٦ - باب: أتباع الأنصار",
+    "status": "draft_v3_generated",
+    "query_norm": "بم دعا النبي صلى الله عليه وسلم حين سألته الأنصار أن يجعل أتباعهم منهم؟",
+    "query_id": "q181"
+  },
+  {
+    "source_chunk_id": "706:c450v2:02234",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "كم يخرج إلى النار من كل ألف يوم القيامة؟",
+    "answer_span": "من كل ألف تسعمائة وتسعة وتسعين",
+    "gold_terms": [
+      "من كل ألف تسعمائة وتسعة وتسعين"
+    ],
+    "style": "factual",
+    "expected_page": 1767,
+    "heading": "٢٣٤ - باب: ﴿وترى الناس سكارى﴾ /٢/",
+    "status": "draft_v3_generated",
+    "query_norm": "كم يخرج إلى النار من كل ألف يوم القيامة؟",
+    "query_id": "q182"
+  },
+  {
+    "source_chunk_id": "706:c450v2:02660",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "إذا صاد شخص بقوسه وذكر اسم الله، فهل يجوز له الأكل مما صاد؟",
+    "answer_span": "وما صدت بقوسك فذكرت اسم الله فكل",
+    "gold_terms": [
+      "وما صدت بقوسك فذكرت اسم الله فكل"
+    ],
+    "style": "factual",
+    "expected_page": 2087,
+    "heading": "٤ - باب: صيد القوس",
+    "status": "draft_v3_generated",
+    "query_norm": "إذا صاد شخص بقوسه وذكر اسم الله، فهل يجوز له الأكل مما صاد؟",
+    "query_id": "q183"
+  },
+  {
+    "source_chunk_id": "706:c450v2:03049",
+    "source_book_id": 706,
+    "expected_book_ids": [
+      706
+    ],
+    "query_ar": "ماذا تعني عبارة «أزفت الآزفة» في سياق الكلام عن قرب الساعة؟",
+    "answer_span": "قربت، والآزفة القيامة، سميت بذلك لقربها ودنو وقتها.",
+    "gold_terms": [
+      "قربت، والآزفة القيامة، سميت بذلك لقربها ودنو وقتها."
+    ],
+    "style": "paraphrase",
+    "expected_page": 2392,
+    "heading": "٤٦ - باب: قوله ﷿: ﴿إن زلزلة الساعة شيء عظيم﴾ /الحج: ١/",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا تعني عبارة «أزفت الآزفة» في سياق الكلام عن قرب الساعة؟",
+    "query_id": "q184"
+  },
+  {
+    "source_chunk_id": "995:c450v2:00000",
+    "source_book_id": 995,
+    "expected_book_ids": [
+      995
+    ],
+    "query_ar": "إلى متى تجب السمع والطاعة للإمام وفق ما ورد في النص؟",
+    "answer_span": "السمع والطاعة ما لم يؤمر بمعصية",
+    "gold_terms": [
+      "السمع والطاعة ما لم يؤمر بمعصية"
+    ],
+    "style": "factual",
+    "expected_page": 73,
+    "heading": "أول كتاب المسند، ما يبتدأ به من طاعة الإمام، وترك الخروج عليه، وغير ذلك",
+    "status": "draft_v3_generated",
+    "query_norm": "إلى متى تجب السمع والطاعة للإمام وفق ما ورد في النص؟",
+    "query_id": "q185"
+  },
+  {
+    "source_chunk_id": "995:c450v2:00092",
+    "source_book_id": 995,
+    "expected_book_ids": [
+      995
+    ],
+    "query_ar": "ماذا قال علي عن أفضلية أبي بكر وعمر؟",
+    "answer_span": "خير هذه الأمة أبو بكر، ثم عمر",
+    "gold_terms": [
+      "خير هذه الأمة أبو بكر، ثم عمر"
+    ],
+    "style": "paraphrase",
+    "expected_page": 288,
+    "heading": "باب وفاة أبي بكر ومرثية علي لأبي بكر",
+    "status": "draft_v3_generated",
+    "query_norm": "ماذا قال علي عن أفضلية أبي بكر وعمر؟",
+    "query_id": "q186"
+  },
+  {
+    "source_chunk_id": "995:c450v2:00187",
+    "source_book_id": 995,
+    "expected_book_ids": [
+      995
+    ],
+    "query_ar": "لماذا لم يكن يعجبه أن يُحدَّث عن الرجل الذي وصفه بأنه كوفي؟",
+    "answer_span": "يحدث بأحاديث فيها تنقص لأصحاب رسول الله ﷺ",
+    "gold_terms": [
+      "يحدث بأحاديث فيها تنقص لأصحاب رسول الله ﷺ"
+    ],
+    "style": "factual",
+    "expected_page": 503,
+    "heading": "التغليظ على من كتب الأحاديث التي فيها طعن على أصحاب رسول الله صلى الله عليه وسلم",
+    "status": "draft_v3_generated",
+    "query_norm": "لماذا لم يكن يعجبه أن يحدث عن الرجل الذي وصفه بأنه كوفي؟",
+    "query_id": "q187"
+  },
+  {
+    "source_chunk_id": "995:c450v2:00284",
+    "source_book_id": 995,
+    "expected_book_ids": [
+      995
+    ],
+    "query_ar": "إلى ماذا يُشبَّه مُدمن الخمر في النص؟",
+    "answer_span": "مدمن الخمر كمن يعبد اللات والعزى",
+    "gold_terms": [
+      "مدمن الخمر كمن يعبد اللات والعزى"
+    ],
+    "style": "paraphrase",
+    "expected_page": 104,
+    "heading": "باب مناكحة المرجئة",
+    "status": "draft_v3_generated",
+    "query_norm": "إلى ماذا يشبه مدمن الخمر في النص؟",
+    "query_id": "q188"
+  }
+]

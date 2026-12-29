@@ -71,16 +71,9 @@ from db.connection import get_conn
 from retrieval import (
     find_book,
     find_category,
-    get_book,
-    get_books_books,
-    get_books_categories,
-    get_books_sunnah,
     get_chunk,
-    get_hadith,
     get_isnad,
     get_quran,
-    get_tafsir,
-    retrieval,
     search,
 )
 from api.tool_presenter import describe_call, describe_result
@@ -103,8 +96,6 @@ router = APIRouter(prefix="/chat", tags=["Chat"])
 # body entirely, per rules #4/#5.
 # ---------------------------------------------------------------------------
 BOT_SHARED_SECRET = os.environ.get("BOT_SHARED_SECRET", "")
-
-retrieval.setup_indexes()
 
 
 class ChatRequest(BaseModel):
@@ -156,14 +147,8 @@ async def log_context_usage(ctx, event):
 tools = FunctionToolset(
     tools=[
         get_quran,
-        get_hadith,
-        get_isnad,
-        get_tafsir,
-        get_book,
-        get_books_books,
-        get_books_sunnah,
-        get_books_categories,
         get_chunk,
+        get_isnad,
         find_book,
         find_category,
         search,

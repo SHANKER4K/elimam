@@ -1,0 +1,134 @@
+[
+  {
+    "query_id": "q001",
+    "query_ar": "حديث إنما الأعمال بالنيات",
+    "query_norm": "حديث إنما الأعمال بالنيات",
+    "expected_book_id": 706,
+    "expected_chunk_id": "706:c450:00012",
+    "expected_page": 3,
+    "bucket": "hadith_exact",
+    "notes": "نص الحديث المشهور في أول صحيح البخاري؛ يختبر الاسترجاع الحرفي داخل كتاب حديث.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q002",
+    "query_ar": "كم يمسح المقيم على خفيه؟",
+    "query_norm": "كم يمسح المقيم على خفيه؟",
+    "expected_book_id": 1680,
+    "expected_chunk_id": "1680:c450:00140",
+    "expected_page": 282,
+    "bucket": "athar_paraphrase",
+    "notes": "سؤال فقهي من مسائل الإمام أحمد وإسحاق؛ يختبر إعادة صياغة سؤال عن أثر.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q003",
+    "query_ar": "ما حكم المسح على العمامة إذا خلعها؟",
+    "query_norm": "ما حكم المسح على العمامة إذا خلعها؟",
+    "expected_book_id": 2111,
+    "expected_chunk_id": "2111:c450:00017",
+    "expected_page": 35,
+    "bucket": "athar_fiqh",
+    "notes": "أثر من مسائل الإمام أحمد رواية عبد الله؛ يختبر الاسترجاع الدلالي في الأثر.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q004",
+    "query_ar": "تفسير سورة الإخلاص",
+    "query_norm": "تفسير سورة الإخلاص",
+    "expected_book_id": 36,
+    "expected_chunk_id": "36:c450:05081",
+    "expected_page": 584,
+    "bucket": "tafsir_surah",
+    "notes": "بداية تفسير سورة الإخلاص عند البغوي.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q005",
+    "query_ar": "تفسير قوله تعالى قل هو الله أحد",
+    "query_norm": "تفسير قوله تعالى قل هو الله أحد",
+    "expected_book_id": 37,
+    "expected_chunk_id": "37:c450:02877",
+    "expected_page": 937,
+    "bucket": "tafsir_verse",
+    "notes": "تفسير السعدي لسورة الإخلاص؛ يختبر استرجاع التفسير بالآية.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q006",
+    "query_ar": "ما شروط الصلاة؟",
+    "query_norm": "ما شروط الصلاة؟",
+    "expected_book_id": 4122,
+    "expected_chunk_id": "4122:c450:00011",
+    "expected_page": 40,
+    "bucket": "fiqh_prose",
+    "notes": "باب شروط الصلاة من زاد المستقنع؛ يختبر النثر الفقهي.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q007",
+    "query_ar": "شرح الابتداء في ألفية ابن مالك",
+    "query_norm": "شرح الابتداء في ألفية ابن مالك",
+    "expected_book_id": 3016,
+    "expected_chunk_id": "3016:c450:00010",
+    "expected_page": 17,
+    "bucket": "nahw_prose",
+    "notes": "أول باب في ألفية ابن مالك؛ يختبر النص المنظوم.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q008",
+    "query_ar": "سبب غزوة بدر الكبرى",
+    "query_norm": "سبب غزوة بدر الكبرى",
+    "expected_book_id": 3543,
+    "expected_chunk_id": "3543:c450:00230",
+    "expected_page": 184,
+    "bucket": "sirah_prose",
+    "notes": "قسم غزوة بدر الكبرى من الرحيق المختوم.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q009",
+    "query_ar": "من أول من تكلم في القدر؟",
+    "query_norm": "من أول من تكلم في القدر؟",
+    "expected_book_id": 995,
+    "expected_chunk_id": "995:c450:00217",
+    "expected_page": 526,
+    "bucket": "athar_creed",
+    "notes": "باب ذكر أول من تكلم في القدر من السنة للخلال.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q010",
+    "query_ar": "القول بأن القرآن كلام الله غير مخلوق",
+    "query_norm": "القول بأن القرآن كلام الله غير مخلوق",
+    "expected_book_id": 4791,
+    "expected_chunk_id": "4791:c450:00069",
+    "expected_page": 489,
+    "bucket": "athar_creed",
+    "notes": "أثر/باب في الشريعة للآجري؛ يختبر الاسترجاع العقدي.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q011",
+    "query_ar": "ما معنى الطاغوت وما المراد به؟",
+    "query_norm": "ما معنى الطاغوت وما المراد به؟",
+    "expected_book_id": 1,
+    "expected_chunk_id": "1:c450:00031",
+    "expected_page": 45,
+    "bucket": "aqeedah_prose",
+    "notes": "شرح معنى الطاغوت في الفواكه العذاب؛ يختبر الاسترجاع الدلالي في العقيدة.",
+    "status": "draft"
+  },
+  {
+    "query_id": "q012",
+    "query_ar": "باب بيان أن تخيير امرأته لا يكون طلاقا إلا بالنية",
+    "query_norm": "باب بيان أن تخيير امرأته لا يكون طلاقا إلا بالنية",
+    "expected_book_id": 683,
+    "expected_chunk_id": "683:c450:01076",
+    "expected_page": 185,
+    "bucket": "hadith_bab",
+    "notes": "عنوان باب وحديث من صحيح مسلم؛ يختبر الاسترجاع بالعنوان/المتن.",
+    "status": "draft"
+  }
+]
